@@ -11,6 +11,7 @@
 #   tools/cross-build-windows.sh
 #
 # Writes src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/BSA Git_<version>_x64-setup.exe
+# and, beside it, BSA-Git_<version>_x64-setup.zip (the installer zipped, easier to pass around).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 TARGET=x86_64-pc-windows-msvc
@@ -44,4 +45,9 @@ cat > "$config" <<EOF
 EOF
 npm run tauri build -- --runner cargo-xwin --target $TARGET --bundles nsis --config "$config"
 rm -f "$config"
-ls -la "src-tauri/target/$TARGET/release/bundle/nsis/"
+bundle="src-tauri/target/$TARGET/release/bundle/nsis"
+rm -f "$bundle/BSA-Git_${VERSION}_x64-setup.zip"
+(cd "$bundle" && cp "BSA Git_${VERSION}_x64-setup.exe" "BSA-Git_${VERSION}_x64-setup.exe" \
+  && zip -q "BSA-Git_${VERSION}_x64-setup.zip" "BSA-Git_${VERSION}_x64-setup.exe" \
+  && rm "BSA-Git_${VERSION}_x64-setup.exe")
+ls -la "$bundle"
