@@ -509,7 +509,7 @@ fn main() {
                     .shadow(true)
                     .center()
                     .theme(Some(tauri::Theme::Dark))
-                    .background_color(tauri::window::Color(20, 22, 27, 255))
+                    .background_color(tauri::window::Color(22, 23, 24, 255))
                     // The window's browser data goes to a temporary folder, not next to the app's.
                     .data_directory(std::env::temp_dir().join("bsa-git-setup"))
                     // Shown once it's in place, so it isn't seen moving.
