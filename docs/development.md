@@ -199,7 +199,9 @@ A merge into `main` makes a release. To make one:
 
 If a release build fails, nothing is published: **Re-run failed jobs** on its run, or start **Build** by hand on `main`. A draft of the same version is replaced, and a version that's already been published is never built again.
 
-ForgeGIT finds new versions by reading `latest.json` from the latest release (`plugins.updater.endpoints` in `src-tauri/tauri.conf.json`), or, for betas, from the beta channel first (`src-tauri/src/updates.rs`), and installs them only if they're signed with the key whose public half is `plugins.updater.pubkey` there. A fork that publishes its own releases needs to change all three.
+Each release is also published in the releases-only repository `carlos-bsa/forge-git-releases` (another with the `UPDATE_REPO` Actions variable), one per app so its latest release is always ForgeGIT's, with its own `latest.json` linking its own files. Publishing there needs the `RELEASES_TOKEN` secret: a fine-grained token with Contents read and write on that repository (`GITHUB_TOKEN` can't write to another repository). Without it, the release is only published here, and installed copies fall back to it. The releases repository is public, so the updater reads it without a token, and needs one commit (a README) for the tags.
+
+ForgeGIT finds new versions by reading `latest.json` from the latest release (`plugins.updater.endpoints` in `src-tauri/tauri.conf.json`: the releases repository's, then this one's), or, for betas, from the beta channel first (`src-tauri/src/updates.rs`), and installs them only if they're signed with the key whose public half is `plugins.updater.pubkey` there. A fork that publishes its own releases needs to change all three.
 
 The private key lives in the `release` environment's secrets (which `main` and `develop` can use: betas are signed too), as `TAURI_SIGNING_PRIVATE_KEY` (and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, if it has a password). Without them, builds still work, but they can't be installed as updates. To make a new key pair:
 

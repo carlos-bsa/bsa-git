@@ -2,7 +2,8 @@
 //!
 //! The release workflow attaches a `latest.json` to each release, listing the signed
 //! installers. It's read from the latest release's public download address (the updater's
-//! endpoint in tauri.conf.json), so no GitHub account or token is involved. Updates are
+//! endpoints in tauri.conf.json: the releases-only repository `forge-git-releases` first,
+//! then this one), so no GitHub account or token is involved. Updates are
 //! verified against the public key in tauri.conf.json.
 //!
 //! An update is downloaded as soon as it's found, and installed only when the person
@@ -31,8 +32,9 @@ use crate::error::{Error, Result};
 
 /// The beta channel's list of the newest version, beta or not. (Until 0.17.0, it was the
 /// release tagged `beta`'s.)
-const BETA: &str = "https://github.com/carlos-bsa/forge-git/releases/latest/download/latest.json";
-/// The newest release's (as in tauri.conf.json).
+const BETA: &str = "https://github.com/carlos-bsa/forge-git-releases/releases/latest/download/latest.json";
+/// The newest release's (as in tauri.conf.json): the releases-only repository's, then this
+/// repository's own if that one doesn't answer.
 const STABLE: &str = "https://github.com/carlos-bsa/forge-git/releases/latest/download/latest.json";
 
 /// Where to look for a newer version: for betas, the beta channel, then the stable one if
