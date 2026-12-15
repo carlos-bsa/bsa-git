@@ -963,6 +963,7 @@ fn ask(question: &str) -> Result<(), String> {
 
 /// A Yes/No dialog from ForgeGIT, in front of every window; No is the default button.
 #[cfg(all(windows, not(test)))]
+#[allow(unsafe_code)] // MessageBoxW, a Windows API call.
 fn confirm(question: &str) -> bool {
     use windows::Win32::UI::WindowsAndMessaging::{
         IDYES, MB_DEFBUTTON2, MB_ICONQUESTION, MB_SETFOREGROUND, MB_TOPMOST, MB_YESNO, MessageBoxW,
