@@ -1,5 +1,5 @@
 name: Idea
-description: Something BSA Git could do, or do better
+description: Something ForgeGIT could do, or do better
 labels: [idea]
 body:
   - type: textarea
@@ -13,7 +13,7 @@ body:
     id: idea
     attributes:
       label: Your idea
-      description: How BSA Git could help. Sketches or screenshots of other apps are welcome.
+      description: How ForgeGIT could help. Sketches or screenshots of other apps are welcome.
   - type: textarea
     id: now
     attributes:

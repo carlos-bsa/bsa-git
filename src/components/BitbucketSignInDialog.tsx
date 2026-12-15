@@ -59,7 +59,7 @@ export function BitbucketSignInDialog({ status, another = false, onCancel, onDon
           </Button>
         }
       >
-        <p>{t("bitbucketSignInDialog.bsaGitShowsYourPullRequestsAnd")}</p>
+        <p>{t("bitbucketSignInDialog.forgeGitShowsYourPullRequestsAnd")}</p>
         <p className="hint warning">{signedIn.gitNote}</p>
       </Dialog>
     );
@@ -88,7 +88,7 @@ export function BitbucketSignInDialog({ status, another = false, onCancel, onDon
         </p>
       ) : (
         <p>
-          {t("bitbucketSignInDialog.withYourSignInBsaGitLists")}
+          {t("bitbucketSignInDialog.withYourSignInForgeGitLists")}
         </p>
       )}
       <form

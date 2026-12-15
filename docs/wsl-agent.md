@@ -1,6 +1,6 @@
-# The WSL helper (bsa-git-agent)
+# The WSL helper (forgegit-agent)
 
-BSA Git runs on Windows, but the team's repositories live inside WSL (`/var/www/websites/…`
+ForgeGIT runs on Windows, but the team's repositories live inside WSL (`/var/www/websites/…`
 in Ubuntu), opened from Windows as `\\wsl.localhost\Ubuntu\var\www\websites\…`. Two things
 are slow or broken across that boundary:
 
@@ -14,7 +14,7 @@ are slow or broken across that boundary:
 
 ```
 Windows                                          WSL (Ubuntu)
-BSA Git ──wsl.exe --exec bsa-git-agent serve──▶  bsa-git-agent
+ForgeGIT ──wsl.exe --exec forgegit-agent serve──▶  forgegit-agent
    │  stdin:  {"id":2,"op":"watch","root":"/var/www/websites/stemilt"}
    │  stdout: {"id":2,"ok":true}
    │  stdout: {"event":"changed","root":"/var/www/websites/stemilt"}   ◀── inotify
@@ -25,7 +25,7 @@ BSA Git ──wsl.exe --exec bsa-git-agent serve──▶  bsa-git-agent
   the app.
 - **Installed by the app.** The setup carries the agent (a static Linux binary,
   `x86_64-unknown-linux-musl`, ~1.5 MB). The app copies it to
-  `~/.local/share/bsa-git/bsa-git-agent` in the distribution when it's missing or different
+  `~/.local/share/forgegit/forgegit-agent` in the distribution when it's missing or different
   (`cmp`), so updating the app updates the agent. Nothing to install by hand.
 - **Protocol:** one JSON object per line (`agent/src/protocol.rs`). Requests carry an `id`
   and get one response with the same `id`; events have none. `hello` returns the protocol
@@ -62,13 +62,13 @@ For development, point the app at an agent you built inside WSL instead of the b
 one, before `npm run tauri dev`:
 
 ```powershell
-$env:BSA_GIT_AGENT = "/var/www/bsa-git/agent/target/release/bsa-git-agent"
+$env:FORGEGIT_AGENT = "/var/www/forgegit/agent/target/release/forgegit-agent"
 ```
 
 Try it by hand inside WSL:
 
 ```bash
-agent/target/release/bsa-git-agent serve
+agent/target/release/forgegit-agent serve
 {"id":1,"op":"hello"}
 {"id":2,"op":"watch","root":"/var/www/websites/some-site"}
 # edit a tracked file in another terminal: {"event":"changed","root":"/var/www/websites/some-site"}
@@ -81,7 +81,7 @@ enough, but a repository with a lot of tracked folders can hit it. The error say
 raising it is:
 
 ```bash
-echo fs.inotify.max_user_watches=524288 | sudo tee /etc/sysctl.d/60-bsa-git.conf && sudo sysctl --system
+echo fs.inotify.max_user_watches=524288 | sudo tee /etc/sysctl.d/60-forgegit.conf && sudo sysctl --system
 ```
 
 ## Next phases

@@ -9,8 +9,8 @@
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use bsa_git_lib::actions::{self, Action};
-use bsa_git_lib::repo::{FileChange, FileStatus, LoadOptions};
+use forgegit_lib::actions::{self, Action};
+use forgegit_lib::repo::{FileChange, FileStatus, LoadOptions};
 
 pub struct TempRepo {
     dir: PathBuf,
@@ -25,7 +25,7 @@ pub struct TempRepo {
 fn keep_this_computers_git_config_out() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
-        let global = Path::new(env!("CARGO_TARGET_TMPDIR")).join("bsa-git-tests.gitconfig");
+        let global = Path::new(env!("CARGO_TARGET_TMPDIR")).join("forgegit-tests.gitconfig");
         let lfs = "[filter \"lfs\"]\n\
                    \tclean = git-lfs clean -- %f\n\
                    \tsmudge = git-lfs smudge -- %f\n\
@@ -53,7 +53,7 @@ pub fn sign_ins_kept_apart() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         keep_this_computers_git_config_out();
-        let file = Path::new(env!("CARGO_TARGET_TMPDIR")).join("bsa-git-tests.credentials");
+        let file = Path::new(env!("CARGO_TARGET_TMPDIR")).join("forgegit-tests.credentials");
         let _ = std::fs::remove_file(&file);
         // SAFETY: as in `keep_this_computers_git_config_out`: before the test runs the app's
         // code, and read only through Rust's own `Command` and `env::var`.
@@ -76,7 +76,7 @@ impl TempRepo {
     pub fn empty(name: &str) -> Self {
         keep_this_computers_git_config_out();
         let dir =
-            std::env::temp_dir().join(format!("bsa-git-test-{}-{name}", std::process::id()));
+            std::env::temp_dir().join(format!("forgegit-test-{}-{name}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         // An empty global config keeps the developer's own settings (signing, hooks, …) out of the tests.
@@ -175,7 +175,7 @@ pub fn run(repo: &TempRepo, action: Action) -> Result<String, String> {
 pub fn failure(
     repo: &TempRepo,
     action: Action,
-) -> (String, Option<bsa_git_lib::error::ErrorKind>) {
+) -> (String, Option<forgegit_lib::error::ErrorKind>) {
     match actions::run(repo.path(), action) {
         Ok(message) => panic!("it didn't fail: {message}"),
         Err(error) => (error.to_string(), error.kind()),

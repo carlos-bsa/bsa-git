@@ -7,8 +7,8 @@
 mod common;
 
 use common::{TempRepo, files};
-use bsa_git_lib::repo::{self, FileStatus};
-use bsa_git_lib::unreal::actor_names;
+use forgegit_lib::repo::{self, FileStatus};
+use forgegit_lib::unreal::actor_names;
 
 /// An actor's file in a level saved one actor per file (World Partition), named after the
 /// actor's id.

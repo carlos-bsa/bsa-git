@@ -1046,3 +1046,76 @@
   color: var(--danger-text);
   font-size: var(--type-sm);
 }
+
+/* Settings > Claude: Claude Desktop and Claude Code, a card each (like the SSH keys'). */
+.mcp-setup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.mcp-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-12) var(--space-14);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--bg-panel);
+}
+
+.mcp-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.mcp-card-name {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.mcp-card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-left: auto;
+}
+
+.mcp-state {
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-pill);
+  background: rgb(var(--overlay-rgb) / 0.07);
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+}
+
+.mcp-state.on {
+  background: rgb(var(--success-rgb) / 0.14);
+  color: var(--success-text);
+  font-weight: 600;
+}
+
+.mcp-card-meta {
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+.mcp-command {
+  display: block;
+  padding: var(--space-6) var(--space-8);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-family: var(--mono);
+  font-size: var(--type-xs);
+  overflow-wrap: anywhere;
+}
+
+.mcp-error {
+  color: var(--danger-text);
+  font-size: var(--type-sm);
+}

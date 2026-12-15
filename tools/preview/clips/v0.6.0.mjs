@@ -2,7 +2,7 @@
 
 /** What's New for 0.5.0, after 0.4.1, and the part of the window to record: the window, 16:10. */
 async function whatsNew(open, pause) {
-  const page = await open(null, { version: "0.5.0", storage: { "bsa-git.whatsNew.seen": "0.4.1" } });
+  const page = await open(null, { version: "0.5.0", storage: { "forgegit.whatsNew.seen": "0.4.1" } });
   const dialog = page.locator(".whats-new-dialog");
   await dialog.waitFor({ timeout: 10_000 });
   await pause(page, 800);

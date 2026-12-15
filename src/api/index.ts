@@ -16,6 +16,7 @@ export * from "./ssh";
 export * from "./install";
 export * from "./issues";
 export * from "./lfs";
+export * from "./mcp";
 export * from "./repository";
 export * from "./shelves";
 export * from "./submodules";

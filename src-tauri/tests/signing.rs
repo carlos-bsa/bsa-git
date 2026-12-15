@@ -8,8 +8,8 @@ mod common;
 use std::process::Command;
 
 use common::{TempRepo, run, with_identity};
-use bsa_git_lib::actions::{Action, SigningMode, signing_settings};
-use bsa_git_lib::repo::{self, SignatureStatus};
+use forgegit_lib::actions::{Action, SigningMode, signing_settings};
+use forgegit_lib::repo::{self, SignatureStatus};
 
 #[test]
 fn signs_commits_with_gpg_and_checks_them() {

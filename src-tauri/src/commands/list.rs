@@ -228,6 +228,9 @@ commands! {
         tracker_sign_in(tracker: crate::issues::Tracker, user: String, token: String) -> crate::issues::TrackerStatus;
         tracker_sign_out(tracker: crate::issues::Tracker) -> ();
         ai_key(setup: crate::ai::AiSetup) -> crate::ai::AiKey;
+        mcp_setup() -> crate::mcp::McpSetup;
+        mcp_add_to_claude_desktop() -> crate::mcp::McpSetup;
+        mcp_remove_from_claude_desktop() -> crate::mcp::McpSetup;
         ai_save_key(setup: crate::ai::AiSetup, key: String) -> crate::ai::AiKey;
         ai_forget_key(setup: crate::ai::AiSetup) -> ();
         ai_models(setup: crate::ai::AiSetup) -> crate::ai::AiModels;

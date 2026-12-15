@@ -1,21 +1,21 @@
-//! BSA Git's setup for Windows: a small window in the app's own style, around the NSIS
-//! installers Tauri builds for the app. It shows the terms, then installs BSA Git just for
+//! ForgeGIT's setup for Windows: a small window in the app's own style, around the NSIS
+//! installers Tauri builds for the app. It shows the terms, then installs ForgeGIT just for
 //! you (no administrator needed) or, from Custom install, for everyone on the PC (Windows asks
 //! for an administrator), in the folder chosen. The installers run silently (`/S`), so what
 //! they do stays theirs: the uninstall entry, the folder remembered. They're run with `/NS`,
 //! as the desktop shortcut is the setup's to offer; the Start menu shortcut, which `/NS`
-//! skips, is made by BSA Git's addition to them (`windows/hooks.nsh`).
+//! skips, is made by ForgeGIT's addition to them (`windows/hooks.nsh`).
 //!
 //! It's also what the automatic updates download and run (Tauri's updater starts it with
-//! `/UPDATE`). It updates the BSA Git that started it, showing its own window when BSA Git
-//! is restarted for the update, and nothing when the update is installed as BSA Git quits.
+//! `/UPDATE`). It updates the ForgeGIT that started it, showing its own window when ForgeGIT
+//! is restarted for the update, and nothing when the update is installed as ForgeGIT quits.
 //!
 //! Started with `/S`, it installs without a window (`/ALLUSERS` for everyone, from an
 //! administrator's prompt), for IT departments' tools. Without WebView2 (which only very old
 //! Windows 10 lacks), it runs the installer with its own pages.
 //!
-//! The same program, built without the installers, is BSA Git's uninstall window: it's
-//! installed beside the app as `bsa-git-uninstall.exe`, and the uninstall entry points to
+//! The same program, built without the installers, is ForgeGIT's uninstall window: it's
+//! installed beside the app as `forgegit-uninstall.exe`, and the uninstall entry points to
 //! it (see `windows/hooks.nsh`). It runs the installer's own `uninstall.exe` silently, and
 //! can remove your settings too.
 
@@ -31,24 +31,24 @@ use tauri::{
 /// The window's size, in logical pixels.
 const SIZE: (f64, f64) = (720.0, 480.0);
 
-/// BSA Git's identifier: its settings and the window's data are in folders by this name.
-const APP_ID: &str = "com.blacksmithagency.bsagit";
+/// ForgeGIT's identifier: its settings and the window's data are in folders by this name.
+const APP_ID: &str = "com.blacksmithagency.forgegit";
 
 /// The version being installed (the release build sets it).
-const VERSION: &str = match option_env!("BSA_GIT_VERSION") {
+const VERSION: &str = match option_env!("FORGEGIT_VERSION") {
     Some(version) => version,
     None => "dev",
 };
 
 /// Tauri's installer for the app, installing just for you (see build.rs).
 #[cfg(has_installer)]
-const JUST_ME: &[u8] = include_bytes!(env!("BSA_GIT_INSTALLER"));
+const JUST_ME: &[u8] = include_bytes!(env!("FORGEGIT_INSTALLER"));
 #[cfg(not(has_installer))]
 const JUST_ME: &[u8] = &[];
 
 /// The same, installing for everyone on the PC.
 #[cfg(has_installer_all)]
-const EVERYONE: &[u8] = include_bytes!(env!("BSA_GIT_INSTALLER_ALL"));
+const EVERYONE: &[u8] = include_bytes!(env!("FORGEGIT_INSTALLER_ALL"));
 #[cfg(not(has_installer_all))]
 const EVERYONE: &[u8] = &[];
 
@@ -57,17 +57,17 @@ const EVERYONE: &[u8] = &[];
 struct Launch {
     /// The updater started it (`/UPDATE`).
     update: bool,
-    /// BSA Git opens again afterwards (`/R`: the person restarted for the update).
+    /// ForgeGIT opens again afterwards (`/R`: the person restarted for the update).
     restart: bool,
     /// No window (`/S`).
     silent: bool,
     /// For everyone on the PC (`/ALLUSERS`).
     everyone: bool,
-    /// The folder of the BSA Git being updated (`/INSTALLED=…`, which BSA Git adds).
+    /// The folder of the ForgeGIT being updated (`/INSTALLED=…`, which ForgeGIT adds).
     installed: Option<String>,
     /// What goes on to the installer as it came: `/UPDATE`, `/R`, `/ARGS …`, `/NS`, `/D=…`.
     pass_on: Vec<String>,
-    /// The uninstall window, for the BSA Git in this folder (`/UNINSTALL=…`).
+    /// The uninstall window, for the ForgeGIT in this folder (`/UNINSTALL=…`).
     uninstall: Option<String>,
 }
 
@@ -115,11 +115,11 @@ fn installer_args(pass_on: &[String]) -> Vec<String> {
         .collect()
 }
 
-/// The installer's arguments for an update: what came for it, and the folder of the BSA Git
+/// The installer's arguments for an update: what came for it, and the folder of the ForgeGIT
 /// being updated, unless a folder came. Without one, the installer would look for its folder
-/// under the publisher's name in the registry (`Software\<publisher>\BSA Git`), which isn't
+/// under the publisher's name in the registry (`Software\<publisher>\ForgeGIT`), which isn't
 /// there when the publisher's name changes (it was `github` until 0.19), and install into the
-/// default folder instead of where BSA Git is.
+/// default folder instead of where ForgeGIT is.
 fn update_args(pass_on: &[String], installed: Option<&Installed>) -> Vec<String> {
     let mut args = pass_on.to_vec();
     if let Some(install) = installed
@@ -132,7 +132,7 @@ fn update_args(pass_on: &[String], installed: Option<&Installed>) -> Vec<String>
     installer_args(&args)
 }
 
-/// A BSA Git that's installed, and for whom.
+/// A ForgeGIT that's installed, and for whom.
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 struct Installed {
@@ -147,7 +147,7 @@ fn same_folder(a: &str, b: &str) -> bool {
     clean(a) == clean(b)
 }
 
-/// Which installed BSA Git an update is for: the one in the folder BSA Git gave, or the
+/// Which installed ForgeGIT an update is for: the one in the folder ForgeGIT gave, or the
 /// one installed just for you, or the one for everyone.
 fn target(installs: &[Installed], folder: Option<&str>) -> Option<Installed> {
     folder
@@ -170,9 +170,9 @@ struct Info {
     everyone_folder: String,
     /// The setup can install for everyone too.
     can_install_for_everyone: bool,
-    /// BSA Git is installed already: it's updated where it is.
+    /// ForgeGIT is installed already: it's updated where it is.
     installed: Option<Installed>,
-    /// Started by the updater, with a window (BSA Git is restarted for the update).
+    /// Started by the updater, with a window (ForgeGIT is restarted for the update).
     update: bool,
     /// The uninstall window.
     uninstall: bool,
@@ -180,7 +180,7 @@ struct Info {
     size: usize,
 }
 
-/// Whether BSA Git can be installed in a folder.
+/// Whether ForgeGIT can be installed in a folder.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 struct FolderCheck {
@@ -215,7 +215,7 @@ fn info(launch: State<Launch>) -> Info {
     }
 }
 
-/// BSA Git can go in `folder`: for everyone, the folder is on a drive that's there (an
+/// ForgeGIT can go in `folder`: for everyone, the folder is on a drive that's there (an
 /// administrator writes it); just for you, the nearest folder of it that exists takes a new
 /// file. Nothing is left behind (no folder is made just to check).
 #[tauri::command]
@@ -235,7 +235,7 @@ fn check_folder(folder: String, everyone: bool) -> FolderCheck {
             problem: None,
         };
     }
-    let probe = existing.join(format!(".bsa-git-setup-{}", std::process::id()));
+    let probe = existing.join(format!(".forgegit-setup-{}", std::process::id()));
     match std::fs::OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -254,13 +254,13 @@ fn check_folder(folder: String, everyone: bool) -> FolderCheck {
         },
         Err(e) => FolderCheck {
             ok: false,
-            problem: Some(format!("BSA Git can't be installed there ({e}).")),
+            problem: Some(format!("ForgeGIT can't be installed there ({e}).")),
         },
     }
 }
 
-/// Windows' folder picker. A folder that isn't called BSA Git gets one inside it, as
-/// installers do, so BSA Git's files don't mix with others.
+/// Windows' folder picker. A folder that isn't called ForgeGIT gets one inside it, as
+/// installers do, so ForgeGIT's files don't mix with others.
 #[tauri::command]
 async fn choose_folder(app: AppHandle, current: String) -> Option<String> {
     use tauri_plugin_dialog::DialogExt;
@@ -269,7 +269,7 @@ async fn choose_folder(app: AppHandle, current: String) -> Option<String> {
     let picked = tauri::async_runtime::spawn_blocking(move || {
         app.dialog()
             .file()
-            .set_title("Choose where to install BSA Git")
+            .set_title("Choose where to install ForgeGIT")
             .set_directory(start)
             .blocking_pick_folder()
     })
@@ -278,19 +278,19 @@ async fn choose_folder(app: AppHandle, current: String) -> Option<String> {
     let folder = picked.into_path().ok()?;
     let named = folder
         .file_name()
-        .is_some_and(|name| name.eq_ignore_ascii_case("BSA Git"));
+        .is_some_and(|name| name.eq_ignore_ascii_case("ForgeGIT"));
     Some(
         if named {
             folder
         } else {
-            folder.join("BSA Git")
+            folder.join("ForgeGIT")
         }
         .display()
         .to_string(),
     )
 }
 
-/// BSA Git is open (installing would have to close it).
+/// ForgeGIT is open (installing would have to close it).
 #[tauri::command]
 fn running() -> bool {
     platform::running()
@@ -300,7 +300,7 @@ fn running() -> bool {
 #[tauri::command]
 async fn install(folder: String, everyone: bool) -> Result<(), String> {
     if (if everyone { EVERYONE } else { JUST_ME }).is_empty() {
-        return Err("This setup was built without BSA Git inside it.".into());
+        return Err("This setup was built without ForgeGIT inside it.".into());
     }
     let args = installer_args(&["/NS".to_string(), format!("/D={folder}")]);
     tauri::async_runtime::spawn_blocking(move || platform::run_installer(everyone, &args, true))
@@ -308,8 +308,8 @@ async fn install(folder: String, everyone: bool) -> Result<(), String> {
         .map_err(|e| e.to_string())?
 }
 
-/// Started by the updater: update the BSA Git it's for, and close (the installer opens
-/// BSA Git again).
+/// Started by the updater: update the ForgeGIT it's for, and close (the installer opens
+/// ForgeGIT again).
 #[tauri::command]
 async fn update(app: AppHandle, launch: State<'_, Launch>) -> Result<(), String> {
     let launch = launch.inner().clone();
@@ -362,7 +362,7 @@ async fn update(app: AppHandle, launch: State<'_, Launch>) -> Result<(), String>
     Ok(())
 }
 
-/// Uninstall the BSA Git this window is for, and its settings too with `remove_settings`.
+/// Uninstall the ForgeGIT this window is for, and its settings too with `remove_settings`.
 #[tauri::command]
 async fn uninstall(launch: State<'_, Launch>, remove_settings: bool) -> Result<(), String> {
     let folder = launch
@@ -382,7 +382,7 @@ async fn uninstall(launch: State<'_, Launch>, remove_settings: bool) -> Result<(
     .map_err(|e| e.to_string())?
 }
 
-/// Start BSA Git from `folder`, adding a desktop shortcut first if asked.
+/// Start ForgeGIT from `folder`, adding a desktop shortcut first if asked.
 #[tauri::command]
 fn open(folder: String, shortcut: bool) -> Result<(), String> {
     if shortcut {
@@ -392,7 +392,7 @@ fn open(folder: String, shortcut: bool) -> Result<(), String> {
     platform::open(&folder)
 }
 
-/// Add a desktop shortcut without opening BSA Git (closing the window instead).
+/// Add a desktop shortcut without opening ForgeGIT (closing the window instead).
 #[tauri::command]
 fn add_shortcut(folder: String) -> Result<(), String> {
     platform::desktop_shortcut(&folder)
@@ -407,7 +407,7 @@ fn without_window(launch: &Launch) -> i32 {
     };
     let everyone = if launch.update {
         let everyone = install.as_ref().is_some_and(|install| install.everyone);
-        // An update installed as BSA Git quits doesn't ask for an administrator: it waits
+        // An update installed as ForgeGIT quits doesn't ask for an administrator: it waits
         // for Restart to update instead.
         if everyone && !launch.restart {
             return 0;
@@ -448,7 +448,7 @@ fn main() {
             if !args.is_empty() {
                 std::process::exit(platform::run_uninstaller_as_asked(&args));
             }
-            // Started from BSA Git's folder: run from a copy elsewhere, so the folder
+            // Started from ForgeGIT's folder: run from a copy elsewhere, so the folder
             // (this program with it) can go.
             platform::run_from_temporary_copy();
             return;
@@ -493,11 +493,11 @@ fn main() {
         .setup(|app| {
             let launch = app.state::<Launch>();
             let title = if launch.uninstall.is_some() {
-                "Uninstall BSA Git"
+                "Uninstall ForgeGIT"
             } else if launch.update {
-                "Updating BSA Git"
+                "Updating ForgeGIT"
             } else {
-                "Install BSA Git"
+                "Install ForgeGIT"
             };
             let window =
                 WebviewWindowBuilder::new(app, "setup", WebviewUrl::App("index.html".into()))
@@ -511,23 +511,23 @@ fn main() {
                     .theme(Some(tauri::Theme::Dark))
                     .background_color(tauri::window::Color(22, 23, 24, 255))
                     // The window's browser data goes to a temporary folder, not next to the app's.
-                    .data_directory(std::env::temp_dir().join("bsa-git-setup"))
+                    .data_directory(std::env::temp_dir().join("forgegit-setup"))
                     // Shown once it's in place, so it isn't seen moving.
                     .visible(false)
                     // An update's window is only there for the few seconds the update takes,
-                    // and it starts as BSA Git closes, when Windows may leave a program
+                    // and it starts as ForgeGIT closes, when Windows may leave a program
                     // started in the background behind the window in front: it stays on top.
                     .always_on_top(launch.update)
                     .build()?;
-            // An update opens on the display BSA Git's window was on, not the main one.
+            // An update opens on the display ForgeGIT's window was on, not the main one.
             if launch.update {
                 match app_window_middle(app.handle()) {
                     Some(point) => match center_on_display(&window, point) {
-                        Ok(Some(place)) => record::note(&format!("BSA Git was at {point:?}: the window goes to {place:?}")),
-                        Ok(None) => record::note(&format!("BSA Git was at {point:?}, on no display there is now: the window stays in the middle of the main one")),
+                        Ok(Some(place)) => record::note(&format!("ForgeGIT was at {point:?}: the window goes to {place:?}")),
+                        Ok(None) => record::note(&format!("ForgeGIT was at {point:?}, on no display there is now: the window stays in the middle of the main one")),
                         Err(error) => record::note(&format!("couldn't place the window: {error}")),
                     },
-                    None => record::note("where BSA Git was isn't saved: the window stays in the middle of the main one"),
+                    None => record::note("where ForgeGIT was isn't saved: the window stays in the middle of the main one"),
                 }
             }
             window.show()?;
@@ -539,7 +539,7 @@ fn main() {
         .run(tauri::generate_context!());
     if let Err(error) = built {
         record::note(&format!("couldn't start: {error}"));
-        eprintln!("BSA Git's setup couldn't start: {error}");
+        eprintln!("ForgeGIT's setup couldn't start: {error}");
     }
     // The uninstall window ran from a temporary copy of itself: it goes too.
     if uninstalling {
@@ -547,8 +547,8 @@ fn main() {
     }
 }
 
-/// The middle of BSA Git's window, in physical pixels, from where it saves its place
-/// (tauri-plugin-window-state, in its settings folder). BSA Git saves it just before an
+/// The middle of ForgeGIT's window, in physical pixels, from where it saves its place
+/// (tauri-plugin-window-state, in its settings folder). ForgeGIT saves it just before an
 /// update installs.
 fn app_window_middle(app: &AppHandle) -> Option<(i32, i32)> {
     let file = app
@@ -566,7 +566,7 @@ fn app_window_middle(app: &AppHandle) -> Option<(i32, i32)> {
     Some((i32::try_from(x).ok()?, i32::try_from(y).ok()?))
 }
 
-/// Put the window in the middle of the display BSA Git's window was on: where it went, or
+/// Put the window in the middle of the display ForgeGIT's window was on: where it went, or
 /// None when no display has that point now.
 fn center_on_display(
     window: &WebviewWindow,
@@ -633,11 +633,11 @@ mod platform {
 
     /// Don't flash a console window.
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-    /// BSA Git keeps running after the setup closes.
+    /// ForgeGIT keeps running after the setup closes.
     const DETACHED_PROCESS: u32 = 0x0000_0008;
     /// Where the installers record the installed app (their `UNINSTKEY`), in the current
     /// user's registry or the PC's.
-    const UNINSTALL_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\BSA Git";
+    const UNINSTALL_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\ForgeGIT";
     /// What the elevated installer's exit code is when the person said no to Windows.
     const CANCELLED: i32 = 1223;
 
@@ -653,12 +653,12 @@ mod platform {
         };
         base.map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir)
-            .join("BSA Git")
+            .join("ForgeGIT")
             .display()
             .to_string()
     }
 
-    /// BSA Git as installed just for you, then for everyone.
+    /// ForgeGIT as installed just for you, then for everyone.
     pub fn installs() -> Vec<Installed> {
         [
             (windows_registry::CURRENT_USER, false),
@@ -680,13 +680,13 @@ mod platform {
 
     pub fn running() -> bool {
         Command::new("tasklist")
-            .args(["/FI", "IMAGENAME eq bsa-git.exe", "/FO", "CSV", "/NH"])
+            .args(["/FI", "IMAGENAME eq forgegit.exe", "/FO", "CSV", "/NH"])
             .creation_flags(CREATE_NO_WINDOW)
             .output()
             .is_ok_and(|output| {
                 String::from_utf8_lossy(&output.stdout)
                     .to_ascii_lowercase()
-                    .contains("\"bsa-git.exe\"")
+                    .contains("\"forgegit.exe\"")
             })
     }
 
@@ -698,9 +698,9 @@ mod platform {
             (JUST_ME, "user")
         };
         if bytes.is_empty() {
-            return Err("This setup was built without BSA Git inside it.".into());
+            return Err("This setup was built without ForgeGIT inside it.".into());
         }
-        let path = std::env::temp_dir().join(format!("BSA Git-{VERSION}-{kind}-installer.exe"));
+        let path = std::env::temp_dir().join(format!("ForgeGIT-{VERSION}-{kind}-installer.exe"));
         std::fs::write(&path, bytes)
             .map_err(|e| format!("Couldn't unpack the installer ({e})."))?;
         Ok(path)
@@ -734,7 +734,7 @@ mod platform {
             CANCELLED => Err(
                 "Windows didn't get an administrator's permission, so nothing was changed.".into(),
             ),
-            1 => Err("The installer stopped before finishing. Is BSA Git still open?".into()),
+            1 => Err("The installer stopped before finishing. Is ForgeGIT still open?".into()),
             code => Err(format!(
                 "The installer stopped with an error (code {code})."
             )),
@@ -772,7 +772,7 @@ mod platform {
     }
 
     fn app(folder: &str) -> PathBuf {
-        Path::new(folder).join("bsa-git.exe")
+        Path::new(folder).join("forgegit.exe")
     }
 
     pub fn open(folder: &str) -> Result<(), String> {
@@ -781,7 +781,7 @@ mod platform {
             .creation_flags(DETACHED_PROCESS)
             .spawn()
             .map(|_| ())
-            .map_err(|e| format!("Couldn't open BSA Git ({e})."))
+            .map_err(|e| format!("Couldn't open ForgeGIT ({e})."))
     }
 
     /// A shortcut on the desktop, made by Windows' own shell object (through PowerShell),
@@ -791,7 +791,7 @@ mod platform {
         let target = app(folder).display().to_string();
         let script = format!(
             "$desktop = [Environment]::GetFolderPath('Desktop'); \
-             $link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $desktop 'BSA Git.lnk')); \
+             $link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $desktop 'ForgeGIT.lnk')); \
              $link.TargetPath = {}; $link.WorkingDirectory = {}; $link.Save()",
             quote(&target),
             quote(folder)
@@ -821,7 +821,7 @@ mod platform {
         }
     }
 
-    /// This is the uninstall window: installed beside BSA Git as `bsa-git-uninstall.exe`.
+    /// This is the uninstall window: installed beside ForgeGIT as `forgegit-uninstall.exe`.
     pub fn is_uninstaller() -> bool {
         std::env::current_exe()
             .ok()
@@ -832,7 +832,7 @@ mod platform {
             .is_some_and(|name| name.contains("uninstall"))
     }
 
-    /// Run the uninstall window from a copy in the temporary folder, for BSA Git's folder.
+    /// Run the uninstall window from a copy in the temporary folder, for ForgeGIT's folder.
     pub fn run_from_temporary_copy() {
         let Ok(exe) = std::env::current_exe() else {
             return;
@@ -841,7 +841,7 @@ mod platform {
             return;
         };
         let copy =
-            std::env::temp_dir().join(format!("bsa-git-uninstall-{}.exe", std::process::id()));
+            std::env::temp_dir().join(format!("forgegit-uninstall-{}.exe", std::process::id()));
         if std::fs::copy(&exe, &copy).is_ok() {
             let _ = Command::new(&copy)
                 .arg(format!("/UNINSTALL={folder}"))
@@ -874,13 +874,13 @@ mod platform {
             .unwrap_or(2)
     }
 
-    /// Run BSA Git's uninstaller silently (through Windows' administrator prompt, for an
+    /// Run ForgeGIT's uninstaller silently (through Windows' administrator prompt, for an
     /// install for everyone), and wait until it's done: it carries on from a copy of itself,
     /// so its uninstall entry going is the sign.
     pub fn uninstall(folder: &str, everyone: bool) -> Result<(), String> {
         let uninstaller = Path::new(folder).join("uninstall.exe");
         if !uninstaller.is_file() {
-            return Err("BSA Git's uninstaller isn't in its folder any more.".into());
+            return Err("ForgeGIT's uninstaller isn't in its folder any more.".into());
         }
         let code = if everyone {
             elevated(&uninstaller, &["/S".to_string()])?
@@ -918,7 +918,7 @@ mod platform {
             }
             std::thread::sleep(std::time::Duration::from_millis(200));
         }
-        Err("The uninstaller hasn't finished. Is BSA Git still open?".into())
+        Err("The uninstaller hasn't finished. Is ForgeGIT still open?".into())
     }
 
     /// Your settings and the window's data (as the uninstaller's own "Delete the application
@@ -963,7 +963,7 @@ mod platform {
 mod platform {
     use super::Installed;
 
-    const ONLY_WINDOWS: &str = "BSA Git's setup only installs on Windows.";
+    const ONLY_WINDOWS: &str = "ForgeGIT's setup only installs on Windows.";
 
     pub fn can_show_window() -> bool {
         true
@@ -972,7 +972,7 @@ mod platform {
     pub fn default_folder(everyone: bool) -> String {
         std::env::temp_dir()
             .join(if everyone { "everyone" } else { "you" })
-            .join("BSA Git")
+            .join("ForgeGIT")
             .display()
             .to_string()
     }
@@ -1031,17 +1031,17 @@ mod tests {
     #[test]
     fn reads_what_the_updater_starts_it_with() {
         // Tauri's updater: passive, update, restart, the app's own arguments, then ours.
-        let launch = parse(args("/P /UPDATE /R /ARGS /INSTALLED=C:\\Apps\\BSAGit"));
+        let launch = parse(args("/P /UPDATE /R /ARGS /INSTALLED=C:\\Apps\\ForgeGit"));
         assert!(launch.update && launch.restart && !launch.silent && !launch.everyone);
-        assert_eq!(launch.installed.as_deref(), Some("C:\\Apps\\BSAGit"));
+        assert_eq!(launch.installed.as_deref(), Some("C:\\Apps\\ForgeGit"));
         assert_eq!(launch.pass_on, args("/UPDATE /R /ARGS"));
         assert_eq!(installer_args(&launch.pass_on), args("/S /UPDATE /R /ARGS"));
     }
 
     #[test]
-    fn updates_bsa_git_in_its_own_folder() {
+    fn updates_forgegit_in_its_own_folder() {
         let install = Installed {
-            folder: "D:\\My Tools\\BSA Git".into(),
+            folder: "D:\\My Tools\\ForgeGIT".into(),
             version: None,
             everyone: false,
         };
@@ -1049,12 +1049,12 @@ mod tests {
         // The folder it's in goes to the installer, last, whatever the registry says.
         assert_eq!(
             update_args(&launch.pass_on, Some(&install)),
-            ["/S", "/UPDATE", "/R", "/D=D:\\My Tools\\BSA Git"].map(String::from)
+            ["/S", "/UPDATE", "/R", "/D=D:\\My Tools\\ForgeGIT"].map(String::from)
         );
         // A folder that came for it wins, and with nothing installed, nothing's added.
         assert_eq!(
-            update_args(&args("/UPDATE /D=E:\\BSAGit"), Some(&install)),
-            args("/S /UPDATE /D=E:\\BSAGit")
+            update_args(&args("/UPDATE /D=E:\\ForgeGit"), Some(&install)),
+            args("/S /UPDATE /D=E:\\ForgeGit")
         );
         assert_eq!(update_args(&args("/UPDATE"), None), args("/S /UPDATE"));
     }
@@ -1068,35 +1068,35 @@ mod tests {
 
     #[test]
     fn reads_a_silent_install_for_everyone() {
-        let launch = parse(args("/S /D=D:\\Tools\\BSAGit /ALLUSERS /NS"));
+        let launch = parse(args("/S /D=D:\\Tools\\ForgeGit /ALLUSERS /NS"));
         assert!(launch.silent && launch.everyone && !launch.update);
         // The folder goes last, as NSIS wants it.
         assert_eq!(
             installer_args(&launch.pass_on),
-            args("/S /NS /D=D:\\Tools\\BSAGit")
+            args("/S /NS /D=D:\\Tools\\ForgeGit")
         );
     }
 
     #[test]
     fn reads_the_uninstall_window_s_folder() {
-        let launch = parse(["/UNINSTALL=C:\\Users\\maya\\AppData\\Local\\BSA Git".to_owned()]);
+        let launch = parse(["/UNINSTALL=C:\\Users\\maya\\AppData\\Local\\ForgeGIT".to_owned()]);
         assert_eq!(
             launch.uninstall.as_deref(),
-            Some("C:\\Users\\maya\\AppData\\Local\\BSA Git")
+            Some("C:\\Users\\maya\\AppData\\Local\\ForgeGIT")
         );
         assert!(launch.pass_on.is_empty() && !launch.update && !launch.silent);
     }
 
     #[test]
-    fn updates_the_bsa_git_that_asked() {
+    fn updates_the_forgegit_that_asked() {
         let installs = [
             Installed {
-                folder: "C:\\Users\\maya\\AppData\\Local\\BSA Git".into(),
+                folder: "C:\\Users\\maya\\AppData\\Local\\ForgeGIT".into(),
                 version: None,
                 everyone: false,
             },
             Installed {
-                folder: "C:\\Program Files\\BSA Git".into(),
+                folder: "C:\\Program Files\\ForgeGIT".into(),
                 version: None,
                 everyone: true,
             },
@@ -1104,11 +1104,11 @@ mod tests {
         let everyone = |folder: Option<&str>| {
             target(&installs, folder).is_some_and(|install| install.everyone)
         };
-        assert!(everyone(Some("c:\\program files\\bsa git\\")));
+        assert!(everyone(Some("c:\\program files\\forgegit\\")));
         assert!(!everyone(Some(
-            "C:\\Users\\maya\\AppData\\Local\\BSA Git"
+            "C:\\Users\\maya\\AppData\\Local\\ForgeGIT"
         )));
-        // Unknown, or not said (an older BSA Git): the one just for you first.
+        // Unknown, or not said (an older ForgeGIT): the one just for you first.
         assert!(!everyone(Some("D:\\Elsewhere")));
         assert!(!everyone(None));
         assert!(target(&installs[1..], None).is_some_and(|install| install.everyone));
@@ -1116,7 +1116,7 @@ mod tests {
     }
 
     #[test]
-    fn an_update_opens_on_the_display_bsa_git_was_on() {
+    fn an_update_opens_on_the_display_forgegit_was_on() {
         let display = |x, y, width, height, scale| Display {
             x,
             y,

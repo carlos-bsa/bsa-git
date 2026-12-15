@@ -1,4 +1,4 @@
-/* About BSA Git: the logo and version large, the update check under them, then the links. */
+/* About ForgeGIT: the logo and version large, the update check under them, then the links. */
 .dialog.about-window {
   width: min(500px, 100%);
   padding: var(--space-32) var(--space-32) var(--space-24);

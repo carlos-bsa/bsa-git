@@ -49,7 +49,7 @@ export default async function ({ page, demos, folder, step, restoreSize, accessi
     const was = git("rev-parse", "origin/main~6");
     // Your own commits (Maya Chen's, in the demos) aren't counted.
     const others = git("log", "--format=%ae", `${was}..origin/main`).split("\n").filter((email) => email && email !== "maya@example.com").length;
-    await page.evaluate(([path, was]) => localStorage.setItem(`bsa-git.seen.${path}`, JSON.stringify({ at: Date.now() - 2 * 86_400_000, tips: { "origin/main": was } })), [demos.studio, was]);
+    await page.evaluate(([path, was]) => localStorage.setItem(`forgegit.seen.${path}`, JSON.stringify({ at: Date.now() - 2 * 86_400_000, tips: { "origin/main": was } })), [demos.studio, was]);
     await tab("studio").dispatchEvent("mousedown", { button: 0 });
     await row("Add a tavern chair").waitFor({ timeout: 10_000 });
     const banner = page.locator(".since-banner");
@@ -101,7 +101,7 @@ export default async function ({ page, demos, folder, step, restoreSize, accessi
   await step("puts a tab elsewhere by dragging it, or from the keyboard", async () => {
     const tabs = page.locator(".tabs > .tab[data-path]");
     const order = async () => (await tabs.allTextContents()).map((name) => name.trim()).join(", ");
-    const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem("bsa-git.tabs.list")).map((tab) => tab.name).join(", "));
+    const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem("forgegit.tabs.list")).map((tab) => tab.name).join(", "));
     const before = await order();
     // The last tab, dragged in steps past the first one's middle: it goes first, and stays.
     const last = tabs.last();
@@ -254,7 +254,7 @@ export default async function ({ page, demos, folder, step, restoreSize, accessi
   });
 
   await step("opens a folder it's handed from outside, and offers to make a plain folder a repository", async () => {
-    // Explorer's Open in BSA Git while it runs: the copy started with the folder hands it
+    // Explorer's Open in ForgeGIT while it runs: the copy started with the folder hands it
     // to this window, as an event (open_folder.rs).
     const handOver = (path) => page.evaluate((path) => window.__PREVIEW__.emit("open-folder", path), path);
     const sketches = join(folder, "sketches");

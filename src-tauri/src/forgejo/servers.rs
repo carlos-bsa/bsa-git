@@ -11,7 +11,7 @@ use std::time::{Duration, Instant};
 use crate::links::Host;
 
 /// Whether a server runs Forgejo, and until when that holds (None: for as long as
-/// BSA Git runs).
+/// ForgeGIT runs).
 type Known = (bool, Option<Instant>);
 
 /// What's known of each server, by its name (with its port if it has one).

@@ -164,7 +164,7 @@ pub async fn rerun_job(path: &Path, url: String) -> Result<String> {
         }
         Site::Forgejo { repo, .. } => {
             return Err(format!(
-                "BSA Git can't run {}'s jobs again yet: run it there.",
+                "ForgeGIT can't run {}'s jobs again yet: run it there.",
                 repo.site()
             )
             .into());

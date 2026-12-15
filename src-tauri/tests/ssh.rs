@@ -1,12 +1,12 @@
 //! SSH keys: listing the public halves in a folder, and making a new key with ssh-keygen.
 
-use bsa_git_lib::actions::ssh::{generate_in, keys_in};
+use forgegit_lib::actions::ssh::{generate_in, keys_in};
 
 const KEY: &str = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGxQ4oTTN0iSGKNPhlrkKZHzrqLmVp7HmVi2cQ6HTFxa maya@studio-laptop\n";
 
 #[test]
 fn lists_public_keys_and_makes_new_ones() {
-    let dir = std::env::temp_dir().join(format!("bsa-git-ssh-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("forgegit-ssh-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("id_ed25519.pub"), KEY).unwrap();

@@ -1,4 +1,4 @@
-# Contributing to BSA Git
+# Contributing to ForgeGIT
 
 Thanks for helping. Bug reports, ideas and fixes are all welcome.
 
@@ -12,7 +12,7 @@ Everyone taking part is expected to follow the [code of conduct](CODE_OF_CONDUCT
 
 ## Reporting a bug
 
-[Open an issue](https://github.com/carlos-bsa/bsa-git/issues/new/choose) with the bug template. The most useful thing to include is the app's diagnostics: **Help → Copy Diagnostics…** shows the versions of BSA Git, git and Git LFS, your system, how the open repository is set up, and the last git commands that failed. Read it before pasting it: passwords and tokens are left out, but it includes the repository's folder and its remote addresses.
+[Open an issue](https://github.com/carlos-bsa/bsa-git/issues/new/choose) with the bug template. The most useful thing to include is the app's diagnostics: **Help → Copy Diagnostics…** shows the versions of ForgeGIT, git and Git LFS, your system, how the open repository is set up, and the last git commands that failed. Read it before pasting it: passwords and tokens are left out, but it includes the repository's folder and its remote addresses.
 
 ## Suggesting an idea
 
@@ -20,7 +20,7 @@ Open an issue with the idea template, and say what you were trying to do, not on
 
 For anything big, please open an issue before writing the code, so we can agree on the approach first.
 
-BSA Git is in English only, and translations aren't being taken for now: the interface changes too often for them to keep up, and each language is more to maintain. Please don't start one without asking in an issue first.
+ForgeGIT is in English only, and translations aren't being taken for now: the interface changes too often for them to keep up, and each language is more to maintain. Please don't start one without asking in an issue first.
 
 ## Making a change
 

@@ -42,7 +42,7 @@ const WIDTH = 1200;
 const FADE_MS = 200;
 
 const { chromium } = createRequire(import.meta.url)("playwright");
-const projects = join(tmpdir(), "bsa-git-clips", "Projects");
+const projects = join(tmpdir(), "forgegit-clips", "Projects");
 rmSync(projects, { recursive: true, force: true });
 mkdirSync(projects, { recursive: true });
 const locks = await startLockServer({ port: 0 });
@@ -83,12 +83,12 @@ async function open(repo, { theme = "dark", storage = {}, fakes = {}, width = 12
   await page.addInitScript(
     ([pick, fakes, storage, theme]) => {
       window.__PREVIEW__ = { pick, pullRequests: [], ...fakes };
-      localStorage.setItem("bsa-git.fetch.auto", "false");
-      localStorage.setItem("bsa-git.whatsNew.seen", JSON.stringify("999.0.0"));
-      localStorage.setItem("bsa-git.tours.off", "true");
+      localStorage.setItem("forgegit.fetch.auto", "false");
+      localStorage.setItem("forgegit.whatsNew.seen", JSON.stringify("999.0.0"));
+      localStorage.setItem("forgegit.tours.off", "true");
       // Nor the offer to write commit messages with AI (its own smoke step shows it).
-      localStorage.setItem("bsa-git.ai.offered", "true");
-      localStorage.setItem("bsa-git.appearance", JSON.stringify({ theme }));
+      localStorage.setItem("forgegit.ai.offered", "true");
+      localStorage.setItem("forgegit.appearance", JSON.stringify({ theme }));
       for (const [key, value] of Object.entries(storage)) localStorage.setItem(key, JSON.stringify(value));
     },
     [repo ?? null, fakes, storage, theme],
@@ -176,7 +176,7 @@ async function record(page, name, region, actions, { fadeBack = false, width = W
   }
   const end = Date.now();
 
-  const folder = mkdtempSync(join(tmpdir(), "bsa-git-clip-"));
+  const folder = mkdtempSync(join(tmpdir(), "forgegit-clip-"));
   try {
     // At each tick, the newest screenshot by then.
     let at = 0;

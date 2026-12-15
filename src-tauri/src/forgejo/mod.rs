@@ -71,7 +71,7 @@ impl Repo {
     }
 }
 
-/// What to call a Forgejo server in what BSA Git says: Codeberg, or its name.
+/// What to call a Forgejo server in what ForgeGIT says: Codeberg, or its name.
 pub(crate) fn site_name(host: &str) -> String {
     if host == CODEBERG {
         "Codeberg".to_owned()

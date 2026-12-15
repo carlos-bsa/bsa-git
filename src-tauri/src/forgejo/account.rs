@@ -1,7 +1,7 @@
 //! Signing in to Codeberg and other Forgejo servers, and your repositories there, to clone
 //! one from a list. As for GitHub and GitLab, the token is git's: checked with the server,
 //! then kept by git's credential helper with your user name, so cloning and pushing use it
-//! too. BSA Git never stores it itself.
+//! too. ForgeGIT never stores it itself.
 
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;

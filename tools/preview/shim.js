@@ -63,7 +63,7 @@
     try {
       const response = await fetch("/__preview/invoke", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-BSA Git-Preview": "1" },
+        headers: { "Content-Type": "application/json", "X-ForgeGIT-Preview": "1" },
         body: JSON.stringify({ command, args }),
       });
       if (!response.ok) throw `The preview server said ${response.status}`;

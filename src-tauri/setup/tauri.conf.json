@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "BSA Git Setup",
+  "productName": "ForgeGIT Setup",
   "version": "0.1.0",
-  "identifier": "com.blacksmithagency.bsagit.setup",
+  "identifier": "com.blacksmithagency.forgegit.setup",
   "build": {
     "frontendDist": "dist"
   },

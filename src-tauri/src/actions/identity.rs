@@ -201,7 +201,7 @@ fn check_identity(name: &str, email: &str) -> Result<()> {
 }
 
 /// The message new commits start from: git's `commit.template`, which a team can share (a
-/// file in the repository, set up for everyone) or BSA Git keeps for one repository.
+/// file in the repository, set up for everyone) or ForgeGIT keeps for one repository.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct CommitTemplate {
@@ -209,12 +209,12 @@ pub struct CommitTemplate {
     pub text: Option<String>,
     /// The file, as configured.
     pub file: Option<String>,
-    /// It's the one BSA Git keeps for this repository (so it can be edited here).
+    /// It's the one ForgeGIT keeps for this repository (so it can be edited here).
     pub ours: bool,
 }
 
-/// Where BSA Git keeps a repository's own template.
-const OUR_TEMPLATE: &str = "bsa-git-commit-template.txt";
+/// Where ForgeGIT keeps a repository's own template.
+const OUR_TEMPLATE: &str = "forgegit-commit-template.txt";
 
 fn our_template(git: &Git) -> Option<std::path::PathBuf> {
     let dir = git.run(&["rev-parse", "--absolute-git-dir"]).ok()?;

@@ -1,13 +1,13 @@
 //! Finding and running the computer's programs: git, what git runs (git-lfs, hooks), and the
-//! editors, terminals and diff tools BSA Git opens.
+//! editors, terminals and diff tools ForgeGIT opens.
 //!
 //! On a Mac, an app opened from the Finder or the Dock gets only /usr/bin, /bin, /usr/sbin
 //! and /sbin as its `PATH`, not the one a terminal has. So programs from Homebrew,
-//! MacPorts or Nix, like git-lfs, would only be found when BSA Git was started from a
+//! MacPorts or Nix, like git-lfs, would only be found when ForgeGIT was started from a
 //! terminal. The login shell is asked for its `PATH` instead, once, as a terminal would set
 //! it up, and the folders those put programs in are added in case it doesn't have them.
 //!
-//! In its Flatpak, BSA Git is sandboxed, but the programs it starts are the computer's,
+//! In its Flatpak, ForgeGIT is sandboxed, but the programs it starts are the computer's,
 //! outside it: git (a script in the Flatpak hands it to the computer's own, see
 //! `flatpak/git`), and the editors, terminals and diff tools it opens. The computer's
 //! programs are at /run/host inside the sandbox (with `--filesystem=host`), and they run
@@ -23,14 +23,14 @@ use std::time::{Duration, Instant};
 /// Where the computer's own files are, seen from inside the sandbox.
 const HOST: &str = "/run/host";
 
-/// Whether BSA Git is running in its Flatpak.
+/// Whether ForgeGIT is running in its Flatpak.
 pub fn in_flatpak() -> bool {
     std::env::var_os("FLATPAK_ID").is_some()
 }
 
 /// A command for one of the computer's programs (git, ssh, an editor, the login shell…), with
-/// the computer's environment rather than the one an AppImage set up for BSA Git itself
-/// (see [`appimage_changes`]). Every program BSA Git starts goes through here.
+/// the computer's environment rather than the one an AppImage set up for ForgeGIT itself
+/// (see [`appimage_changes`]). Every program ForgeGIT starts goes through here.
 pub(crate) fn program(program: impl AsRef<OsStr>) -> Command {
     let mut command = Command::new(program);
     for (name, value) in outside_appimage() {
@@ -42,7 +42,7 @@ pub(crate) fn program(program: impl AsRef<OsStr>) -> Command {
     command
 }
 
-/// What to change in the environment BSA Git was started with, for the programs it starts:
+/// What to change in the environment ForgeGIT was started with, for the programs it starts:
 /// nothing, except in an AppImage.
 fn outside_appimage() -> &'static [(OsString, Option<OsString>)] {
     static CHANGES: OnceLock<Vec<(OsString, Option<OsString>)>> = OnceLock::new();
@@ -56,7 +56,7 @@ fn outside_appimage() -> &'static [(OsString, Option<OsString>)] {
     )
 }
 
-/// An environment variable as the computer has it: as BSA Git was started with it, without
+/// An environment variable as the computer has it: as ForgeGIT was started with it, without
 /// what an AppImage put in it for itself.
 fn started_var(name: &str) -> Option<OsString> {
     match outside_appimage()
@@ -79,8 +79,8 @@ const SET_BY_APPIMAGE: [&str; 6] = [
     "PYTHONDONTWRITEBYTECODE",
 ];
 
-/// How to undo, for the programs BSA Git starts, what an AppImage's launcher set up for
-/// BSA Git (in `vars`, from the AppImage mounted at `appdir`). It puts its own folders first
+/// How to undo, for the programs ForgeGIT starts, what an AppImage's launcher set up for
+/// ForgeGIT (in `vars`, from the AppImage mounted at `appdir`). It puts its own folders first
 /// in `LD_LIBRARY_PATH`, `PATH`, `PYTHONPATH` and others, and points GTK, GLib and Python at
 /// itself, so a program that inherited them would load the AppImage's libraries instead of
 /// its own: the computer's git then fails to fetch over HTTPS ("symbol lookup error" in
@@ -119,7 +119,7 @@ pub(crate) fn appimage_changes(
 }
 
 /// Where to look for the computer's programs. Outside a Flatpak: the login shell's `PATH` on
-/// a Mac, then the one BSA Git was started with, then where Homebrew, MacPorts and Nix
+/// a Mac, then the one ForgeGIT was started with, then where Homebrew, MacPorts and Nix
 /// put programs. In a Flatpak: the computer's usual folders, as the sandbox sees them, and
 /// the person's own (their home is the same path inside and out).
 pub fn search_path() -> Option<OsString> {
@@ -137,7 +137,7 @@ pub fn search_path() -> Option<OsString> {
     std::env::join_paths(folders).ok()
 }
 
-/// The `PATH` for git and the programs BSA Git starts, outside a Flatpak (see the top).
+/// The `PATH` for git and the programs ForgeGIT starts, outside a Flatpak (see the top).
 fn full_path() -> Option<OsString> {
     let started = started_var("PATH");
     if cfg!(windows) {
@@ -201,7 +201,7 @@ fn usual_folders(home: Option<&Path>, user: Option<&str>) -> Vec<PathBuf> {
 
 /// Said before and after the `PATH` the shell prints, to find it among whatever its startup
 /// files print.
-const MARK: &str = "__BSA_GIT_PATH__";
+const MARK: &str = "__FORGEGIT_PATH__";
 
 /// The `PATH` the login shell at `shell` sets up, as in a new terminal (login and
 /// interactive, so its profile and rc files run), or nothing when it fails or takes over
@@ -287,7 +287,7 @@ pub fn on_host(command: Command) -> Command {
 
 fn wrap(command: &Command) -> Command {
     let mut host = program("flatpak-spawn");
-    // --watch-bus: what it started ends when BSA Git does.
+    // --watch-bus: what it started ends when ForgeGIT does.
     host.arg("--host").arg("--watch-bus");
     if let Some(folder) = command.get_current_dir() {
         let mut flag = OsString::from("--directory=");
@@ -321,8 +321,8 @@ mod tests {
         let d = "/tmp/.mount_tribu";
         [
             ("APPDIR", d.to_owned()),
-            ("APPIMAGE", "/home/rosa/BSA Git.AppImage".to_owned()),
-            ("ARGV0", "./BSA Git.AppImage".to_owned()),
+            ("APPIMAGE", "/home/rosa/ForgeGIT.AppImage".to_owned()),
+            ("ARGV0", "./ForgeGIT.AppImage".to_owned()),
             ("OWD", "/home/rosa".to_owned()),
             (
                 "PATH",
@@ -352,7 +352,7 @@ mod tests {
             // Another AppImage's folder that only starts the same.
             (
                 "EDITOR_HOME",
-                "/tmp/.mount_bsa-git-other/share".to_owned(),
+                "/tmp/.mount_forgegit-other/share".to_owned(),
             ),
         ]
         .into_iter()
@@ -378,7 +378,7 @@ mod tests {
         for name in ["LD_LIBRARY_PATH", "PYTHONHOME", "GDK_PIXBUF_MODULE_FILE"] {
             assert_eq!(change(name), Some(None), "{name}");
         }
-        // Set by the launcher for BSA Git alone.
+        // Set by the launcher for ForgeGIT alone.
         for name in [
             "APPDIR",
             "APPIMAGE",

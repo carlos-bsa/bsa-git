@@ -20,7 +20,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const expected = join(here, "catalogue");
 const update = process.argv.includes("--update");
 const outAt = process.argv.indexOf("--out");
-const out = outAt > 0 ? resolve(process.argv[outAt + 1]) : mkdtempSync(join(tmpdir(), "bsa-git-catalogue-"));
+const out = outAt > 0 ? resolve(process.argv[outAt + 1]) : mkdtempSync(join(tmpdir(), "forgegit-catalogue-"));
 mkdirSync(out, { recursive: true });
 
 let chromium;

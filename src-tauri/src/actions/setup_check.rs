@@ -522,7 +522,7 @@ pub(super) fn fix_setup(git: &Git, workdir: &Path, fix: SetupFix) -> Result<Stri
                 text.push('\n');
             }
             text.push_str(
-                "\n# The engine's own folders, made on each computer (added by BSA Git)\n",
+                "\n# The engine's own folders, made on each computer (added by ForgeGIT)\n",
             );
             for pattern in &patterns {
                 text.push_str(pattern);

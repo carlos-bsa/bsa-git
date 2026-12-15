@@ -11,7 +11,7 @@ interface Props {
   onOpen: () => void;
 }
 
-/** What can be said about a binary file BSA Git can't show: its sizes, and a way to compare it in your diff tool. */
+/** What can be said about a binary file ForgeGIT can't show: its sizes, and a way to compare it in your diff tool. */
 export function DiffBinary({ diff, tool, onOpen }: Props) {
   return (
     <div className="diff-message">
@@ -24,7 +24,7 @@ export function DiffBinary({ diff, tool, onOpen }: Props) {
           ? t("diffBinary.yourDiffToolCanShowIt")
           : diff.lfs
             ? t("diffBinary.itsContentsArentTextSoThey")
-            : t("diffBinary.bsaGitShowsTextPicturesSoundsVideos")}
+            : t("diffBinary.forgeGitShowsTextPicturesSoundsVideos")}
       </span>
       <Button kind="outline" className="diff-message-action" onClick={onOpen}>
         <ExternalLinkIcon size={13} />

@@ -30,7 +30,7 @@ async function rest(page, at) {
 }
 
 /** The window for the clips, without the sidebar: 16:10. */
-const WINDOW = { width: 1280, height: 800, storage: { "bsa-git.sidebar.open": false } };
+const WINDOW = { width: 1280, height: 800, storage: { "forgegit.sidebar.open": false } };
 
 /** The bottom right corner of the window: where the pointer waits. */
 const CORNER = { x: WINDOW.width - 1, y: WINDOW.height - 1 };
@@ -266,7 +266,7 @@ export default {
   async accounts({ open, point, pause, demos, record }) {
     const page = await open(demos.notebook, {
       ...WINDOW,
-      storage: { ...WINDOW.storage, "bsa-git.accounts.signedIn": GITHUB_ACCOUNTS },
+      storage: { ...WINDOW.storage, "forgegit.accounts.signedIn": GITHUB_ACCOUNTS },
       fakes: {
         github: { account: { login: "maya-chen", name: "Maya Chen" }, others: { "maya-acme": { login: "maya-acme", name: "Maya Chen" } } },
         repoAccount: {
@@ -386,7 +386,7 @@ export default {
       sshKey: identity.sshKey && join(demos.sshDir, identity.sshKey),
     }));
     const git = (...args) => execFileSync("git", ["-C", demos.notebook, ...args], { encoding: "utf8", env: { ...process.env, ...demoEnv(demos) } });
-    const page = await open(demos.notebook, { ...WINDOW, storage: { ...WINDOW.storage, "bsa-git.identities": identities } });
+    const page = await open(demos.notebook, { ...WINDOW, storage: { ...WINDOW.storage, "forgegit.identities": identities } });
     try {
       await page.emulateMedia({ reducedMotion: "reduce" });
       const chip = page.locator(".status-bar .status-identity");

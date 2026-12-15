@@ -65,7 +65,7 @@ export function ErrorScreen({ problem, log }: { problem: string; log: string | n
   const [copied, setCopied] = useState(false);
   const [headline] = problem.split("\n");
   const copy = async () => {
-    await copyText(t("errorScreen.bsaGitStoppedWithAnErrorProblem", { problem }));
+    await copyText(t("errorScreen.forgeGitStoppedWithAnErrorProblem", { problem }));
     setCopied(true);
   };
   return (

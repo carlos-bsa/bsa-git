@@ -5,8 +5,8 @@
 mod common;
 
 use common::{TempRepo, failure, outcome, remote_turn, run};
-use bsa_git_lib::actions::Action;
-use bsa_git_lib::error::ErrorKind;
+use forgegit_lib::actions::Action;
+use forgegit_lib::error::ErrorKind;
 
 fn push() -> Action {
     Action::Push {
@@ -79,7 +79,7 @@ fn updates_a_branch_that_isnt_checked_out_and_undoes_it() {
     // The reflog says what moved it.
     assert!(
         bob.git(&["reflog", "-1", "main"])
-            .contains("BSA Git: update from origin/main")
+            .contains("ForgeGIT: update from origin/main")
     );
 
     // Undone, main is back where it was; and again, it's up to date.

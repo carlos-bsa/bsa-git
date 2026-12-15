@@ -150,7 +150,7 @@ export default async function ({ page, demos, folder, step, expect, accessible, 
     } finally {
       // As it was, for the steps after.
       for (let tries = 0; tries < 3 && (await page.locator(".settings-window, .context-menu").count()) > 0; tries++) await page.keyboard.press("Escape");
-      await page.evaluate(() => localStorage.removeItem("bsa-git.fetch.updateOthers"));
+      await page.evaluate(() => localStorage.removeItem("forgegit.fetch.updateOthers"));
       git("push", "-q", "origin", ":refs/heads/shared");
       git("branch", "-q", "-D", "shared");
       git("update-ref", "refs/heads/feature/export", exportWas);
@@ -216,8 +216,8 @@ export default async function ({ page, demos, folder, step, expect, accessible, 
       git("remote", "set-url", "origin", was);
       // Where origin's branches come from, as remembered: back at its own address, so the next
       // fetch doesn't take it for a move.
-      git("config", "bsa-git.origin.fetchedfrom", was);
-      for (const line of git("for-each-ref", "--format=%(refname)", "refs/remotes/origin/", "refs/bsa-git/gone/", "refs/bsa-git/moved/").split("\n").filter(Boolean)) {
+      git("config", "forgegit.origin.fetchedfrom", was);
+      for (const line of git("for-each-ref", "--format=%(refname)", "refs/remotes/origin/", "refs/forgegit/gone/", "refs/forgegit/moved/").split("\n").filter(Boolean)) {
         if (line !== "refs/remotes/origin/HEAD") git("update-ref", "-d", line);
       }
       for (const line of remembered) {
@@ -407,14 +407,14 @@ export default async function ({ page, demos, folder, step, expect, accessible, 
     await dialog.getByLabel("Repository").fill(remote);
     await dialog.getByRole("button", { name: "Export", exact: true }).click();
     await page.locator(".toast", { hasText: "Exported your settings to the repository" }).waitFor({ timeout: 20_000 });
-    const exported = JSON.parse(execFileSync("git", ["--git-dir", remote, "show", "HEAD:bsa-git-settings.json"], { encoding: "utf8" }));
-    expect(exported.app === "BSA Git" && Object.keys(exported.settings).length > 3, "the settings weren't committed");
+    const exported = JSON.parse(execFileSync("git", ["--git-dir", remote, "show", "HEAD:forgegit-settings.json"], { encoding: "utf8" }));
+    expect(exported.app === "ForgeGIT" && Object.keys(exported.settings).length > 3, "the settings weren't committed");
     await settings.getByRole("button", { name: "Import from a repository…" }).click();
     expect((await dialog.getByLabel("Repository").inputValue()) === remote, "the link wasn't remembered");
     const reloaded = page.waitForEvent("load", { timeout: 15_000 });
     await dialog.getByRole("button", { name: "Import", exact: true }).click();
     await page.locator(".toast", { hasText: "Imported" }).waitFor({ timeout: 20_000 });
-    // BSA Git starts again with them.
+    // ForgeGIT starts again with them.
     await reloaded;
   });
 }

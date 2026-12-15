@@ -26,7 +26,7 @@ export interface CommitDraft {
 export const EMPTY_DRAFT: CommitDraft = { summary: "", description: "", amend: false };
 
 /** Sent when a repository's commit message template changes, so the commit box reads it again. */
-export const TEMPLATE_CHANGED = "bsa-git:commit-template";
+export const TEMPLATE_CHANGED = "forgegit:commit-template";
 
 interface Props {
   snapshot: RepoSnapshot;

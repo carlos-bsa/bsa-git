@@ -140,7 +140,7 @@ describe("appearance", () => {
     expect(lanePalette(DEFAULT_APPEARANCE, "dark")).toEqual(LANE_PALETTES.vivid.dark);
   });
 
-  it("colours each branch its own way until asked to colour them by kind, with the kinds BSA Git starts with", () => {
+  it("colours each branch its own way until asked to colour them by kind, with the kinds ForgeGIT starts with", () => {
     const start = normalizeAppearance({});
     expect(start.branchColours).toBe("own");
     expect(start.mainNames).toEqual(["main", "master"]);

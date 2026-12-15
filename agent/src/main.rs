@@ -1,10 +1,10 @@
-//! bsa-git-agent: BSA Git's helper inside WSL.
+//! forgegit-agent: ForgeGIT's helper inside WSL.
 //!
 //! The Windows app can't see file changes in a repository inside WSL (Windows gets no
 //! change notifications through \\wsl.localhost), and every git command it runs there
 //! starts wsl.exe again. The agent fixes both: the app starts it once per distribution,
 //!
-//!     wsl.exe --distribution Ubuntu --exec ~/.local/share/bsa-git/bsa-git-agent serve
+//!     wsl.exe --distribution Ubuntu --exec ~/.local/share/forgegit/forgegit-agent serve
 //!
 //! and talks to it over stdin and stdout (see protocol.rs). It watches repositories with
 //! inotify and runs git commands in the distribution. It stops when the app closes its
@@ -33,9 +33,9 @@ fn main() {
     match arg.as_str() {
         "serve" => serve(),
         // The app compares this with the agent it ships to decide whether to reinstall.
-        "--version" | "version" => println!("bsa-git-agent {VERSION} protocol {PROTOCOL}"),
+        "--version" | "version" => println!("forgegit-agent {VERSION} protocol {PROTOCOL}"),
         _ => {
-            eprintln!("bsa-git-agent {VERSION}: BSA Git starts this itself. Usage: bsa-git-agent serve | --version");
+            eprintln!("forgegit-agent {VERSION}: ForgeGIT starts this itself. Usage: forgegit-agent serve | --version");
             std::process::exit(2);
         }
     }
@@ -54,13 +54,13 @@ fn serve() {
             Ok(request) => request,
             Err(e) => {
                 // Without an id there's no one to answer: say so on stderr, which the app logs.
-                eprintln!("bsa-git-agent: can't read request {line:?}: {e}");
+                eprintln!("forgegit-agent: can't read request {line:?}: {e}");
                 continue;
             }
         };
         let id = request.id;
         match request.op {
-            Op::Hello => out.ok(id, Hello { agent: "bsa-git-agent", version: VERSION, protocol: PROTOCOL }),
+            Op::Hello => out.ok(id, Hello { agent: "forgegit-agent", version: VERSION, protocol: PROTOCOL }),
             Op::Watch { root } => match watchers.watch(&root, out.clone()) {
                 Ok(()) => out.ok(id, ()),
                 Err(e) => out.err(id, e),

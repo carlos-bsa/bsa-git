@@ -20,14 +20,14 @@ use crate::error::{Error, Result};
 use crate::git::{Git, Progress, without_credentials};
 
 /// Where a remembered branch the remote no longer has is set aside, when its work isn't
-/// anywhere else here: `refs/bsa-git/gone/<remote>/<branch>`, until it's kept as a branch
+/// anywhere else here: `refs/forgegit/gone/<remote>/<branch>`, until it's kept as a branch
 /// or forgotten.
-pub(super) const SET_ASIDE: &str = "refs/bsa-git/gone/";
+pub(super) const SET_ASIDE: &str = "refs/forgegit/gone/";
 /// Where a remembered branch is set aside when its remote was pointed at a new address (outside
-/// BSA Git) that doesn't have it, whether or not its work is anywhere else here:
-/// `refs/bsa-git/moved/<remote>/<branch>`. A branch's name matters as much as its commits
+/// ForgeGIT) that doesn't have it, whether or not its work is anywhere else here:
+/// `refs/forgegit/moved/<remote>/<branch>`. A branch's name matters as much as its commits
 /// when a repository moves: `main` holds nothing `develop` doesn't, but it's still `main`.
-pub(super) const MOVED: &str = "refs/bsa-git/moved/";
+pub(super) const MOVED: &str = "refs/forgegit/moved/";
 
 /// The branches `remote` (a remote's name, or an address) has now, asked of it: each one's
 /// name and commit.
@@ -111,13 +111,13 @@ fn landed(git: &Git, base: &str, tip: &str) -> bool {
             "-p",
             start.trim(),
             "-m",
-            "BSA Git: was it squashed?",
+            "ForgeGIT: was it squashed?",
         ],
         &[
-            ("GIT_AUTHOR_NAME", "BSA Git"),
-            ("GIT_AUTHOR_EMAIL", "bsa-git@localhost"),
-            ("GIT_COMMITTER_NAME", "BSA Git"),
-            ("GIT_COMMITTER_EMAIL", "bsa-git@localhost"),
+            ("GIT_AUTHOR_NAME", "ForgeGIT"),
+            ("GIT_AUTHOR_EMAIL", "forgegit@localhost"),
+            ("GIT_COMMITTER_NAME", "ForgeGIT"),
+            ("GIT_COMMITTER_EMAIL", "forgegit@localhost"),
         ],
     );
     let Ok(squashed) = squashed else {
@@ -161,7 +161,7 @@ pub(super) fn tidy_gone(git: &Git, remotes: &[String]) -> SetAside {
         let (Ok(theirs), Ok(ours)) = (heads_at(git, remote), remembered(git, remote)) else {
             continue;
         };
-        // Pointed at a new address since the last fetch, outside BSA Git, or at one that
+        // Pointed at a new address since the last fetch, outside ForgeGIT, or at one that
         // has none of the branches it remembers (an empty one, for a copied repository): the
         // branches it remembers are the old address's, and every one the new address lacks
         // is kept, even with no commits of its own, as the repository is moving.
@@ -218,9 +218,9 @@ pub(super) struct SetAside {
 }
 
 /// Where a remote's address is remembered from its last fetch, to tell when it's been pointed
-/// somewhere new: `bsa-git.<remote>.fetchedfrom` in the repository's config.
+/// somewhere new: `forgegit.<remote>.fetchedfrom` in the repository's config.
 fn address_key(remote: &str) -> String {
-    format!("bsa-git.{remote}.fetchedfrom")
+    format!("forgegit.{remote}.fetchedfrom")
 }
 
 /// `remote`'s address now, without a password or token in it.

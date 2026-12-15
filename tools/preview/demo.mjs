@@ -1,4 +1,4 @@
-// Builds demo repositories to try BSA Git on, with made-up people:
+// Builds demo repositories to try ForgeGIT on, with made-up people:
 //
 //   notebook   a small app: feature branches, merges, tags, a stash, uncommitted work,
 //              and a local "origin" that a teammate has pushed to since the last fetch
@@ -115,7 +115,7 @@ function png(size, paint) {
 }
 
 /**
- * An Unreal asset, as far as BSA Git reads one: the package tag, filler standing in for
+ * An Unreal asset, as far as ForgeGIT reads one: the package tag, filler standing in for
  * the rest, and the thumbnail Unreal saves in it (a 256 × 256 PNG of `paint`).
  */
 function uasset(filler, paint) {
@@ -225,7 +225,7 @@ function sign(mug) {
 }
 
 /**
- * An actor saved in its own file by Unreal Engine (World Partition), as far as BSA Git
+ * An actor saved in its own file by Unreal Engine (World Partition), as far as ForgeGIT
  * reads one: a name table that lists "ActorLabel", then the asset registry's object, class
  * and tags. The rest of a real package is left out (filler stands in for it).
  */
@@ -330,7 +330,7 @@ function boxes(list) {
   const min = [0, 1, 2].map((axis) => Math.min(...positions.filter((_, i) => i % 3 === axis)));
   const max = [0, 1, 2].map((axis) => Math.max(...positions.filter((_, i) => i % 3 === axis)));
   const json = {
-    asset: { version: "2.0", generator: "BSA Git demo" },
+    asset: { version: "2.0", generator: "ForgeGIT demo" },
     scene: 0,
     scenes: [{ nodes: [0] }],
     nodes: [{ mesh: 0 }],
@@ -378,7 +378,7 @@ const days = (n) => n * 86400;
 const now = () => Math.floor(Date.now() / 1000);
 
 /**
- * A Blender file, as far as BSA Git reads one: the header, a render block, the preview
+ * A Blender file, as far as ForgeGIT reads one: the header, a render block, the preview
  * picture Blender saves (128 × 128, RGBA, bottom row first), and the end. A stool on a grey
  * backdrop, with a back when `back`.
  */
@@ -1264,7 +1264,7 @@ export function demoForksElsewhere() {
 }
 
 export function demoEnv(demos) {
-  return { ...DEMO_ENV, GIT_CONFIG_GLOBAL: demos.globalConfig, BSA_GIT_SSH_DIR: demos.sshDir };
+  return { ...DEMO_ENV, GIT_CONFIG_GLOBAL: demos.globalConfig, FORGEGIT_SSH_DIR: demos.sshDir };
 }
 
 /**
@@ -1279,7 +1279,7 @@ function writeDemoSshKeys(root) {
 }
 
 /** Build every demo repository in `root`. Resolves to their folders. */
-export function buildDemos(root = join(tmpdir(), "bsa-git-demo"), options = {}) {
+export function buildDemos(root = join(tmpdir(), "forgegit-demo"), options = {}) {
   mkdirSync(root, { recursive: true });
   const configFile = join(root, "empty.gitconfig");
   writeFileSync(configFile, "");

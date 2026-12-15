@@ -105,7 +105,7 @@ export function useRepository({ setTabs, setActiveTab, firstParentOnly, onlyPath
           return index < 0 ? [...tabs, tab] : tabs.map((t, i) => (i === index ? tab : t));
         });
         setActiveTab(next.path);
-        setWindowTitle(t("useRepository.nextnameBsaGit", { nextName: next.name }));
+        setWindowTitle(t("useRepository.nextnameForgeGit", { nextName: next.name }));
         setBusy(null);
         const full = await openRepository(path, limit, true, firstParent, readVisibility(next.path)).catch(() => null);
         if (current() && full?.worktree) setSnapshot(full);
@@ -184,10 +184,10 @@ export function useRepository({ setTabs, setActiveTab, firstParentOnly, onlyPath
     blockFocusRefresh.current = false;
     latest.current.events.closed();
     latest.current.setActiveTab(null);
-    setWindowTitle("BSA Git");
+    setWindowTitle("ForgeGIT");
   }, []);
 
-  // On launch, the folders BSA Git was started with (Explorer's Open in BSA Git), each in
+  // On launch, the folders ForgeGIT was started with (Explorer's Open in ForgeGIT), each in
   // its tab; or else your tabs again (or the last repository).
   useEffect(() => {
     let live = true;

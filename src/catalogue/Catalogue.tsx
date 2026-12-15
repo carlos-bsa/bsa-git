@@ -55,7 +55,7 @@ function Page({ theme }: { theme: "dark" | "light" }) {
       <header className="catalogue-head">
         <Icons.Logo size={28} />
         <div>
-          <h1>BSA Git's building blocks</h1>
+          <h1>ForgeGIT's building blocks</h1>
           <p>{theme === "dark" ? "Dark" : "Light"}, with the default accent. The scales and colours are in theme.css; the parts in src/components/ui.</p>
         </div>
       </header>

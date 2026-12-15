@@ -160,7 +160,7 @@ fn limit_hint(message: String) -> String {
     if message.contains("No space left") || message.contains("os error 28") || message.contains("MaxFilesWatch") {
         format!(
             "{message}. The distribution's inotify watch limit is reached: raise it with \
-             `echo fs.inotify.max_user_watches=524288 | sudo tee /etc/sysctl.d/60-bsa-git.conf && sudo sysctl --system`."
+             `echo fs.inotify.max_user_watches=524288 | sudo tee /etc/sysctl.d/60-forgegit.conf && sudo sysctl --system`."
         )
     } else {
         message

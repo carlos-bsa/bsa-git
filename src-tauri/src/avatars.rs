@@ -487,7 +487,7 @@ async fn download(client: &reqwest::Client, url: &str) -> std::result::Result<Op
 mod tests {
     #[test]
     fn keeps_pictures_on_disk_by_a_hash_and_forgets_them() {
-        let folder = std::env::temp_dir().join(format!("bsa-git-avatars-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("forgegit-avatars-{}", std::process::id()));
         keep_in(folder.clone());
         let picture = Some("data:image/png;base64,AAAA".to_owned());
         to_disk("rosa@example.com", &picture);

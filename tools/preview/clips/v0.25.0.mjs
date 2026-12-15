@@ -44,7 +44,7 @@ function textAt(cell, chars) {
 }
 
 /** The window for the clips, without the sidebar: 16:10. */
-const WINDOW = { width: 1280, height: 800, storage: { "bsa-git.sidebar.open": false } };
+const WINDOW = { width: 1280, height: 800, storage: { "forgegit.sidebar.open": false } };
 
 /** The bottom right corner of the window: where the pointer waits. */
 const CORNER = { x: WINDOW.width - 1, y: WINDOW.height - 1 };

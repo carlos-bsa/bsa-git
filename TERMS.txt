@@ -1,22 +1,22 @@
-BSA Git terms of use
+ForgeGIT terms of use
 
-BSA Git is free, open-source software, made available under the MIT licence, which is at the end of these terms. By installing or using BSA Git, you agree to these terms. They say in plain words what the licence already says, and add nothing that takes away any of its permissions.
+ForgeGIT is free, open-source software, made available under the MIT licence, which is at the end of these terms. By installing or using ForgeGIT, you agree to these terms. They say in plain words what the licence already says, and add nothing that takes away any of its permissions.
 
-1. Use it at your own risk. BSA Git is provided as is, without any warranty. It runs your own git on your own repositories, and git can change, rewrite or delete work: a reset, a rebase, a force push or a discard does what it says. BSA Git can also have bugs.
+1. Use it at your own risk. ForgeGIT is provided as is, without any warranty. It runs your own git on your own repositories, and git can change, rewrite or delete work: a reset, a rebase, a force push or a discard does what it says. ForgeGIT can also have bugs.
 
-2. Keep backups. Undo, local history and BSA Git's branch backups help, but they can't always bring work back. Push your work to a remote, or keep other copies of anything you can't afford to lose.
+2. Keep backups. Undo, local history and ForgeGIT's branch backups help, but they can't always bring work back. Push your work to a remote, or keep other copies of anything you can't afford to lose.
 
 3. You're responsible for how you use it: the repositories you change, what you push and where, and keeping to the terms of the services you connect it to, such as GitHub and GitLab.
 
-4. Nobody who makes BSA Git is responsible for what happens to your projects. As far as the law allows, the people who make or contribute to BSA Git aren't liable for any loss or damage that comes from using it or from not being able to use it, including lost or changed work, broken or corrupted repositories, lost commits or files, downtime, or lost time or money.
+4. Nobody who makes ForgeGIT is responsible for what happens to your projects. As far as the law allows, the people who make or contribute to ForgeGIT aren't liable for any loss or damage that comes from using it or from not being able to use it, including lost or changed work, broken or corrupted repositories, lost commits or files, downtime, or lost time or money.
 
-5. Your data stays yours. BSA Git has no account, no ads and no tracking. It talks only to the services you connect it to, and to GitHub to check for updates. PRIVACY.md, in BSA Git's source code, says what it sends where.
+5. Your data stays yours. ForgeGIT has no account, no ads and no tracking. It talks only to the services you connect it to, and to GitHub to check for updates. PRIVACY.md, in ForgeGIT's source code, says what it sends where.
 
 6. Later versions may come with updated terms. The terms that come with a version are the ones that apply to it.
 
 The MIT licence
 
-Copyright (c) 2026 Blacksmith Agency (BSA Git modifications)
+Copyright (c) 2026 Blacksmith Agency (ForgeGIT modifications)
 Copyright (c) 2026 Bogdan Roatis (original Tributary code)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:

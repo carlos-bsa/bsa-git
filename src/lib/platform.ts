@@ -3,7 +3,7 @@ export const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent);
 /** The label of the main shortcut modifier key on this platform. */
 export const modKey = isMac ? "⌘" : "Ctrl+";
 
-/** On Windows, BSA Git draws its own title bar buttons in the tab bar. */
+/** On Windows, ForgeGIT draws its own title bar buttons in the tab bar. */
 export const isWindows = /Windows/.test(navigator.userAgent);
 
 /**

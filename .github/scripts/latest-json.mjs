@@ -1,4 +1,4 @@
-// Writes latest.json, which BSA Git reads to find and verify new versions.
+// Writes latest.json, which ForgeGIT reads to find and verify new versions.
 //
 //   node latest-json.mjs <repository> <tag> <assets.json> <folder with the .sig files> <out file> [notes file]
 //
@@ -31,7 +31,7 @@ function signed(suffix) {
 }
 
 const platforms = {};
-// Windows: BSA Git's setup, which updates the copy that runs it (just for you, or for
+// Windows: ForgeGIT's setup, which updates the copy that runs it (just for you, or for
 // everyone on the PC), for x64 and for ARM.
 for (const [arch, suffix] of [["x86_64", "_x64-setup.exe"], ["aarch64", "_arm64-setup.exe"]]) {
   const windows = signed(suffix);

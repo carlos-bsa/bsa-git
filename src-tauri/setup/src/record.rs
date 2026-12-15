@@ -1,6 +1,6 @@
 //! A short record of what the setup did, for when something goes unseen: how it was
 //! started, where its window went, how long the installer took and how it ended. It's
-//! `setup.log` in BSA Git's log folder, beside its `problems.log` (Help → Diagnostics shows
+//! `setup.log` in ForgeGIT's log folder, beside its `problems.log` (Help → Diagnostics shows
 //! the folder), and starts over past 64 KB.
 
 use std::fs::{self, OpenOptions};
@@ -11,14 +11,14 @@ use std::time::{SystemTime, UNIX_EPOCH};
 /// The log starts over (the old one kept beside it) past this size.
 const MAX_SIZE: u64 = 64 * 1024;
 
-/// Where the log goes: BSA Git's log folder (on Windows, where Tauri puts it for the app).
+/// Where the log goes: ForgeGIT's log folder (on Windows, where Tauri puts it for the app).
 fn file() -> Option<PathBuf> {
     #[cfg(windows)]
     let folder = PathBuf::from(std::env::var_os("LOCALAPPDATA")?)
         .join(crate::APP_ID)
         .join("logs");
     #[cfg(not(windows))]
-    let folder = std::env::temp_dir().join("bsa-git-setup");
+    let folder = std::env::temp_dir().join("forgegit-setup");
     Some(folder.join("setup.log"))
 }
 

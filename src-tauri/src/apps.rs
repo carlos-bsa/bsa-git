@@ -393,7 +393,7 @@ mod tests {
 
     #[test]
     fn finds_programs_on_the_path() {
-        let dir = std::env::temp_dir().join(format!("bsa-git-apps-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("forgegit-apps-{}", std::process::id()));
         let _ = std::fs::create_dir_all(&dir);
         let name = if cfg!(windows) {
             "fake-editor.exe"

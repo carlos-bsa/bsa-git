@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Runs a Forgejo server in Docker for the `server_` tests in src-tauri/tests/forgejo.rs, at
-# https://git.studio.test:3000: a name that doesn't say Forgejo, so BSA Git has to find out
+# https://git.studio.test:3000: a name that doesn't say Forgejo, so ForgeGIT has to find out
 # what the server runs. Its certificate comes from a test authority made here, and two people
 # have access tokens: maya, who owns the repositories, and rosa, who reviews.
 #
 #   .github/scripts/forgejo.sh    (on Linux, with Docker and sudo)
 #
 # It adds the name to /etc/hosts and the authority to the system's certificates, which git
-# and BSA Git both trust: it's meant for a throwaway computer, like GitHub's runners. The
-# tests read the server and the tokens from BSA_GIT_FORGEJO_HOST, BSA_GIT_FORGEJO_TOKEN
-# and BSA_GIT_FORGEJO_REVIEWER_TOKEN, written to $GITHUB_ENV (or printed, to export).
+# and ForgeGIT both trust: it's meant for a throwaway computer, like GitHub's runners. The
+# tests read the server and the tokens from FORGEGIT_FORGEJO_HOST, FORGEGIT_FORGEJO_TOKEN
+# and FORGEGIT_FORGEJO_REVIEWER_TOKEN, written to $GITHUB_ENV (or printed, to export).
 set -euo pipefail
 
 host=git.studio.test
@@ -31,7 +31,7 @@ retry() {
 certs=$(mktemp -d)
 mkdir "$certs/server"
 openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 2 \
-  -subj "/CN=BSA Git tests" -keyout "$certs/ca.key" -out "$certs/ca.crt" 2>/dev/null
+  -subj "/CN=ForgeGIT tests" -keyout "$certs/ca.key" -out "$certs/ca.crt" 2>/dev/null
 openssl req -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes \
   -subj "/CN=$host" -keyout "$certs/server/server.key" -out "$certs/server.csr" 2>/dev/null
 printf 'subjectAltName=DNS:%s\nbasicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=serverAuth\n' "$host" >"$certs/server.ext"
@@ -43,7 +43,7 @@ chmod a+rx "$certs/server"
 chmod a+r "$certs/server/server.crt" "$certs/server/server.key"
 
 echo "127.0.0.1 $host" | sudo tee -a /etc/hosts >/dev/null
-sudo cp "$certs/ca.crt" /usr/local/share/ca-certificates/bsa-git-tests.crt
+sudo cp "$certs/ca.crt" /usr/local/share/ca-certificates/forgegit-tests.crt
 sudo update-ca-certificates >/dev/null
 
 retry docker pull --quiet "$image"
@@ -96,6 +96,6 @@ if [ -n "${GITHUB_ENV:-}" ]; then
   echo "::add-mask::$maya"
   echo "::add-mask::$rosa"
 fi
-say BSA_GIT_FORGEJO_HOST "$host:$port"
-say BSA_GIT_FORGEJO_TOKEN "$maya"
-say BSA_GIT_FORGEJO_REVIEWER_TOKEN "$rosa"
+say FORGEGIT_FORGEJO_HOST "$host:$port"
+say FORGEGIT_FORGEJO_TOKEN "$maya"
+say FORGEGIT_FORGEJO_REVIEWER_TOKEN "$rosa"

@@ -1,9 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "BSA Git",
-  "mainBinaryName": "bsa-git",
+  "productName": "ForgeGIT",
+  "mainBinaryName": "forgegit",
   "version": "0.1.0",
-  "identifier": "com.blacksmithagency.bsagit",
+  "identifier": "com.blacksmithagency.forgegit",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -13,7 +13,7 @@
   "app": {
     "windows": [
       {
-        "title": "BSA Git",
+        "title": "ForgeGIT",
         "visible": false,
         "width": 1280,
         "height": 800,

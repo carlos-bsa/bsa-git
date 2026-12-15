@@ -1,5 +1,5 @@
 import { t } from "../i18n";
-// How BSA Git looks: light or dark, the accent colour, the graph's colours and the diff
+// How ForgeGIT looks: light or dark, the accent colour, the graph's colours and the diff
 // colours. The stylesheet's colours are roles (styles.css :root); this sets the ones that
 // depend on the accent, and the attributes that switch the others.
 
@@ -41,7 +41,7 @@ export const CHECK_DEFAULTS: Record<Theme, Record<CheckState, string>> = {
 
 /** How the branches are coloured: each its own colour, or the colour of its kind of branch. */
 export type BranchColouring = "own" | "kinds";
-/** The kinds of branch BSA Git starts with, whose colours follow the theme until you pick your own. */
+/** The kinds of branch ForgeGIT starts with, whose colours follow the theme until you pick your own. */
 export type KindPreset = "features" | "fixes" | "releases";
 
 /**
@@ -56,7 +56,7 @@ export interface BranchKind {
   preset?: KindPreset;
 }
 
-/** The theme's colours for the main branch, the kinds BSA Git starts with, and everything else. */
+/** The theme's colours for the main branch, the kinds ForgeGIT starts with, and everything else. */
 export const BRANCH_COLOURS: Record<Theme, Record<"main" | KindPreset | "other", string>> = {
   dark: { main: "#c9a46e", features: "#1fb5ff", fixes: "#ff5a5f", releases: "#8ce04a", other: "#a77bff" },
   light: { main: "#8a6b40", features: "#0a8bd1", fixes: "#d6333a", releases: "#4b931b", other: "#7a4fe3" },

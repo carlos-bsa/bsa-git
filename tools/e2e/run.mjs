@@ -14,8 +14,8 @@
 //            (.github/scripts/edge-driver.sh downloads it)
 //
 // The app runs with its own temporary home folder and git settings: your real settings,
-// repositories and BSA Git's own data aren't touched. It's built with an identifier of its
-// own, so it keeps its data apart from your BSA Git's even where the home folder doesn't
+// repositories and ForgeGIT's own data aren't touched. It's built with an identifier of its
+// own, so it keeps its data apart from your ForgeGIT's even where the home folder doesn't
 // decide that (on Windows, the app's folders and its web view's storage are where Windows
 // says, whatever HOME is).
 
@@ -58,9 +58,9 @@ if (missing) {
 // The app, built with its pages inside it (as a release has them), with an identifier of its
 // own, in a target folder of its own (so a `tauri dev` build, which has the real identifier,
 // is never the one tested).
-const IDENTIFIER = "com.blacksmithagency.bsagit.e2e";
+const IDENTIFIER = "com.blacksmithagency.forgegit.e2e";
 const target = join(root, "src-tauri", "target", "e2e");
-const binary = join(target, "debug", windows ? "bsa-git.exe" : "bsa-git");
+const binary = join(target, "debug", windows ? "forgegit.exe" : "forgegit");
 // On Windows, msedgedriver asks WebView2 for a debugging port to drive it through, in
 // WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS. WebView2 takes the arguments the app's window gives
 // instead, though, and the window always gives some (Tauri's, from wry). So the window of
@@ -89,7 +89,7 @@ if (!existsSync(binary)) {
   process.exit(1);
 }
 if (!readFileSync(binary).includes(IDENTIFIER)) {
-  console.error(`${binary} wasn't built for these tests (it would use your own BSA Git's data): run without --no-build.`);
+  console.error(`${binary} wasn't built for these tests (it would use your own ForgeGIT's data): run without --no-build.`);
   process.exit(1);
 }
 
@@ -105,7 +105,7 @@ function forgetAppData() {
 forgetAppData();
 
 // A home of its own, demo repositories, and git settings that aren't yours.
-const sandbox = mkdtempSync(join(tmpdir(), "bsa-git-e2e-"));
+const sandbox = mkdtempSync(join(tmpdir(), "forgegit-e2e-"));
 // However the run ends (a failure while setting up too): tauri-driver stops, and the
 // temporary home, the demos and the app's own data go.
 let driver = null;
@@ -178,7 +178,7 @@ try {
     // only here, never in the browser preview.
     const calls = [
       ["plugin:app|version", {}],
-      ["plugin:window|set_title", { label: "main", value: "BSA Git" }],
+      ["plugin:window|set_title", { label: "main", value: "ForgeGIT" }],
       ["plugin:window|is_maximized", { label: "main" }],
       ["plugin:window|set_progress_bar", { label: "main", value: { status: "none" } }],
       ["plugin:window|set_theme", { label: "main", value: null }],
@@ -199,12 +199,12 @@ try {
   await step("opens a repository, through the real backend", async () => {
     await app.execute(
       `const [path] = arguments;
-       localStorage.setItem("bsa-git.tabs.list", JSON.stringify([{ path, name: "studio" }]));
-       localStorage.setItem("bsa-git.tabs.active", JSON.stringify(path));
+       localStorage.setItem("forgegit.tabs.list", JSON.stringify([{ path, name: "studio" }]));
+       localStorage.setItem("forgegit.tabs.active", JSON.stringify(path));
        // The other tours are offered a few seconds after what they're about shows up, in the
        // corner over the Commit button and the status bar: counted as offered already, so
        // none covers what a later step clicks. Getting started still runs.
-       localStorage.setItem("bsa-git.tours.seen", JSON.stringify(["team", "lfs", "safety"]));
+       localStorage.setItem("forgegit.tours.seen", JSON.stringify(["team", "lfs", "safety"]));
        location.reload();`,
       [demos.studio],
     );

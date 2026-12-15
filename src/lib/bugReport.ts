@@ -1,4 +1,4 @@
-/** Where BSA Git's bugs are reported. */
+/** Where ForgeGIT's bugs are reported. */
 export const NEW_ISSUE = "https://github.com/carlos-bsa/bsa-git/issues/new";
 
 /** Past this, GitHub turns the address away: long text is cut to fit. */

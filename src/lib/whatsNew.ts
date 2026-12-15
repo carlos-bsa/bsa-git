@@ -1,4 +1,4 @@
-// What changed in each version, shown once after an update (and from About BSA Git), and
+// What changed in each version, shown once after an update (and from About ForgeGIT), and
 // whether to greet someone new with the tour instead. The words are each version's release
 // notes (docs/release-notes), built into the app: the same as the release page and the
 // update window say. So are the pictures of the new things in them.
@@ -96,7 +96,7 @@ export function compareVersions(a: string, b: string): number {
 }
 
 /**
- * What What's New in About BSA Git shows: the notes of the newest version up to `version`, or, when
+ * What What's New in About ForgeGIT shows: the notes of the newest version up to `version`, or, when
  * there are none (a build from before its version was raised for a release), the newest.
  */
 export function forMenu(version: string | null, releases = RELEASES): Release[] {

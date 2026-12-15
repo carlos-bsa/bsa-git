@@ -1,4 +1,4 @@
-//! New versions of BSA Git, from the project's GitHub releases.
+//! New versions of ForgeGIT, from the project's GitHub releases.
 //!
 //! The release workflow attaches a `latest.json` to each release, listing the signed
 //! installers. It's read from the latest release's public download address (the updater's
@@ -6,7 +6,7 @@
 //! verified against the public key in tauri.conf.json.
 //!
 //! An update is downloaded as soon as it's found, and installed only when the person
-//! restarts BSA Git for it (once no git command is running, so none is cut off), or
+//! restarts ForgeGIT for it (once no git command is running, so none is cut off), or
 //! else when they quit.
 //!
 //! People who get beta versions read the beta channel's `latest.json` instead: a file on the
@@ -114,7 +114,7 @@ pub async fn check<R: Runtime>(
     if let Some(urls) = endpoints(beta) {
         builder = builder.endpoints(urls).map_err(|e| e.to_string())?;
     }
-    // On Windows the update is BSA Git's setup, which updates the copy in this folder
+    // On Windows the update is ForgeGIT's setup, which updates the copy in this folder
     // (just for you, or for everyone on the PC).
     if cfg!(windows)
         && let Some(folder) = std::env::current_exe()
@@ -207,7 +207,7 @@ pub async fn restart<R: Runtime>(app: &AppHandle<R>) -> Result<bool, Error> {
         found.installing = true;
         (update, installer)
     };
-    // On Windows the installer takes over from here (it closes BSA Git and opens the new
+    // On Windows the installer takes over from here (it closes ForgeGIT and opens the new
     // version); elsewhere the app is replaced in place, then started again. Either way the
     // new version opens where the window is now.
     crate::window_place::save(app);
@@ -223,8 +223,8 @@ pub fn stop_waiting() {
     STOP_WAITING.store(true, Ordering::SeqCst);
 }
 
-/// As BSA Git quits: install an update that's downloaded, so the next start is the new
-/// version. On Windows the installer opens (without starting BSA Git again).
+/// As ForgeGIT quits: install an update that's downloaded, so the next start is the new
+/// version. On Windows the installer opens (without starting ForgeGIT again).
 pub fn install_on_quit<R: Runtime>(app: &AppHandle<R>) {
     let (update, installer) = {
         let mut found = found(app);

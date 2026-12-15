@@ -248,7 +248,7 @@ pub async fn commit_checks(path: &Path, id: String) -> Result<CommitChecks> {
             let client = crate::github::client()?;
             (
                 crate::forgejo::ci::commit_checks(&client, repo, sign_in.as_ref(), &id).await,
-                // Running Forgejo's jobs again isn't in BSA Git yet.
+                // Running Forgejo's jobs again isn't in ForgeGIT yet.
                 false,
                 repo.site(),
             )
@@ -560,7 +560,7 @@ pub async fn rerun_failed(path: &Path, id: String) -> Result<String> {
         }
         Site::Forgejo { repo, .. } => {
             return Err(format!(
-                "BSA Git can't run {}'s jobs again yet: run them there.",
+                "ForgeGIT can't run {}'s jobs again yet: run them there.",
                 repo.site()
             )
             .into());

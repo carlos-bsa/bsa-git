@@ -595,7 +595,7 @@ pub(super) fn edit_contents(repo: &gix::Repository, git: &Git, id: String) -> Re
     // changes are the only ones there (git's autostash would leave new files among them).
     let put = put_aside(
         git,
-        &format!("BSA Git: your changes from before editing {short_id}"),
+        &format!("ForgeGIT: your changes from before editing {short_id}"),
     )?;
     let result = rewrite(repo, git, Some(&parent), &steps, false, Some(&target));
     back_up_rewrite(repo, git, &branch, before);
@@ -668,7 +668,7 @@ pub(super) fn save_edited_commit(
     // (git won't carry on with changes that aren't staged).
     if let Some(id) = put_aside(
         git,
-        &format!("BSA Git: left out of {short_id} while editing it"),
+        &format!("ForgeGIT: left out of {short_id} while editing it"),
     )? {
         note_put_aside(repo, &id)?;
     }
@@ -700,7 +700,7 @@ pub(super) fn save_edited_commit(
 /// it (from before it was edited, then any left out of it when it's saved), one id a line,
 /// put back when the rebase is over, done or given up. It lives in the rebase's own folder,
 /// so it goes with it.
-const PUT_ASIDE: &str = "rebase-merge/bsa-git-put-aside";
+const PUT_ASIDE: &str = "rebase-merge/forgegit-put-aside";
 
 /// What's said when changes put aside can't all be put back.
 const CLASHED: &str =
@@ -871,7 +871,7 @@ fn rewrite(
 
     // The to-do list and new messages live in the git folder until the rebase is done
     // (it may stop for conflicts and be continued later).
-    let folder = repo.git_dir().join("bsa-git-rebase");
+    let folder = repo.git_dir().join("forgegit-rebase");
     let _ = std::fs::remove_dir_all(&folder);
     std::fs::create_dir_all(&folder).map_err(|e| format!("Could not prepare the rebase: {e}"))?;
     let executable = sh_quote(&git.script_program());

@@ -122,7 +122,7 @@ export default {
       width: 1152,
       height: 720,
       fakes: { pullRequests: STUDIO_PULL_REQUESTS, issues },
-      storage: { [`bsa-git.issueTracker:${demos.studio}`]: tracker },
+      storage: { [`forgegit.issueTracker:${demos.studio}`]: tracker },
     });
     const sidebar = page.locator(".sidebar");
     await sidebar.locator(".sidebar-request").first().waitFor({ timeout: 10_000 });

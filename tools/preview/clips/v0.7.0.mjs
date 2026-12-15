@@ -23,7 +23,7 @@ const LANTERNS = "Light the tavern with lanterns";
  */
 function lanternCommit(repo) {
   const git = (args, options = {}) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", ...options }).trim();
-  const folder = mkdtempSync(join(tmpdir(), "bsa-git-clip-index-"));
+  const folder = mkdtempSync(join(tmpdir(), "forgegit-clip-index-"));
   const env = { ...process.env, GIT_INDEX_FILE: join(folder, "index") };
   try {
     git(["read-tree", "HEAD"], { env });

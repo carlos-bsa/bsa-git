@@ -28,7 +28,7 @@ function useSubscription(listen: () => Promise<() => void>) {
   }, []);
 }
 
-/** The git commands BSA Git ran: what's already been run, then each new one as it happens. */
+/** The git commands ForgeGIT ran: what's already been run, then each new one as it happens. */
 export function useActivityLog() {
   const [entries, setEntries] = useState<LogEntry[]>([]);
   /** Entries up to this id were cleared. */
@@ -61,7 +61,7 @@ export function useFolderDrop(onDrop: (path: string) => void) {
   return dropping;
 }
 
-/** `onOpen` with each folder BSA Git is asked to open while it's running (Explorer's Open in BSA Git). */
+/** `onOpen` with each folder ForgeGIT is asked to open while it's running (Explorer's Open in ForgeGIT). */
 export function useOpenFolder(onOpen: (path: string) => void) {
   const handler = useRef(onOpen);
   handler.current = onOpen;

@@ -58,7 +58,7 @@ pub(super) fn update_branch(
     git.run(&[
         "update-ref",
         "-m",
-        &format!("BSA Git: update from {from}"),
+        &format!("ForgeGIT: update from {from}"),
         &full,
         &remote,
         &local,
@@ -127,7 +127,7 @@ pub(super) fn update_others(git: &Git, before: &HashMap<String, String>) -> Stri
                     "update-ref",
                     "-m",
                     &format!(
-                        "BSA Git: update from {}",
+                        "ForgeGIT: update from {}",
                         upstream.trim_start_matches("refs/remotes/")
                     ),
                     &format!("refs/heads/{branch}"),

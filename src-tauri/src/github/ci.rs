@@ -482,7 +482,7 @@ mod tests {
     #[test]
     fn tells_failed_jobs_from_cancelled_ones() {
         let none = HashSet::new();
-        // As seen on BSA Git's own checks: macOS had no machine free, the rest passed.
+        // As seen on ForgeGIT's own checks: macOS had no machine free, the rest passed.
         let no_machine = [
             job(1, Some("success")),
             job(2, Some("cancelled")),

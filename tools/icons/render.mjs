@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const icons = join(root, "src-tauri", "icons");
 const { chromium } = createRequire(import.meta.url)("playwright");
-const work = mkdtempSync(join(tmpdir(), "bsa-git-icons-"));
+const work = mkdtempSync(join(tmpdir(), "forgegit-icons-"));
 
 const browser = await chromium.launch();
 /** `svg` as a `size` px PNG; `bleed` crops the margins, so the tile fills it. */

@@ -631,10 +631,10 @@ mod tests {
             undo(
                 &Action::DiscardAll,
                 &on_branch(),
-                Some("refs/bsa-git/discarded/1")
+                Some("refs/forgegit/discarded/1")
             ),
             Some(Action::RestoreDiscarded {
-                reference: "refs/bsa-git/discarded/1".into()
+                reference: "refs/forgegit/discarded/1".into()
             })
         );
     }

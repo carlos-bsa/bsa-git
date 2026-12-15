@@ -3,13 +3,13 @@ import { bugReportUrl, NEW_ISSUE } from "./bugReport";
 
 describe("bugReportUrl", () => {
   it("fills in the bug report form's fields", () => {
-    const url = new URL(bugReportUrl({ title: "Window stopped", what: "TypeError: x", diagnostics: "BSA Git 0.2.1", system: "macOS" }));
+    const url = new URL(bugReportUrl({ title: "Window stopped", what: "TypeError: x", diagnostics: "ForgeGIT 0.2.1", system: "macOS" }));
     expect(`${url.origin}${url.pathname}`).toBe(NEW_ISSUE);
     expect(Object.fromEntries(url.searchParams)).toEqual({
       template: "bug_report.yml",
       title: "Window stopped",
       what: "TypeError: x",
-      diagnostics: "BSA Git 0.2.1",
+      diagnostics: "ForgeGIT 0.2.1",
       system: "macOS",
     });
   });

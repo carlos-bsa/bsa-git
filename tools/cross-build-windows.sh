@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build a Windows test installer of BSA Git on Linux (cross-compiled), without the release
+# Build a Windows test installer of ForgeGIT on Linux (cross-compiled), without the release
 # pipeline: no updater signing, no code signing, no outer setup. For trying a build on a
 # Windows PC; releases come from .github/workflows/build.yml.
 #
@@ -10,8 +10,8 @@
 #
 #   tools/cross-build-windows.sh
 #
-# Writes src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/BSA Git_<version>_x64-setup.exe
-# and, beside it, BSA-Git_<version>_x64-setup.zip (the installer zipped, easier to pass around).
+# Writes src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/ForgeGIT_<version>_x64-setup.exe
+# and, beside it, ForgeGIT_<version>_x64-setup.zip (the installer zipped, easier to pass around).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 TARGET=x86_64-pc-windows-msvc
@@ -24,9 +24,9 @@ cargo build --release --target x86_64-unknown-linux-musl --manifest-path agent/C
 mkdir -p src-tauri/target/uninstall
 node tools/terms-rtf.mjs src-tauri/target/TERMS.rtf
 npm run setup:build
-(cd src-tauri && BSA_GIT_VERSION="$VERSION" TAURI_CONFIG="{\"version\":\"$VERSION\"}" \
-  cargo xwin build --release -p bsa-git-setup --features custom-protocol --target $TARGET)
-cp "src-tauri/target/$TARGET/release/bsa-git-setup.exe" src-tauri/target/uninstall/bsa-git-uninstall.exe
+(cd src-tauri && FORGEGIT_VERSION="$VERSION" TAURI_CONFIG="{\"version\":\"$VERSION\"}" \
+  cargo xwin build --release -p forgegit-setup --features custom-protocol --target $TARGET)
+cp "src-tauri/target/$TARGET/release/forgegit-setup.exe" src-tauri/target/uninstall/forgegit-uninstall.exe
 
 # The app and its NSIS installer.
 config=$(mktemp)
@@ -37,8 +37,8 @@ cat > "$config" <<EOF
     "createUpdaterArtifacts": false,
     "licenseFile": "$PWD/src-tauri/target/TERMS.rtf",
     "resources": {
-      "target/uninstall/bsa-git-uninstall.exe": "bsa-git-uninstall.exe",
-      "../agent/target/x86_64-unknown-linux-musl/release/bsa-git-agent": "bsa-git-agent"
+      "target/uninstall/forgegit-uninstall.exe": "forgegit-uninstall.exe",
+      "../agent/target/x86_64-unknown-linux-musl/release/forgegit-agent": "forgegit-agent"
     }
   }
 }
@@ -46,8 +46,6 @@ EOF
 npm run tauri build -- --runner cargo-xwin --target $TARGET --bundles nsis --config "$config"
 rm -f "$config"
 bundle="src-tauri/target/$TARGET/release/bundle/nsis"
-rm -f "$bundle/BSA-Git_${VERSION}_x64-setup.zip"
-(cd "$bundle" && cp "BSA Git_${VERSION}_x64-setup.exe" "BSA-Git_${VERSION}_x64-setup.exe" \
-  && zip -q "BSA-Git_${VERSION}_x64-setup.zip" "BSA-Git_${VERSION}_x64-setup.exe" \
-  && rm "BSA-Git_${VERSION}_x64-setup.exe")
+rm -f "$bundle/ForgeGIT_${VERSION}_x64-setup.zip"
+(cd "$bundle" && zip -q "ForgeGIT_${VERSION}_x64-setup.zip" "ForgeGIT_${VERSION}_x64-setup.exe")
 ls -la "$bundle"

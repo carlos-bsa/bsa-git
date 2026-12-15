@@ -70,8 +70,8 @@ export function SettingsRepositoryDialog({ mode, contents, onImported, onDone, o
     >
       <p className="settings-repository-lead">
         {exporting
-          ? t("settingsRepositoryDialog.bsaGitCommitsYourSettingsToThe")
-          : t("settingsRepositoryDialog.bsaGitReadsBsaGitSettingsJson")}
+          ? t("settingsRepositoryDialog.forgeGitCommitsYourSettingsToThe")
+          : t("settingsRepositoryDialog.forgeGitReadsForgeGitSettingsJson")}
       </p>
       <form
         className="dialog-form"
@@ -88,7 +88,7 @@ export function SettingsRepositoryDialog({ mode, contents, onImported, onDone, o
               setUrl(event.target.value);
               setError(null);
             }}
-            placeholder="https://github.com/you/bsa-git-settings.git"
+            placeholder="https://github.com/you/forgegit-settings.git"
             spellCheck={false}
             autoCapitalize="off"
             autoCorrect="off"

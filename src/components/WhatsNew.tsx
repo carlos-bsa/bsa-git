@@ -53,7 +53,7 @@ export function counts(release: Release): string {
 }
 
 /**
- * What changed, after an update (or from What's New in About BSA Git): each new thing in
+ * What changed, after an update (or from What's New in About ForgeGIT): each new thing in
  * turn, large, with a picture of it working; then the fixes together. The list beside them is
  * the changelog: every version up to this one, the one shown open with its pages, the others
  * folded to what they brought. The words and pictures are each version's release notes.
@@ -87,7 +87,7 @@ export function WhatsNewDialog({ releases, onClose }: { releases: Release[]; onC
     return () => window.removeEventListener("keydown", onKey);
   }, [count]);
   if (!slide) return null;
-  const title = shown.length === 1 ? t("whatsNew.whatsNewInBsaGitVersion", { version: shown[0].version }) : t("whatsNew.whatsNewInBsaGit");
+  const title = shown.length === 1 ? t("whatsNew.whatsNewInForgeGitVersion", { version: shown[0].version }) : t("whatsNew.whatsNewInForgeGit");
   // The rest by their sections' names: "Fixes", "Better and Fixes".
   const name = (entry: Slide) => (entry.kind === "item" ? entry.item.title : entry.sections.map((section) => section.name).join(" and "));
   const isShown = (release: Release) => shown.some((other) => other.version === release.version);

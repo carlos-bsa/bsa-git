@@ -627,7 +627,7 @@ pub async fn publish_release(
             crate::gitlab::publish_release(&project, &token, &tag, &title, &notes).await
         }
         Site::Forgejo { repo, .. } => Err(format!(
-            "BSA Git can't publish releases on {} yet: publish it there.",
+            "ForgeGIT can't publish releases on {} yet: publish it there.",
             repo.site()
         )
         .into()),
@@ -727,7 +727,7 @@ pub async fn change_request(path: &Path, number: u64, change: RequestChange) -> 
             crate::gitlab::controls::change(&project, &token, number, change).await
         }
         Site::Forgejo { repo, .. } => Err(format!(
-            "BSA Git can't change pull requests on {} yet: change it there.",
+            "ForgeGIT can't change pull requests on {} yet: change it there.",
             repo.site()
         )
         .into()),

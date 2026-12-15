@@ -100,7 +100,7 @@ mod tests {
 
     #[test]
     fn finds_missing_orphaned_and_left_behind_metas() {
-        let dir = std::env::temp_dir().join(format!("bsa-git-meta-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("forgegit-meta-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let write = |path: &str| {
             let file = dir.join(path);

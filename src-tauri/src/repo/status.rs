@@ -201,7 +201,7 @@ pub(super) fn worktree_status(repo: &gix::Repository) -> Option<WorktreeStatus> 
 /// For a repository inside WSL (opened from Windows as `\\wsl.localhost\<distro>\…`): its
 /// changes as the distribution's own git sees them. Reading them through the share with
 /// gitoxide is slow, and can come out wrong (it read modified files as unchanged), so the
-/// git there says, through BSA Git's helper in the distribution when it's running (no
+/// git there says, through ForgeGIT's helper in the distribution when it's running (no
 /// wsl.exe to start), or through wsl.exe. `None` when that fails (then gitoxide reads
 /// them); `Some(None)` for no changes.
 pub(super) fn worktree_status_in_wsl(workdir: &Path) -> Option<Option<WorktreeStatus>> {
@@ -539,7 +539,7 @@ u UU N... 100644 100644 100644 100644 aaa bbb ccc conflicted.php\0\
     #[test]
     fn matches_real_git() {
         // The parser against git's own output, for a repository with every kind of change.
-        let dir = std::env::temp_dir().join(format!("bsa-git-porcelain-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("forgegit-porcelain-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let git = |args: &[&str]| {

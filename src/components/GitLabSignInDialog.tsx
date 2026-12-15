@@ -18,7 +18,7 @@ const cleanHost = (text: string) =>
     .toLowerCase();
 
 /** GitLab's page for making a token that can use the API and push. */
-export const newGitLabTokenUrl = (host: string) => `https://${host}/-/user_settings/personal_access_tokens?name=BSA Git&scopes=api,write_repository`;
+export const newGitLabTokenUrl = (host: string) => `https://${host}/-/user_settings/personal_access_tokens?name=ForgeGIT&scopes=api,write_repository`;
 
 interface Props {
   /** The server signed in to before (or gitlab.com). */
@@ -76,7 +76,7 @@ export function GitLabSignInDialog({ host: startHost, status, another = false, o
         </p>
       ) : (
         <p>
-          {t("gitLabSignInDialog.withYourGitlabSignInBsaGit")}
+          {t("gitLabSignInDialog.withYourGitlabSignInForgeGit")}
         </p>
       )}
       <form

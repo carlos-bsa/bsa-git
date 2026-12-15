@@ -98,7 +98,7 @@ jobs:
       - name: Unit tests
         run: npm test
 
-  # The Rust side on each system people run BSA Git on: git, paths and line endings
+  # The Rust side on each system people run ForgeGIT on: git, paths and line endings
   # behave differently on each.
   rust:
     # Named by GitHub from its one matrix value: "Rust (Linux)" and so on. A name with the
@@ -193,8 +193,8 @@ jobs:
       - name: WSL tests
         if: runner.os == 'Windows'
         env:
-          BSA_GIT_WSL_DISTRO: Debian-13
-          BSA_GIT_WSL_BARE_DISTRO: Alpine-3.24
+          FORGEGIT_WSL_DISTRO: Debian-13
+          FORGEGIT_WSL_BARE_DISTRO: Alpine-3.24
         run: cargo test --manifest-path src-tauri/Cargo.toml --locked --test wsl -- --nocapture
 
   # The preview (the app's pages over a stand-in for the desktop side) with demo

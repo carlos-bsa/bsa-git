@@ -43,7 +43,7 @@ export function ToursDialog({ done, offered, setOffered, canStart, onStart, onCl
       }
     >
       <p className="dialog-note-line">
-        {canStart ? t("toursDialog.shortWalksThroughBsaGitThatPoint") : t("toursDialog.openARepositoryFirstTheTours")}
+        {canStart ? t("toursDialog.shortWalksThroughForgeGitThatPoint") : t("toursDialog.openARepositoryFirstTheTours")}
       </p>
       <ul className="tours-list">
         {TOURS.map((tour) => {

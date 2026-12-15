@@ -39,7 +39,7 @@ export default async function ({ page, demos, step, accessible, expect, toast, d
       const sample = () => {
         const left = (selector) => Math.round(document.querySelector(selector)?.getBoundingClientRect().left ?? -1);
         const frame = document.querySelector(".sidebar-frame");
-        const now = `list ${left(".commit-list")} search ${left(".search")} frame ${frame ? Math.round(frame.getBoundingClientRect().width) : "none"}${frame?.classList.contains("closing") ? " closing" : ""} stored ${localStorage.getItem("bsa-git.sidebar.open")} tabs ${document.querySelectorAll(".tab").length} lists ${document.querySelectorAll(".commit-list").length} toggles ${document.querySelectorAll("[aria-label='Toggle the branches sidebar']").length}`;
+        const now = `list ${left(".commit-list")} search ${left(".search")} frame ${frame ? Math.round(frame.getBoundingClientRect().width) : "none"}${frame?.classList.contains("closing") ? " closing" : ""} stored ${localStorage.getItem("forgegit.sidebar.open")} tabs ${document.querySelectorAll(".tab").length} lists ${document.querySelectorAll(".commit-list").length} toggles ${document.querySelectorAll("[aria-label='Toggle the branches sidebar']").length}`;
         if (now !== last) log.push(`${at()} ${now}`);
         last = now;
       };
@@ -728,7 +728,7 @@ export default async function ({ page, demos, step, accessible, expect, toast, d
     await panel.locator(".details-summary", { hasText: "Add a theme picker" }).waitFor({ timeout: 5000 });
     expect((await part("people").getAttribute("class")).includes("folded"), "the next commit's author isn't folded");
     expect((await part("details").getAttribute("class")).includes("folded"), "the next commit's details aren't folded");
-    const stored = await page.evaluate(() => localStorage.getItem("bsa-git.details.folded"));
+    const stored = await page.evaluate(() => localStorage.getItem("forgegit.details.folded"));
     expect(stored === JSON.stringify(["people", "details"]), `remembered as ${stored}`);
     // Open again.
     await fold("people").click();

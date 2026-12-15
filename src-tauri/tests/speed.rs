@@ -4,7 +4,7 @@
 mod common;
 
 use common::{TempRepo, run, with_identity};
-use bsa_git_lib::actions::{self, Action, SpeedUp};
+use forgegit_lib::actions::{self, Action, SpeedUp};
 
 #[test]
 fn turns_speed_ups_on_and_off() {

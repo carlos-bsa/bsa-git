@@ -155,12 +155,12 @@ export default async function ({ demos, page, preview, step, accessible, expect,
     await page.locator(".arrival").waitFor({ state: "detached", timeout: 5000 });
   });
 
-  await step("shows About BSA Git, and what's new from it", async () => {
+  await step("shows About ForgeGIT, and what's new from it", async () => {
     await page.locator(".menu-bar-item", { hasText: "Help" }).dispatchEvent("mousedown", { button: 0 });
-    await page.locator(".menu-item", { hasText: "About BSA Git" }).click();
+    await page.locator(".menu-item", { hasText: "About ForgeGIT" }).click();
     const whatsNew = page.locator(".about-link", { hasText: "What's New" });
     await whatsNew.waitFor({ timeout: 5000 });
-    await accessible("About BSA Git");
+    await accessible("About ForgeGIT");
     await whatsNew.click();
     const dialog = page.locator(".whats-new-dialog");
     await dialog.waitFor({ timeout: 5000 });

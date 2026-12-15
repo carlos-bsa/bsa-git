@@ -1,4 +1,4 @@
-// The licences of the software BSA Git is made with, from THIRD_PARTY_NOTICES.txt (which
+// The licences of the software ForgeGIT is made with, from THIRD_PARTY_NOTICES.txt (which
 // tools/notices.mjs writes): the packages each licence text covers, turned around into the
 // texts each package comes with.
 

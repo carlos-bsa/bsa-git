@@ -119,7 +119,7 @@ export default {
     const page = await open(demos.notebook, {
       width: 960,
       height: 600,
-      storage: { "bsa-git.ai.on": true },
+      storage: { "forgegit.ai.on": true },
       fakes: {
         ai: {
           key: "sk-ant-0000000000003f2a",

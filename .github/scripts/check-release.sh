@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks a published release the way BSA Git sees it: the latest release is <tag>, its
+# Checks a published release the way ForgeGIT sees it: the latest release is <tag>, its
 # latest.json is that version's and lists every platform, each platform's file downloads, the
 # update window's notes have no pictures, and the pictures on the release page load. Run by
 # the release build once it's published; it can be run again by hand on an older release:

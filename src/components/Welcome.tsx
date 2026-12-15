@@ -125,7 +125,7 @@ export function Welcome({ recent, summaries, opening, error, errorChoice, onPick
     <div className="welcome">
       <div className="welcome-card">
         <Logo size={92} tile />
-        <h1>BSA Git</h1>
+        <h1>ForgeGIT</h1>
         <p className="tagline">{t("welcome.seeTheHistoryOfAGit")}</p>
 
         {git.missing && <GitNeededCard install={git} />}

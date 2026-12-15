@@ -1,9 +1,9 @@
-// Build BSA Git's WSL helper (agent/) as a static Linux binary, where the Windows bundle
+// Build ForgeGIT's WSL helper (agent/) as a static Linux binary, where the Windows bundle
 // expects it (src-tauri/tauri.windows.conf.json):
-//   agent/target/x86_64-unknown-linux-musl/release/bsa-git-agent
+//   agent/target/x86_64-unknown-linux-musl/release/forgegit-agent
 //
 // On Linux (CI, or inside WSL) it runs cargo directly. On Windows it runs the same build
-// inside WSL (the default distribution, or BSA_GIT_WSL_DISTRO), which needs Rust installed
+// inside WSL (the default distribution, or FORGEGIT_WSL_DISTRO), which needs Rust installed
 // there: curl https://sh.rustup.rs -sSf | sh
 //
 //   npm run agent:build
@@ -17,7 +17,7 @@ const build = `rustup target add ${target} >/dev/null 2>&1; cargo build --releas
 
 let result;
 if (process.platform === "win32") {
-  const distro = process.env.BSA_GIT_WSL_DISTRO ? ["--distribution", process.env.BSA_GIT_WSL_DISTRO] : [];
+  const distro = process.env.FORGEGIT_WSL_DISTRO ? ["--distribution", process.env.FORGEGIT_WSL_DISTRO] : [];
   // No shell between node and wsl.exe, so `$1` reaches bash as it is.
   result = spawnSync("wsl.exe", [...distro, "--exec", "bash", "-lc", `cd "$(wslpath -u "$1")" && ${build}`, "bash", root], { stdio: "inherit" });
 } else {

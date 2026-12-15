@@ -76,7 +76,7 @@ import { DEFAULT_COLUMNS } from "./components/CommitList";
 import { t } from "./i18n";
 
 /**
- * BSA Git's window: the tabs, the open repository (or the start screen), and what opens
+ * ForgeGIT's window: the tabs, the open repository (or the start screen), and what opens
  * over them. The state lives in hooks (src/app/use*.ts), the screens in components; this
  * connects them.
  */
@@ -370,7 +370,7 @@ export default function App() {
     if (isPatchFile(path) && latest.current.snapshot && !latest.current.snapshot.bare) setDialog({ kind: "applyPatch", file: path });
     else repo.load(path, "open");
   });
-  // A folder from Explorer's Open in BSA Git, while it's running: it opens in its tab, over
+  // A folder from Explorer's Open in ForgeGIT, while it's running: it opens in its tab, over
   // any window that was open (it was asked for).
   useOpenFolder((path) => {
     setDialog(null);
@@ -617,8 +617,8 @@ export default function App() {
                     onClick={() => overlays.show("update")}
                     title={
                       updates.ready
-                        ? t("app.bsaGitVersionIsReadyRestartTo", { version: updates.available.version })
-                        : t("app.bsaGitVersionIsAvailable", { version: updates.available.version })
+                        ? t("app.forgeGitVersionIsReadyRestartTo", { version: updates.available.version })
+                        : t("app.forgeGitVersionIsAvailable", { version: updates.available.version })
                     }
                   >
                     <DownloadIcon size={13} />

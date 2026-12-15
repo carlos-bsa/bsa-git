@@ -3,7 +3,7 @@
 mod common;
 
 use common::{TempRepo, outcome, read, run, stash_count, with_identity};
-use bsa_git_lib::actions::Action;
+use forgegit_lib::actions::Action;
 
 #[test]
 fn stashes_apply_pop_and_drop() {
@@ -259,7 +259,7 @@ fn discards_files_and_puts_them_back() {
     assert_eq!(stash_count(&repo), 0);
 
     let reference = discarded.backup.expect("kept for undo");
-    assert!(reference.starts_with("refs/bsa-git/discarded/"));
+    assert!(reference.starts_with("refs/forgegit/discarded/"));
     assert_eq!(
         run(
             &repo,
@@ -388,7 +388,7 @@ fn stashes_only_the_chosen_files() {
 
 #[test]
 fn sets_who_commits_are_made_as_in_one_repository() {
-    use bsa_git_lib::actions::repo_identity;
+    use forgegit_lib::actions::repo_identity;
     let mut repo = TempRepo::new("identity");
     repo.commit("a.txt", "a");
     // Nothing set for this repository yet (the usual identity is whatever this computer has).
@@ -466,7 +466,7 @@ fn stages_and_unstages_thousands_of_files_at_once() {
 
 #[test]
 fn flags_new_file_names_windows_and_macos_cannot_have() {
-    use bsa_git_lib::actions::Problem;
+    use forgegit_lib::actions::Problem;
     let mut repo = TempRepo::new("file-names");
     with_identity(&repo);
     std::fs::create_dir_all(repo.path().join("Content/Maps")).unwrap();
@@ -498,7 +498,7 @@ fn flags_new_file_names_windows_and_macos_cannot_have() {
     .map(|s| s.to_string())
     .collect();
     let checks =
-        bsa_git_lib::actions::file_checks(repo.path(), &changed, &[], 1_000_000).unwrap();
+        forgegit_lib::actions::file_checks(repo.path(), &changed, &[], 1_000_000).unwrap();
     let found: Vec<(&str, Problem, &str)> = checks
         .names
         .iter()
@@ -529,7 +529,7 @@ fn says_why_a_file_is_ignored_and_stages_it_anyway() {
 
     let absolute = repo.path().join("Saved/Logs/editor.log");
     let reason =
-        bsa_git_lib::actions::ignore_reason(repo.path(), &absolute.to_string_lossy()).unwrap();
+        forgegit_lib::actions::ignore_reason(repo.path(), &absolute.to_string_lossy()).unwrap();
     assert_eq!(reason.path, "Saved/Logs/editor.log");
     let rule = reason.rule.unwrap();
     assert_eq!(
@@ -537,7 +537,7 @@ fn says_why_a_file_is_ignored_and_stages_it_anyway() {
         (".gitignore", 2, "Saved/")
     );
     assert!(
-        bsa_git_lib::actions::ignore_reason(repo.path(), "keep.txt")
+        forgegit_lib::actions::ignore_reason(repo.path(), "keep.txt")
             .unwrap()
             .rule
             .is_none()
@@ -555,7 +555,7 @@ fn says_why_a_file_is_ignored_and_stages_it_anyway() {
         "Saved/Logs/editor.log"
     );
     assert!(
-        bsa_git_lib::actions::ignore_reason(repo.path(), "Saved/Logs/editor.log")
+        forgegit_lib::actions::ignore_reason(repo.path(), "Saved/Logs/editor.log")
             .unwrap()
             .tracked
     );
@@ -565,7 +565,7 @@ fn says_why_a_file_is_ignored_and_stages_it_anyway() {
 #[test]
 fn says_when_a_hook_stops_a_commit_and_commits_without_it() {
     use common::failure;
-    use bsa_git_lib::error::{ErrorKind, Stopped};
+    use forgegit_lib::error::{ErrorKind, Stopped};
 
     use std::os::unix::fs::PermissionsExt;
     let mut repo = TempRepo::new("hooks");

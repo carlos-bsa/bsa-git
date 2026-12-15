@@ -19,7 +19,7 @@ pub(super) fn snapshot_commit(
     env: &[(&str, &str)],
 ) -> Result<Option<String>> {
     let index = git_dir.join(format!(
-        "bsa-git-snapshot-{}-{}.index",
+        "forgegit-snapshot-{}-{}.index",
         std::process::id(),
         now_millis()
     ));
@@ -93,9 +93,9 @@ fn existing(git: &Git, with_index: &[(&str, &str)], paths: &[String]) -> Result<
     Ok(found)
 }
 
-/// A name and email for a commit BSA Git makes for itself (local history), when git
+/// A name and email for a commit ForgeGIT makes for itself (local history), when git
 /// doesn't have one: those set win.
-pub(super) fn identity_or_bsa_git(git: &Git) -> Vec<(&'static str, &'static str)> {
+pub(super) fn identity_or_forgegit(git: &Git) -> Vec<(&'static str, &'static str)> {
     let has = |key: &str| {
         git.run(&["config", key])
             .is_ok_and(|value| !value.trim().is_empty())
@@ -104,9 +104,9 @@ pub(super) fn identity_or_bsa_git(git: &Git) -> Vec<(&'static str, &'static str)
         return Vec::new();
     }
     vec![
-        ("GIT_AUTHOR_NAME", "BSA Git"),
-        ("GIT_AUTHOR_EMAIL", "bsa-git@localhost"),
-        ("GIT_COMMITTER_NAME", "BSA Git"),
-        ("GIT_COMMITTER_EMAIL", "bsa-git@localhost"),
+        ("GIT_AUTHOR_NAME", "ForgeGIT"),
+        ("GIT_AUTHOR_EMAIL", "forgegit@localhost"),
+        ("GIT_COMMITTER_NAME", "ForgeGIT"),
+        ("GIT_COMMITTER_EMAIL", "forgegit@localhost"),
     ]
 }

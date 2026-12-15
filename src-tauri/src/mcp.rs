@@ -1,29 +1,31 @@
-//! BSA Git's MCP server, so Claude (Claude Desktop, Claude Code) can see the repositories
-//! you work on in BSA Git and open them there.
+//! ForgeGIT's MCP server, so Claude (Claude Desktop, Claude Code) can see the repositories
+//! you work on in ForgeGIT and open them there.
 //!
-//! `bsa-git --mcp` speaks the Model Context Protocol over stdin and stdout (one JSON-RPC
+//! `forgegit --mcp` speaks the Model Context Protocol over stdin and stdout (one JSON-RPC
 //! message per line) instead of opening a window. Claude Desktop starts it from its config:
 //!
 //! ```json
-//! { "mcpServers": { "bsa-git": { "command": "C:\\Users\\you\\AppData\\Local\\BSA Git\\bsa-git.exe", "args": ["--mcp"] } } }
+//! { "mcpServers": { "forgegit": { "command": "C:\\Users\\you\\AppData\\Local\\ForgeGIT\\forgegit.exe", "args": ["--mcp"] } } }
 //! ```
 //!
-//! The tools read with git, the same git BSA Git runs: for a repository inside WSL, the
+//! The tools read with git, the same git ForgeGIT runs: for a repository inside WSL, the
 //! distribution's own (see `git::wsl`). A repository can be given as a Windows path, a
 //! `\\wsl.localhost\<distro>\…` path, or a Linux path (`/var/www/…`, in the default
-//! distribution); left out, it's the one open in BSA Git. The running app notes which one
+//! distribution); left out, it's the one open in ForgeGIT. The running app notes which one
 //! that is, and the recent ones, in `mcp-context.json` (`note_open`).
 //!
-//! Read-only for now, apart from `open_in_bsa_git`, which only opens a repository in the
+//! Read-only for now, apart from `open_in_forgegit`, which only opens a repository in the
 //! window: nothing here commits, pushes or changes files.
 
 use std::io::{BufRead, Write};
 use std::path::{Path, PathBuf};
 
+use serde::Serialize;
 use serde_json::{Value, json};
+use ts_rs::TS;
 
-/// BSA Git's app id (`identifier` in tauri.conf.json): the name of its data folder.
-const IDENTIFIER: &str = "com.blacksmithagency.bsagit";
+/// ForgeGIT's app id (`identifier` in tauri.conf.json): the name of its data folder.
+const IDENTIFIER: &str = "com.blacksmithagency.forgegit";
 /// The protocol versions this server speaks, newest first.
 const PROTOCOLS: [&str; 3] = ["2025-06-18", "2025-03-26", "2024-11-05"];
 /// The most text a tool returns; longer output is cut, saying so.
@@ -83,6 +85,171 @@ pub fn note_open(path: Option<&str>) {
 }
 
 // ---------------------------------------------------------------------------------------
+// Connecting Claude: Settings > Claude (MCP) adds ForgeGIT to Claude Desktop's config.
+
+/// Name ForgeGIT has in Claude's MCP config.
+const SERVER_NAME: &str = "forgegit";
+/// Its name in Claude's config before the app was ForgeGIT.
+const OLD_SERVER_NAME: &str = "bsa-git";
+
+/// How ForgeGIT is connected to Claude.
+#[derive(Debug, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct McpSetup {
+    /// The program Claude starts (with `--mcp`): this ForgeGIT.
+    pub program: String,
+    /// Claude Desktop's config files on this computer, and whether ForgeGIT is in each.
+    pub configs: Vec<McpConfig>,
+    /// Claude Desktop is installed (one of its config folders is there).
+    pub desktop_found: bool,
+    /// The command that adds ForgeGIT to Claude Code.
+    pub claude_code: String,
+}
+
+#[derive(Debug, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct McpConfig {
+    pub path: String,
+    /// ForgeGIT is in it, starting this ForgeGIT.
+    pub added: bool,
+}
+
+/// Where Claude Desktop keeps its config. On Windows, the Microsoft Store's Claude reads it
+/// from its package's own folder (`%LOCALAPPDATA%\Packages\Claude_*\LocalCache\Roaming\Claude`),
+/// the installer's from `%APPDATA%\Claude`: both, where they're there (as SiteMan does).
+fn desktop_config_files() -> Vec<PathBuf> {
+    let mut files = Vec::new();
+    let name = "claude_desktop_config.json";
+    if cfg!(windows) {
+        if let Some(local) = std::env::var_os("LOCALAPPDATA")
+            && let Ok(packages) = std::fs::read_dir(PathBuf::from(local).join("Packages"))
+        {
+            for package in packages.flatten() {
+                if package.file_name().to_string_lossy().starts_with("Claude_") {
+                    files.push(package.path().join("LocalCache").join("Roaming").join("Claude").join(name));
+                }
+            }
+        }
+        if let Some(roaming) = std::env::var_os("APPDATA") {
+            files.push(PathBuf::from(roaming).join("Claude").join(name));
+        }
+    } else if let Some(home) = std::env::var_os("HOME").map(PathBuf::from) {
+        files.push(if cfg!(target_os = "macos") {
+            home.join("Library/Application Support/Claude").join(name)
+        } else {
+            home.join(".config/Claude").join(name)
+        });
+    }
+    files
+}
+
+fn program() -> String {
+    std::env::current_exe()
+        .map(|path| {
+            let text = path.to_string_lossy().into_owned();
+            text.strip_prefix("\\\\?\\").map(str::to_owned).unwrap_or(text)
+        })
+        .unwrap_or_default()
+}
+
+fn read_json(file: &Path) -> Result<Value, String> {
+    match std::fs::read_to_string(file) {
+        Ok(text) if text.trim().is_empty() => Ok(json!({})),
+        Ok(text) => serde_json::from_str(&text)
+            .map_err(|e| format!("{} isn't valid JSON ({e}): fix or remove it, then try again.", file.display())),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(json!({})),
+        Err(e) => Err(format!("Can't read {}: {e}", file.display())),
+    }
+}
+
+/// How ForgeGIT is connected to Claude now.
+pub fn setup() -> McpSetup {
+    let program = program();
+    let files = desktop_config_files();
+    let desktop_found = files.iter().any(|file| file.parent().is_some_and(Path::is_dir));
+    let configs = files
+        .into_iter()
+        .filter(|file| file.exists())
+        .map(|file| {
+            let entry = read_json(&file).ok().map(|config| config["mcpServers"][SERVER_NAME].clone());
+            let added = entry.is_some_and(|entry| {
+                entry["command"].as_str().is_some_and(|c| c.eq_ignore_ascii_case(&program))
+                    && entry["args"] == json!(["--mcp"])
+            });
+            McpConfig { path: file.to_string_lossy().into_owned(), added }
+        })
+        .collect();
+    let claude_code = format!("claude mcp add {SERVER_NAME} -- \"{}\" --mcp", wsl_path(&program));
+    McpSetup { program, configs, desktop_found, claude_code }
+}
+
+/// `C:\Users\…` as WSL sees it (`/mnt/c/Users/…`), for Claude Code running there.
+fn wsl_path(windows: &str) -> String {
+    let mut chars = windows.chars();
+    match (chars.next(), chars.next()) {
+        (Some(letter), Some(':')) if cfg!(windows) => {
+            format!("/mnt/{}{}", letter.to_ascii_lowercase(), chars.as_str().replace('\\', "/"))
+        }
+        _ => windows.to_owned(),
+    }
+}
+
+/// Add ForgeGIT to Claude Desktop's config (every one of its config files, the others' servers
+/// and settings kept as they are), starting this ForgeGIT with `--mcp`. Claude Desktop reads
+/// it when it starts.
+pub fn add_to_claude_desktop() -> Result<McpSetup, String> {
+    edit_desktop_configs(|servers| {
+        // Its name before ForgeGIT was BSA Git: that entry goes, so there aren't two.
+        servers.remove(OLD_SERVER_NAME);
+        servers.insert(SERVER_NAME.into(), json!({ "command": program(), "args": ["--mcp"] }));
+    })?;
+    Ok(setup())
+}
+
+/// Take ForgeGIT out of Claude Desktop's config, leaving the rest.
+pub fn remove_from_claude_desktop() -> Result<McpSetup, String> {
+    edit_desktop_configs(|servers| {
+        servers.remove(SERVER_NAME);
+    })?;
+    Ok(setup())
+}
+
+fn edit_desktop_configs(change: impl Fn(&mut serde_json::Map<String, Value>)) -> Result<(), String> {
+    let files: Vec<PathBuf> = desktop_config_files()
+        .into_iter()
+        // Each Claude that's installed: its folder is there.
+        .filter(|file| file.parent().is_some_and(Path::is_dir))
+        .collect();
+    if files.is_empty() {
+        return Err("Claude Desktop isn't installed on this computer (its settings folder isn't there). Install it from claude.ai/download, open it once, then try again.".into());
+    }
+    for file in files {
+        edit_config_file(&file, &change)?;
+    }
+    Ok(())
+}
+
+/// Change the `mcpServers` of one Claude config file, keeping everything else in it, with
+/// the file as it was beside it (`.json.bak`).
+fn edit_config_file(file: &Path, change: &impl Fn(&mut serde_json::Map<String, Value>)) -> Result<(), String> {
+    let mut config = read_json(file)?;
+    if !config.is_object() {
+        return Err(format!("{} isn't a JSON object: fix it, then try again.", file.display()));
+    }
+    if !config["mcpServers"].is_object() {
+        config["mcpServers"] = json!({});
+    }
+    if let Some(servers) = config["mcpServers"].as_object_mut() {
+        change(servers);
+    }
+    if file.exists() {
+        let _ = std::fs::copy(file, file.with_extension("json.bak"));
+    }
+    let text = serde_json::to_string_pretty(&config).map_err(|e| e.to_string())?;
+    std::fs::write(file, text + "\n").map_err(|e| format!("Can't write {}: {e}", file.display()))
+}
+
+// ---------------------------------------------------------------------------------------
 // The server.
 
 /// Serve MCP on stdin and stdout until stdin closes.
@@ -133,8 +300,8 @@ fn handle(message: &Value) -> Option<Value> {
                 json!({
                     "protocolVersion": version,
                     "capabilities": { "tools": { "listChanged": false } },
-                    "serverInfo": { "name": "bsa-git", "title": "BSA Git", "version": env!("CARGO_PKG_VERSION") },
-                    "instructions": "BSA Git is the git client the user works in. Without a `repository`, tools use the one open in BSA Git. Repositories inside WSL can be given as Linux paths (/var/www/...). These tools only read; open_in_bsa_git shows a repository in the window.",
+                    "serverInfo": { "name": "forgegit", "title": "ForgeGIT", "version": env!("CARGO_PKG_VERSION") },
+                    "instructions": "ForgeGIT is the git client the user works in. Without a `repository`, tools use the one open in ForgeGIT. Repositories inside WSL can be given as Linux paths (/var/www/...). These tools only read; open_in_forgegit shows a repository in the window.",
                 }),
             )
         }
@@ -177,21 +344,21 @@ fn cut(text: String) -> String {
 fn tools() -> Value {
     let repository = json!({
         "type": "string",
-        "description": "The repository: a Windows path, a \\\\wsl.localhost\\<distro>\\... path, or a Linux path inside WSL (/var/www/...). Leave it out for the one open in BSA Git."
+        "description": "The repository: a Windows path, a \\\\wsl.localhost\\<distro>\\... path, or a Linux path inside WSL (/var/www/...). Leave it out for the one open in ForgeGIT."
     });
     let read_only = json!({ "readOnlyHint": true, "openWorldHint": false });
     json!([
         {
             "name": "current_repository",
-            "title": "Repository open in BSA Git",
-            "description": "The repository open in BSA Git right now, with its branch and a short status. Start here to see what the user is working on.",
+            "title": "Repository open in ForgeGIT",
+            "description": "The repository open in ForgeGIT right now, with its branch and a short status. Start here to see what the user is working on.",
             "inputSchema": { "type": "object", "properties": {} },
             "annotations": read_only,
         },
         {
             "name": "recent_repositories",
             "title": "Recent repositories",
-            "description": "Repositories recently open in BSA Git, newest first.",
+            "description": "Repositories recently open in ForgeGIT, newest first.",
             "inputSchema": { "type": "object", "properties": {} },
             "annotations": read_only,
         },
@@ -244,9 +411,9 @@ fn tools() -> Value {
             "annotations": read_only,
         },
         {
-            "name": "open_in_bsa_git",
-            "title": "Open in BSA Git",
-            "description": "Open a repository in the BSA Git window (starting BSA Git if it isn't running) and bring it to the front, to show the user.",
+            "name": "open_in_forgegit",
+            "title": "Open in ForgeGIT",
+            "description": "Open a repository in the ForgeGIT window (starting ForgeGIT if it isn't running) and bring it to the front, to show the user.",
             "inputSchema": { "type": "object", "properties": { "repository": repository } },
             "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false },
         },
@@ -277,11 +444,11 @@ fn call(name: &str, args: &Value) -> Result<String, Failure> {
         "current_repository" => {
             let context = read_context();
             let Some(current) = context["current"].as_str() else {
-                return Ok("No repository is open in BSA Git (or BSA Git isn't running). recent_repositories lists the ones open before.".into());
+                return Ok("No repository is open in ForgeGIT (or ForgeGIT isn't running). recent_repositories lists the ones open before.".into());
             };
             let path = PathBuf::from(current);
             let status = git(&path, &["status", "--short", "--branch"]).unwrap_or_default();
-            Ok(format!("Open in BSA Git: {current}{}\n\n{status}", linux_note(&path)))
+            Ok(format!("Open in ForgeGIT: {current}{}\n\n{status}", linux_note(&path)))
         }
         "recent_repositories" => {
             let context = read_context();
@@ -295,7 +462,7 @@ fn call(name: &str, args: &Value) -> Result<String, Failure> {
                 })
                 .unwrap_or_default();
             Ok(if recent.is_empty() {
-                "No repositories noted yet: open one in BSA Git.".into()
+                "No repositories noted yet: open one in ForgeGIT.".into()
             } else {
                 recent.join("\n")
             })
@@ -354,18 +521,18 @@ fn call(name: &str, args: &Value) -> Result<String, Failure> {
             let path = repository(text("repository"))?;
             Ok(git(&path, &["branch", "--all", "-vv", "--sort=-committerdate"])?)
         }
-        "open_in_bsa_git" => {
+        "open_in_forgegit" => {
             let path = repository(text("repository"))?;
-            let program = std::env::current_exe().map_err(|e| format!("Can't find BSA Git: {e}"))?;
-            // The running BSA Git takes it (single instance), or this starts one.
+            let program = std::env::current_exe().map_err(|e| format!("Can't find ForgeGIT: {e}"))?;
+            // The running ForgeGIT takes it (single instance), or this starts one.
             std::process::Command::new(program)
                 .arg(&path)
                 .stdin(std::process::Stdio::null())
                 .stdout(std::process::Stdio::null())
                 .stderr(std::process::Stdio::null())
                 .spawn()
-                .map_err(|e| format!("Can't open BSA Git: {e}"))?;
-            Ok(format!("Opened {} in BSA Git.", path.display()))
+                .map_err(|e| format!("Can't open ForgeGIT: {e}"))?;
+            Ok(format!("Opened {} in ForgeGIT.", path.display()))
         }
         _ => Err(Unknown),
     }
@@ -395,14 +562,14 @@ fn linux_note(path: &Path) -> String {
         .unwrap_or_default()
 }
 
-/// The repository a tool works on: the one given, or the one open in BSA Git.
+/// The repository a tool works on: the one given, or the one open in ForgeGIT.
 fn repository(given: Option<&str>) -> Result<PathBuf, String> {
     let path = match given {
         Some(given) => resolve(given)?,
         None => read_context()["current"]
             .as_str()
             .map(PathBuf::from)
-            .ok_or("No repository is open in BSA Git: say which one (a path).")?,
+            .ok_or("No repository is open in ForgeGIT: say which one (a path).")?,
     };
     if !path.is_dir() {
         return Err(format!("{} isn't a folder that's there.", path.display()));
@@ -411,7 +578,7 @@ fn repository(given: Option<&str>) -> Result<PathBuf, String> {
 }
 
 /// A path as Windows reaches it. A Linux path (`/var/www/…`) is inside WSL, in the
-/// distribution of the repository open in BSA Git when that's in WSL, else the default one.
+/// distribution of the repository open in ForgeGIT when that's in WSL, else the default one.
 fn resolve(given: &str) -> Result<PathBuf, String> {
     if !(cfg!(windows) && given.starts_with('/')) {
         return Ok(PathBuf::from(given));
@@ -454,21 +621,55 @@ mod tests {
     fn introduces_itself_and_lists_its_tools() {
         let reply = ask(json!({ "jsonrpc": "2.0", "id": 1, "method": "initialize", "params": { "protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": { "name": "test", "version": "1" } } }));
         assert_eq!(reply["result"]["protocolVersion"], "2025-03-26");
-        assert_eq!(reply["result"]["serverInfo"]["name"], "bsa-git");
+        assert_eq!(reply["result"]["serverInfo"]["name"], "forgegit");
         let newest = ask(json!({ "jsonrpc": "2.0", "id": 2, "method": "initialize", "params": { "protocolVersion": "1999-01-01" } }));
         assert_eq!(newest["result"]["protocolVersion"], PROTOCOLS[0]);
         assert!(handle(&json!({ "jsonrpc": "2.0", "method": "notifications/initialized" })).is_none());
         let tools = ask(json!({ "jsonrpc": "2.0", "id": 3, "method": "tools/list" }));
         let names: Vec<&str> = tools["result"]["tools"].as_array().unwrap().iter().map(|t| t["name"].as_str().unwrap()).collect();
-        assert_eq!(names, ["current_repository", "recent_repositories", "repo_status", "log", "show_commit", "diff", "branches", "open_in_bsa_git"]);
+        assert_eq!(names, ["current_repository", "recent_repositories", "repo_status", "log", "show_commit", "diff", "branches", "open_in_forgegit"]);
         let unknown = ask(json!({ "jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": { "name": "nope" } }));
         assert_eq!(unknown["error"]["code"], -32602);
         assert_eq!(ask(json!({ "jsonrpc": "2.0", "id": 5, "method": "nope" }))["error"]["code"], -32601);
     }
 
     #[test]
+    fn adds_itself_to_a_claude_config_and_keeps_the_rest() {
+        let dir = std::env::temp_dir().join(format!("forgegit-mcp-config-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join("claude_desktop_config.json");
+        std::fs::write(&file, r#"{"mcpServers":{"siteman":{"command":"C:\\SiteMan\\siteman-helper.exe","args":["mcp"]}},"preferences":{"x":1}}"#).unwrap();
+        let add = |servers: &mut serde_json::Map<String, Value>| {
+            servers.insert(SERVER_NAME.into(), json!({ "command": "C:\\ForgeGIT\\forgegit.exe", "args": ["--mcp"] }));
+        };
+        edit_config_file(&file, &add).unwrap();
+        let config: Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
+        assert_eq!(config["mcpServers"]["siteman"]["args"], json!(["mcp"]));
+        assert_eq!(config["mcpServers"]["forgegit"]["args"], json!(["--mcp"]));
+        assert_eq!(config["preferences"]["x"], 1);
+        assert!(dir.join("claude_desktop_config.json.bak").exists());
+        edit_config_file(&file, &|servers: &mut serde_json::Map<String, Value>| {
+            servers.remove(SERVER_NAME);
+        })
+        .unwrap();
+        let config: Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
+        assert!(config["mcpServers"].get("forgegit").is_none());
+        assert!(config["mcpServers"].get("siteman").is_some());
+        // A missing file starts empty; a broken one is left alone.
+        let fresh = dir.join("new.json");
+        edit_config_file(&fresh, &add).unwrap();
+        assert!(std::fs::read_to_string(&fresh).unwrap().contains("forgegit"));
+        let broken = dir.join("broken.json");
+        std::fs::write(&broken, "{ not json").unwrap();
+        assert!(edit_config_file(&broken, &add).is_err());
+        assert_eq!(std::fs::read_to_string(&broken).unwrap(), "{ not json");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
     fn reads_a_repository() {
-        let dir = std::env::temp_dir().join(format!("bsa-git-mcp-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("forgegit-mcp-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let run = |args: &[&str]| {

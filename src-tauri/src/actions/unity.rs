@@ -20,8 +20,8 @@ use crate::git::Git;
 /// The merge driver's name in git's config and in attributes.
 const DRIVER: &str = "unityyamlmerge";
 /// Marks the lines this app adds to `.git/info/attributes`.
-const BEGIN: &str = "# BSA Git: Unity's Smart Merge for files Unity saves as YAML";
-const END: &str = "# End of BSA Git's Smart Merge lines";
+const BEGIN: &str = "# ForgeGIT: Unity's Smart Merge for files Unity saves as YAML";
+const END: &str = "# End of ForgeGIT's Smart Merge lines";
 
 /// The kinds of files Unity saves as YAML (with Force Text serialization, its default).
 pub const YAML_ASSETS: [&str; 24] = [
@@ -356,7 +356,7 @@ pub(super) fn unity_smart_merge(git: &Git, file: String, tool: String) -> Result
     check_tool(&tool)?;
     let checked = check_file_paths(std::slice::from_ref(&file))?;
     let file = checked[0];
-    let folder = std::env::temp_dir().join(format!("bsa-git-smart-merge-{}", std::process::id()));
+    let folder = std::env::temp_dir().join(format!("forgegit-smart-merge-{}", std::process::id()));
     std::fs::create_dir_all(&folder).map_err(|e| format!("Couldn't merge {file}: {e}"))?;
     let result = (|| -> Result<String> {
         let mut sides = Vec::new();
@@ -424,7 +424,7 @@ mod tests {
 
     #[test]
     fn finds_the_project_and_its_version() {
-        let folder = std::env::temp_dir().join(format!("bsa-git-unity-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("forgegit-unity-{}", std::process::id()));
         let project = folder.join("Game");
         let _ = std::fs::create_dir_all(project.join("ProjectSettings"));
         let _ = std::fs::write(

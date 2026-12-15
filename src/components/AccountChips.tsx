@@ -27,7 +27,7 @@ interface Chip {
 }
 
 /**
- * Who you're signed in as on the sites BSA Git offers (OFFERED_FORGES: GitHub and Bitbucket),
+ * Who you're signed in as on the sites ForgeGIT offers (OFFERED_FORGES: GitHub and Bitbucket),
  * one chip for each account: a click on a signed-in one offers
  * signing in to another account there or signing out of it, on a signed-out one signing in.
  */

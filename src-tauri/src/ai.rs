@@ -7,7 +7,7 @@
 //! the whole kept under a limit), the names of staged files that aren't text or are in Git
 //! LFS (never what's in them), the branch's name, the last commits' summaries when the
 //! message is to read like them, and what they'd typed in the summary already. The key is
-//! kept by git's credential helper, like the other sign-ins: BSA Git doesn't keep it.
+//! kept by git's credential helper, like the other sign-ins: ForgeGIT doesn't keep it.
 //!
 //! The models are the provider's own list, asked for each time: none are written in here.
 
@@ -37,7 +37,7 @@ pub enum AiProvider {
 #[serde(rename_all = "camelCase")]
 pub struct AiSetup {
     pub provider: AiProvider,
-    /// The model's id as the provider lists it; empty for the one BSA Git picks
+    /// The model's id as the provider lists it; empty for the one ForgeGIT picks
     /// ([`AiModels::picked`]).
     #[serde(default)]
     pub model: String,
@@ -311,7 +311,7 @@ fn provider_company(provider: AiProvider) -> &'static str {
     }
 }
 
-/// The provider's models, newest first, with the one BSA Git would pick.
+/// The provider's models, newest first, with the one ForgeGIT would pick.
 pub async fn models(setup: &AiSetup) -> Result<AiModels> {
     let endpoint = Endpoint::of(setup)?;
     let key = key_for(&endpoint).await?;
@@ -428,7 +428,7 @@ fn unreachable(endpoint: &Endpoint, error: &reqwest::Error) -> Error {
     ))
 }
 
-/// The provider's models, newest first, with the one BSA Git would pick.
+/// The provider's models, newest first, with the one ForgeGIT would pick.
 async fn list_models(endpoint: &Endpoint, key: Option<&str>) -> Result<AiModels> {
     let client = endpoint.client(Duration::from_secs(20))?;
     let mut models = Vec::new();

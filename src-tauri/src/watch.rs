@@ -25,7 +25,7 @@ const MAX_FOLDERS: usize = 20_000;
 pub struct Watching(Mutex<Option<(PathBuf, Active)>>);
 
 /// What watches it: the app itself, or, for a repository inside WSL (opened from Windows as
-/// `\\wsl.localhost\…`), BSA Git's helper in the distribution, as Windows gets no change
+/// `\\wsl.localhost\…`), ForgeGIT's helper in the distribution, as Windows gets no change
 /// notifications from there (wsl_agent.rs).
 enum Active {
     Native(#[allow(dead_code)] Arc<Mutex<RecommendedWatcher>>),
@@ -244,7 +244,7 @@ mod tests {
     #[test]
     fn leaves_out_ignored_files_and_git_internals() {
         let root =
-            std::env::temp_dir().join(format!("bsa-git-watch-rules-{}", std::process::id()));
+            std::env::temp_dir().join(format!("forgegit-watch-rules-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         std::fs::create_dir_all(root.join(".git").join("info")).unwrap();
         std::fs::write(root.join(".gitignore"), "Saved/\n*.log\n").unwrap();

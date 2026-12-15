@@ -384,7 +384,7 @@ mod tests {
 
     #[test]
     fn says_what_arrived_on_a_remote_branch() {
-        let folder = std::env::temp_dir().join(format!("bsa-git-since-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("forgegit-since-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&folder);
         std::fs::create_dir_all(&folder).unwrap();
         let dir = folder.as_path();

@@ -3,7 +3,7 @@ import { speedSettings, type RepoSnapshot } from "../api";
 import type { ToastMessage } from "../components/Toast";
 import { localeOr, t } from "../i18n";
 
-const KEY = "bsa-git.speed.offered";
+const KEY = "forgegit.speed.offered";
 
 /** The repositories the speed-ups were offered for already (each once, ever). */
 function offered(): string[] {

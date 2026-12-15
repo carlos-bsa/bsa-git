@@ -65,7 +65,7 @@ Use them only where your language needs them; English rarely does.
 
 - **Plain and everyday**, as the English is: short sentences, no jargon beyond git's. Say what happens, as you'd tell a colleague.
 - **Git's words** stay as git users in your language say them. Where they keep the English (commit, branch, merge, rebase, push, pull, fetch, stash, tag, HEAD, cherry-pick are often left as they are), keep it; where there's a usual word, use it. Be consistent across the file.
-- **Names stay as they are**: BSA Git, GitHub, GitLab, Bitbucket, Codeberg, Forgejo, Git LFS, Unity, Unreal, Jira, Linear, and commands in code like `git reflog`.
+- **Names stay as they are**: ForgeGIT, GitHub, GitLab, Bitbucket, Codeberg, Forgejo, Git LFS, Unity, Unreal, Jira, Linear, and commands in code like `git reflog`.
 - **Keys on the keyboard** (Ctrl, Shift, Enter, Esc) stay as the keyboard shows them.
 - **Punctuation** is your language's: full-width in Chinese, « » in Russian and French if that's usual.
 - Menus and buttons are short: keep them about as long as the English where you can, as space is tight.

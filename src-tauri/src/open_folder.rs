@@ -1,6 +1,6 @@
-//! Folders BSA Git is asked to open from outside it: Explorer's **Open in BSA Git** (see
-//! `windows/hooks.nsh`), or `bsa-git <folder>` on a command line, start it with the folder.
-//! When BSA Git is already running, the copy just started hands its folders to the running
+//! Folders ForgeGIT is asked to open from outside it: Explorer's **Open in ForgeGIT** (see
+//! `windows/hooks.nsh`), or `forgegit <folder>` on a command line, start it with the folder.
+//! When ForgeGIT is already running, the copy just started hands its folders to the running
 //! one, which opens them and comes to the front, and quits (the single-instance plugin, in
 //! `lib.rs`).
 
@@ -36,7 +36,7 @@ pub fn folders_in(args: impl IntoIterator<Item = String>) -> Vec<String> {
         .collect()
 }
 
-/// Notes the folders this start of BSA Git was asked to open, for the window to open once
+/// Notes the folders this start of ForgeGIT was asked to open, for the window to open once
 /// it's ready (`take`).
 pub fn note_start() {
     let folders = folders_in(std::env::args());
@@ -48,7 +48,7 @@ pub fn take() -> Vec<String> {
     std::mem::take(&mut *STARTED_WITH.lock().unwrap_or_else(|e| e.into_inner()))
 }
 
-/// BSA Git was started again with `args` while running: their folders open here, and the
+/// ForgeGIT was started again with `args` while running: their folders open here, and the
 /// window comes to the front.
 pub fn another_start(app: &AppHandle, args: Vec<String>) {
     for folder in folders_in(args) {
@@ -72,7 +72,7 @@ mod tests {
             .unwrap()
             .to_string_lossy()
             .into_owned();
-        let args = ["bsa-git", "--flag", &here, &file, "/no/such/folder"].map(String::from);
+        let args = ["forgegit", "--flag", &here, &file, "/no/such/folder"].map(String::from);
         assert_eq!(folders_in(args), vec![here.clone()]);
         // The program itself is never one of them.
         assert_eq!(folders_in([here.clone()]), Vec::<String>::new());

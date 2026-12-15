@@ -1,7 +1,7 @@
-Third-party notices for BSA Git
+Third-party notices for ForgeGIT
 
-BSA Git is made with the open-source software below, which keeps its own licences.
-Each licence text appears once, after the packages it covers. BSA Git itself is
+ForgeGIT is made with the open-source software below, which keeps its own licences.
+Each licence text appears once, after the packages it covers. ForgeGIT itself is
 under the MIT License (the LICENSE file).
 
 450 packages: 439 Rust crates and 11 npm packages.

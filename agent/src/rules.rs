@@ -45,7 +45,7 @@ mod tests {
 
     #[test]
     fn leaves_out_ignored_files_and_git_internals() {
-        let root = std::env::temp_dir().join(format!("bsa-git-agent-rules-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("forgegit-agent-rules-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         std::fs::create_dir_all(root.join(".git").join("info")).unwrap();
         std::fs::write(root.join(".gitignore"), "wp-content/uploads/\n*.log\n").unwrap();

@@ -1,4 +1,4 @@
-// What you did in a repository with BSA Git, each with its undo: kept for a while, and
+// What you did in a repository with ForgeGIT, each with its undo: kept for a while, and
 // undoable as long as what it changed is still as it left it.
 import type { Action, RepoSnapshot } from "../api";
 import { t } from "../i18n";
@@ -12,7 +12,7 @@ export interface HistoryEntry {
   time: number;
   /** The repository it ran in. */
   path: string;
-  /** What BSA Git said, like "Committed 3f2a1bc". */
+  /** What ForgeGIT said, like "Committed 3f2a1bc". */
   text: string;
   action: Action;
   undo: Action | null;

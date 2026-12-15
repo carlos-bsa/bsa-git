@@ -159,7 +159,7 @@ export function StatusBar(props: Props) {
         className={`status-item status-button${activityOpen ? " active" : ""}`}
         data-tour="activity"
         onClick={props.onToggleActivity}
-        title={t("statusBar.showTheGitCommandsBsaGitRan")}
+        title={t("statusBar.showTheGitCommandsForgeGitRan")}
       >
         <ActivityIcon size={12} />
         <span className="button-label">{t("common.activity")}</span>

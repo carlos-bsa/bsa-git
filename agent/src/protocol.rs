@@ -1,4 +1,4 @@
-//! What BSA Git (on Windows) and the agent (inside WSL) say to each other: one JSON object
+//! What ForgeGIT (on Windows) and the agent (inside WSL) say to each other: one JSON object
 //! per line. The app writes requests to the agent's stdin; the agent writes responses (with
 //! the request's id) and events (no id) to its stdout. Nothing else goes to stdout.
 //!

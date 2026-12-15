@@ -728,7 +728,7 @@ fn conversation_comments(raw: Vec<RawComment>, participants: &[RawParticipant]) 
     in_threads(comments)
 }
 
-/// Bitbucket's merge strategies, as BSA Git names them.
+/// Bitbucket's merge strategies, as ForgeGIT names them.
 fn method(strategy: &str) -> Option<MergeMethod> {
     match strategy {
         "merge_commit" => Some(MergeMethod::Merge),

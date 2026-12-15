@@ -1,7 +1,7 @@
 //! Bitbucket Cloud, against a stand-in for Bitbucket's API on this computer: it answers as
 //! Bitbucket does (with answers recorded from Bitbucket, in `tests/bitbucket/`), and keeps
 //! every request it was sent, to check what the app asked for and sent. The app is pointed
-//! at it with `BSA_GIT_BITBUCKET_API`, which only a debug build reads.
+//! at it with `FORGEGIT_BITBUCKET_API`, which only a debug build reads.
 //!
 //! The tests against Bitbucket itself are in `bitbucket_live.rs`.
 
@@ -17,13 +17,13 @@ use std::sync::{Arc, Mutex};
 use base64::Engine;
 use common::TempRepo;
 use serde_json::{Value, json};
-use bsa_git_lib::bitbucket::account;
-use bsa_git_lib::github::{CheckState, Forge, open_requests};
-use bsa_git_lib::requests::{
+use forgegit_lib::bitbucket::account;
+use forgegit_lib::github::{CheckState, Forge, open_requests};
+use forgegit_lib::requests::{
     Mergeable, NewRequest, RequestChange, RequestState, ReviewState, change_request,
     create_request, recent_requests, request_details,
 };
-use bsa_git_lib::reviews::{self, LineSide, MergeMethod, MergeRequestOptions, ReviewVerdict};
+use forgegit_lib::reviews::{self, LineSide, MergeMethod, MergeRequestOptions, ReviewVerdict};
 
 /// One request the stand-in was sent.
 #[derive(Debug, Clone)]
@@ -174,7 +174,7 @@ fn commit_pipelines(query: &str, stopped: bool) -> Value {
         if pipeline["build_number"] == 189 {
             pipeline["state"] =
                 json!({ "name": "COMPLETED", "result": { "name": ended(stopped) } });
-            // Another pipeline to BSA Git, which keeps a finished pipeline's steps.
+            // Another pipeline to ForgeGIT, which keeps a finished pipeline's steps.
             if stopped {
                 pipeline["uuid"] = json!("{6c1e9a42-3b7d-4f08-a5e2-9d4c7b1f0e63}");
             }
@@ -473,7 +473,7 @@ fn from_a_clone_to_merging() {
     // `std::env::var`; this file's only test.
     #[allow(unsafe_code)]
     unsafe {
-        std::env::set_var("BSA_GIT_BITBUCKET_API", &bitbucket.root);
+        std::env::set_var("FORGEGIT_BITBUCKET_API", &bitbucket.root);
     }
     let api_host = bitbucket.root.trim_start_matches("http://").to_owned();
     let mut repo = TempRepo::new("bitbucket-stand-in");
@@ -568,7 +568,7 @@ fn from_a_clone_to_merging() {
     );
     // Git keeps the email and token for the API, and the user name and token for git.
     let kept = std::fs::read_to_string(
-        std::path::Path::new(env!("CARGO_TARGET_TMPDIR")).join("bsa-git-tests.credentials"),
+        std::path::Path::new(env!("CARGO_TARGET_TMPDIR")).join("forgegit-tests.credentials"),
     )
     .unwrap();
     assert!(
@@ -618,7 +618,7 @@ fn from_a_clone_to_merging() {
         .map(|n| format!("{n:02}{}", "a".repeat(38)))
         .chain(["019117301360".to_owned() + &"b".repeat(28)])
         .collect();
-    wait(bsa_git_lib::ci::commit_states(repo.path(), ids)).unwrap();
+    wait(forgegit_lib::ci::commit_states(repo.path(), ids)).unwrap();
     let asked = bitbucket.asked();
     assert_eq!(asked.len(), 20, "{:?}", paths(&asked));
 
@@ -944,7 +944,7 @@ fn from_a_clone_to_merging() {
     assert!(asked[0].query.contains("state=DECLINED"), "{:?}", asked[0]);
 
     // Your forks, in each of your workspaces: the repositories that are forks.
-    let forks = wait(bsa_git_lib::bitbucket::forks::forks());
+    let forks = wait(forgegit_lib::bitbucket::forks::forks());
     assert!(forks.signed_in && forks.error.is_none(), "{forks:?}");
     assert_eq!(
         forks
@@ -977,7 +977,7 @@ fn from_a_clone_to_merging() {
     );
 
     // A commit's pipeline: its steps, those side by side from its bitbucket-pipelines.yml.
-    let runs = wait(bsa_git_lib::ci::commit_runs(
+    let runs = wait(forgegit_lib::ci::commit_runs(
         repo.path(),
         PIPELINE_COMMIT.into(),
     ))
@@ -1015,7 +1015,7 @@ fn from_a_clone_to_merging() {
     );
 
     // Why its tests failed: the step's log, split by its commands.
-    let why = wait(bsa_git_lib::ci_log::check_log(
+    let why = wait(forgegit_lib::ci_log::check_log(
         repo.path(),
         step_url.clone(),
     ))
@@ -1030,7 +1030,7 @@ fn from_a_clone_to_merging() {
     assert!(paths(&bitbucket.asked()).last().unwrap().ends_with("/log"));
 
     // Running it again: the whole pipeline, on the same commit and branch.
-    let again = wait(bsa_git_lib::ci_log::rerun_job(
+    let again = wait(forgegit_lib::ci_log::rerun_job(
         repo.path(),
         step_url.clone(),
     ))
@@ -1045,7 +1045,7 @@ fn from_a_clone_to_merging() {
     assert_eq!(sent.body["target"]["commit"]["hash"], PIPELINE_COMMIT);
     assert_eq!(sent.body["target"]["ref_name"], "master");
     assert!(sent.body["target"].get("links").is_none());
-    let failed = wait(bsa_git_lib::ci::rerun_failed(
+    let failed = wait(forgegit_lib::ci::rerun_failed(
         repo.path(),
         PIPELINE_COMMIT.into(),
     ))
@@ -1056,7 +1056,7 @@ fn from_a_clone_to_merging() {
     // The same pipeline stopped while its tests ran: cancelled, not failed, and it can be
     // run again all the same.
     bitbucket.switch(|switches| switches.stopped = true);
-    let runs = wait(bsa_git_lib::ci::commit_runs(
+    let runs = wait(forgegit_lib::ci::commit_runs(
         repo.path(),
         PIPELINE_COMMIT.into(),
     ))
@@ -1071,7 +1071,7 @@ fn from_a_clone_to_merging() {
         .unwrap();
     assert_eq!(test.state, Some(CheckState::Cancelled));
     // Where it was stopped: the command it was on (its last), marked as stopped.
-    let why = wait(bsa_git_lib::ci_log::check_log(
+    let why = wait(forgegit_lib::ci_log::check_log(
         repo.path(),
         test.url.clone().unwrap(),
     ))
@@ -1091,7 +1091,7 @@ fn from_a_clone_to_merging() {
         ]
     );
     bitbucket.asked();
-    let again = wait(bsa_git_lib::ci::rerun_failed(
+    let again = wait(forgegit_lib::ci::rerun_failed(
         repo.path(),
         PIPELINE_COMMIT.into(),
     ))
@@ -1106,7 +1106,7 @@ fn from_a_clone_to_merging() {
     assert_eq!(sent.body["target"]["commit"]["hash"], PIPELINE_COMMIT);
     bitbucket.switch(|switches| switches.stopped = false);
 
-    // A token that has expired: BSA Git says so, and reads a public repository without it.
+    // A token that has expired: ForgeGIT says so, and reads a public repository without it.
     bitbucket.switch(|switches| switches.refuse_all = true);
     let status = wait(account::status(None)).unwrap();
     assert!(status.account.is_none() && status.token_rejected);
@@ -1137,7 +1137,7 @@ fn from_a_clone_to_merging() {
     let slow = wait(request_details(repo.path(), 5647)).unwrap_err();
     assert!(
         slow.to_string()
-            .starts_with("Bitbucket asked BSA Git to slow down"),
+            .starts_with("Bitbucket asked ForgeGIT to slow down"),
         "{slow}"
     );
     assert!(slow.to_string().contains("in 2 minutes"), "{slow}");
@@ -1148,7 +1148,7 @@ fn from_a_clone_to_merging() {
     // Signing out forgets both sign-ins.
     account::sign_out("maya@example.com", Some("maya-chen")).unwrap();
     let kept = std::fs::read_to_string(
-        std::path::Path::new(env!("CARGO_TARGET_TMPDIR")).join("bsa-git-tests.credentials"),
+        std::path::Path::new(env!("CARGO_TARGET_TMPDIR")).join("forgegit-tests.credentials"),
     )
     .unwrap_or_default();
     assert!(!kept.contains("@"), "{kept}");

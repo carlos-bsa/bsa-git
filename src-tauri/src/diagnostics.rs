@@ -16,7 +16,7 @@ use crate::git::{Git, command};
 #[derive(Debug, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct Diagnostics {
-    /// BSA Git's version.
+    /// ForgeGIT's version.
     pub version: String,
     /// Like "macOS 15.1 (aarch64)".
     pub platform: String,
@@ -62,7 +62,7 @@ pub fn set_app_version(version: String) {
     let _ = APP_VERSION.set(version);
 }
 
-/// BSA Git's version: as the app was built, or `Cargo.toml`'s before the app has started.
+/// ForgeGIT's version: as the app was built, or `Cargo.toml`'s before the app has started.
 pub fn app_version() -> String {
     APP_VERSION
         .get()
@@ -163,7 +163,7 @@ pub fn without_credentials(url: &str) -> String {
     }
 }
 
-/// Where a program run by name (like `git`) is, found the way BSA Git finds it: in the
+/// Where a program run by name (like `git`) is, found the way ForgeGIT finds it: in the
 /// folders of its `PATH` (see `host`).
 fn full_path(program: &Path) -> PathBuf {
     if program.components().count() > 1 {

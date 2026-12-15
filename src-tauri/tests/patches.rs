@@ -3,8 +3,8 @@
 mod common;
 
 use common::{TempRepo, read, run, with_identity};
-use bsa_git_lib::actions::{self, Action};
-use bsa_git_lib::repo::{self, OperationKind};
+use forgegit_lib::actions::{self, Action};
+use forgegit_lib::repo::{self, OperationKind};
 
 #[test]
 fn saves_commits_as_a_patch_and_applies_it() {

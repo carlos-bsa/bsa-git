@@ -1,4 +1,4 @@
-//! Where branches were before BSA Git deleted, reset, rebased or force-pushed them,
+//! Where branches were before ForgeGIT deleted, reset, rebased or force-pushed them,
 //! kept as hidden refs so they can be put back, and changes thrown away by a discard.
 
 use std::path::Path;
@@ -31,12 +31,12 @@ pub(super) fn remove_backup(git: &Git, reference: String) -> Result<String> {
     Ok(format!("Removed the backup of {name}"))
 }
 
-/// Where a branch was before BSA Git deleted, reset, rebased or force-pushed it, kept
+/// Where a branch was before ForgeGIT deleted, reset, rebased or force-pushed it, kept
 /// for [`BACKUP_DAYS`] days so it can be put back.
 #[derive(Debug, Clone, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct Backup {
-    /// The backup's own ref, under `refs/bsa-git/backups/`.
+    /// The backup's own ref, under `refs/forgegit/backups/`.
     pub reference: String,
     pub event: BackupEvent,
     /// The branch, like `feat/x`, or `origin/feat/x` for a remote one.
@@ -51,7 +51,7 @@ pub struct Backup {
     pub current: Option<String>,
 }
 
-/// What happened to a branch that made BSA Git keep a backup of it.
+/// What happened to a branch that made ForgeGIT keep a backup of it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub enum BackupEvent {
@@ -88,12 +88,12 @@ impl BackupEvent {
 }
 
 /// Where backups of branches are kept.
-pub(super) const BACKUPS: &str = "refs/bsa-git/backups/";
+pub(super) const BACKUPS: &str = "refs/forgegit/backups/";
 /// How long a backup is kept.
 pub const BACKUP_DAYS: i64 = 30;
 
 /// Keep `id`, where `full_name` (`refs/heads/…` or `refs/remotes/…`) pointed before
-/// `event`, as `refs/bsa-git/backups/<when>/<event>/<heads|remotes>/<name>`. That also
+/// `event`, as `refs/forgegit/backups/<when>/<event>/<heads|remotes>/<name>`. That also
 /// keeps its commits from garbage collection. Old backups are dropped. Never fails the
 /// action it's part of.
 pub(super) fn back_up(
@@ -137,7 +137,7 @@ pub(super) fn back_up_rewrite(
     }
 }
 
-/// `refs/bsa-git/backups/<millis>/<event>/<heads|remotes>/<name>` → its parts.
+/// `refs/forgegit/backups/<millis>/<event>/<heads|remotes>/<name>` → its parts.
 pub(super) fn parse_backup(reference: &str) -> Option<(i64, BackupEvent, bool, String)> {
     let rest = reference.strip_prefix(BACKUPS)?;
     let (millis, rest) = rest.split_once('/')?;
@@ -283,7 +283,7 @@ fn restore(
 }
 
 /// Where discarded changes are kept.
-pub(super) const DISCARDED: &str = "refs/bsa-git/discarded/";
+pub(super) const DISCARDED: &str = "refs/forgegit/discarded/";
 
 /// Remove discarded changes kept longer than [`BACKUP_DAYS`] days.
 pub(super) fn forget_old_discards(repo: &gix::Repository, git: &Git) {

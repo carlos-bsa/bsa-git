@@ -5,7 +5,7 @@ import { IDENTITIES, USED_IDENTITIES, identityOf, setupOf, stillUsing, usedIn, t
 import { useStoredState } from "../lib/settings";
 import { t } from "../i18n";
 
-/** Your identities, kept with BSA Git's settings. */
+/** Your identities, kept with ForgeGIT's settings. */
 export interface Identities {
   list: Identity[];
   /** Which identity each repository was last given here, by its folder. */

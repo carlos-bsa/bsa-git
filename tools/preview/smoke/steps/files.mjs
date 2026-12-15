@@ -92,7 +92,7 @@ export default async function ({ page, folder, locks, preview, step, accessible,
     const before = await page.evaluate((forks) => {
       const was = { github: window.__PREVIEW__.github, gitlab: window.__PREVIEW__.gitlab, forgejo: window.__PREVIEW__.forgejo, bitbucket: window.__PREVIEW__.bitbucket };
       window.__PREVIEW__.github = { account: { login: "maya-chen", name: "Maya Chen" }, forks };
-      localStorage.removeItem("bsa-git.forks.run");
+      localStorage.removeItem("forgegit.forks.run");
       return was;
     }, [...demoForks(), maps]);
     try {
@@ -115,7 +115,7 @@ export default async function ({ page, folder, locks, preview, step, accessible,
       // as if its Sync had been pressed. Auto is remembered by the fork's name.
       const maps = view.getByRole("listitem", { name: "maya-chen/inn-maps" });
       await view.getByRole("switch", { name: "Sync maya-chen/inn-maps by itself" }).click();
-      const auto = await page.evaluate(() => JSON.parse(localStorage.getItem("bsa-git.forks.auto")));
+      const auto = await page.evaluate(() => JSON.parse(localStorage.getItem("forgegit.forks.auto")));
       expect(JSON.stringify(auto) === JSON.stringify(["github.com/maya-chen/inn-maps"]), `auto ${JSON.stringify(auto)}`);
       await maps.locator(".forks-state.good", { hasText: "Synced" }).waitFor({ timeout: 15_000 });
       await maps.getByRole("img", { name: "0 of its own, 0 new" }).waitFor({ timeout: 5000 });

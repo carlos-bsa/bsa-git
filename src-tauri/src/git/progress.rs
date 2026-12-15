@@ -242,7 +242,7 @@ impl Git {
         // to log them to a file instead (byte by byte), and to print its own summary lines
         // anyway, for transfers the file doesn't cover.
         let lfs_log =
-            std::env::temp_dir().join(format!("bsa-git-lfs-{}-{id}.log", std::process::id()));
+            std::env::temp_dir().join(format!("forgegit-lfs-{}-{id}.log", std::process::id()));
         let _ = std::fs::remove_file(&lfs_log);
         let mut lfs = lfs_progress::ProgressLog::new(lfs_log.clone());
         let lfs_log_arg = self.path_arg(&lfs_log)?;
@@ -406,7 +406,7 @@ mod tests {
 
     #[test]
     fn cancels_only_the_repository_asked_for() {
-        let dir = std::env::temp_dir().join(format!("bsa-git-cancel-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("forgegit-cancel-{}", std::process::id()));
         let (one, two) = (dir.join("one"), dir.join("two"));
         std::fs::create_dir_all(&one).unwrap();
         std::fs::create_dir_all(two.join("submodule")).unwrap();

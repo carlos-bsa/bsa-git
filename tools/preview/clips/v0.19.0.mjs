@@ -22,7 +22,7 @@ async function rest(page, at) {
 
 export default {
   /**
-   * Open in BSA Git, from File Explorer, as BSA Git sees it: the copy Explorer starts hands
+   * Open in ForgeGIT, from File Explorer, as ForgeGIT sees it: the copy Explorer starts hands
    * the folder to the window that's open (open_folder.rs). The studio opens in a tab of its
    * own; a plain folder offers to be made a repository, and is.
    */

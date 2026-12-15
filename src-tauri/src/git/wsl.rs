@@ -121,8 +121,8 @@ fn ask(name: &str) -> Option<Distro> {
     let mut wsl = super::command(Path::new("wsl.exe"));
     wsl.args(["--distribution", name, "--exec", "sh", "-c", ASK])
         // WSL writes a Windows path as it sees it, when WSLENV has a /p for it.
-        .env("BSA_GIT_DRIVE", "C:\\")
-        .env("WSLENV", "BSA_GIT_DRIVE/p")
+        .env("FORGEGIT_DRIVE", "C:\\")
+        .env("WSLENV", "FORGEGIT_DRIVE/p")
         .stdin(std::process::Stdio::null());
     let (sender, answer) = std::sync::mpsc::channel();
     std::thread::spawn(move || {
@@ -133,7 +133,7 @@ fn ask(name: &str) -> Option<Distro> {
 }
 
 /// The script [`ask`] runs: git's version, then where C: is.
-const ASK: &str = "git --version && printf '%s\\n' \"$BSA_GIT_DRIVE\"";
+const ASK: &str = "git --version && printf '%s\\n' \"$FORGEGIT_DRIVE\"";
 
 /// The distribution, from what [`ASK`] printed (None without git's version).
 fn understand(name: &str, said: &str) -> Option<Distro> {
@@ -324,8 +324,8 @@ mod tests {
             "the same distribution, written in lower case"
         );
         assert_eq!(
-            linux(r"C:\Users\sam\AppData\Local\Temp\bsa-git-lines-1.patch"),
-            Some("/mnt/c/Users/sam/AppData/Local/Temp/bsa-git-lines-1.patch".into())
+            linux(r"C:\Users\sam\AppData\Local\Temp\forgegit-lines-1.patch"),
+            Some("/mnt/c/Users/sam/AppData/Local/Temp/forgegit-lines-1.patch".into())
         );
         assert_eq!(
             linux(r"\\?\D:\work\fix.patch"),
@@ -447,7 +447,7 @@ mod tests {
     fn starts_in_the_folder_given_as_the_distribution_sees_it() {
         let mut git = Command::new("git");
         git.args(["diff", "--no-index", "--", "a", "b"])
-            .current_dir(r"C:\Users\sam\AppData\Local\Temp\bsa-git-diff-1");
+            .current_dir(r"C:\Users\sam\AppData\Local\Temp\forgegit-diff-1");
         let args: Vec<_> = debian()
             .wrap(&git)
             .get_args()
@@ -460,7 +460,7 @@ mod tests {
                 "--distribution",
                 "Debian",
                 "--cd",
-                "/mnt/c/Users/sam/AppData/Local/Temp/bsa-git-diff-1",
+                "/mnt/c/Users/sam/AppData/Local/Temp/forgegit-diff-1",
                 "--exec"
             ]
         );

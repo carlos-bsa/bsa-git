@@ -7,7 +7,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
 use common::TempRepo;
-use bsa_git_lib::watch::{Watching, stop, watch};
+use forgegit_lib::watch::{Watching, stop, watch};
 
 /// Wait up to two seconds for `count` to reach `at_least`.
 fn reaches(count: &AtomicUsize, at_least: usize) -> bool {

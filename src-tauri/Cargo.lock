@@ -350,53 +350,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "bsa-git"
-version = "0.1.0"
-dependencies = [
- "base64 0.23.1",
- "flate2",
- "fs4",
- "gix",
- "ignore",
- "image",
- "notify",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "reqwest",
- "rustls",
- "ruzstd",
- "serde",
- "serde_json",
- "sha2",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tauri-plugin-notification",
- "tauri-plugin-opener",
- "tauri-plugin-single-instance",
- "tauri-plugin-updater",
- "tauri-plugin-window-state",
- "thiserror 2.0.21",
- "ts-rs",
- "webkit2gtk",
- "windows",
- "yaml-rust2",
-]
-
-[[package]]
-name = "bsa-git-setup"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "windows-registry 0.101.0",
-]
-
-[[package]]
 name = "bstr"
 version = "1.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1274,6 +1227,53 @@ name = "foreign-types-shared"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "aa9a19cbb55df58761df49b23516a86d432839add4af60fc256da840f66ed35b"
+
+[[package]]
+name = "forgegit"
+version = "0.1.0"
+dependencies = [
+ "base64 0.23.1",
+ "flate2",
+ "fs4",
+ "gix",
+ "ignore",
+ "image",
+ "notify",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "reqwest",
+ "rustls",
+ "ruzstd",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-notification",
+ "tauri-plugin-opener",
+ "tauri-plugin-single-instance",
+ "tauri-plugin-updater",
+ "tauri-plugin-window-state",
+ "thiserror 2.0.21",
+ "ts-rs",
+ "webkit2gtk",
+ "windows",
+ "yaml-rust2",
+]
+
+[[package]]
+name = "forgegit-setup"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "windows-registry 0.101.0",
+]
 
 [[package]]
 name = "form_urlencoded"

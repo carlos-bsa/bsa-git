@@ -8,9 +8,9 @@ mod common;
 use std::process::Command;
 
 use common::{TempRepo, lfs_installed, remote_turn, run, with_identity};
-use bsa_git_lib::actions::{Action, CloneOptions, LockRef};
-use bsa_git_lib::git::{self, Progress};
-use bsa_git_lib::{actions, locks};
+use forgegit_lib::actions::{Action, CloneOptions, LockRef};
+use forgegit_lib::git::{self, Progress};
+use forgegit_lib::{actions, locks};
 
 /// Git LFS uploads its files before git's own push, and says nothing about it unless it's
 /// writing to a terminal. The push reports those uploads too. Skipped without Git LFS.

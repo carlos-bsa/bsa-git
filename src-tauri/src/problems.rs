@@ -1,7 +1,7 @@
 //! What went wrong in the window, kept in the app's log folder so it can be sent with a
 //! report afterwards: a small log of WebKit's web content process stopping (macOS) and of
 //! errors in the interface, and on macOS copies of the crash reports macOS wrote for
-//! BSA Git and its WebKit processes. When the web content process stops, the window would
+//! ForgeGIT and its WebKit processes. When the web content process stops, the window would
 //! stay empty: it's loaded again, and the interface says so once it's back.
 
 use std::fs::{self, OpenOptions};
@@ -68,7 +68,7 @@ pub fn note(what: &str) {
         let version = crate::diagnostics::app_version();
         let _ = writeln!(
             file,
-            "{} BSA Git {version}: {}",
+            "{} ForgeGIT {version}: {}",
             utc(seconds),
             what.trim()
         );
@@ -151,7 +151,7 @@ pub fn summary() -> Summary {
     }
 }
 
-/// Copy the crash reports macOS wrote for BSA Git and its WebKit processes in the last
+/// Copy the crash reports macOS wrote for ForgeGIT and its WebKit processes in the last
 /// two weeks into the log folder's "crashes", where they're easy to find and send. Does
 /// nothing elsewhere, or before the app knows its log folder.
 pub fn save_crash_reports() {
@@ -175,7 +175,7 @@ fn crash_report_folder() -> Option<PathBuf> {
     std::env::var_os("HOME").map(|home| Path::new(&home).join("Library/Logs/DiagnosticReports"))
 }
 
-/// Copy the crash reports in `from` that are BSA Git's (its own, or its WebKit processes',
+/// Copy the crash reports in `from` that are ForgeGIT's (its own, or its WebKit processes',
 /// which name it as the app they worked for), written since `since`, into `to`. Ones
 /// already there are left, and only the newest MAX_REPORTS are kept. How many were copied.
 fn copy_crash_reports(from: &Path, to: &Path, since: SystemTime) -> usize {
@@ -196,12 +196,12 @@ fn copy_crash_reports(from: &Path, to: &Path, since: SystemTime) -> usize {
             continue;
         }
         // WebKit's processes are shared by every app that shows web pages: only the ones
-        // that worked for BSA Git.
+        // that worked for ForgeGIT.
         let Ok(text) = fs::read_to_string(entry.path()) else {
             continue;
         };
         let lower = text.to_lowercase();
-        if !lower.contains("bsa git") && !lower.contains("bsa-git") {
+        if !lower.contains("forgegit") {
             continue;
         }
         if fs::create_dir_all(to).is_ok() && fs::write(to.join(&name), text).is_ok() {
@@ -214,10 +214,10 @@ fn copy_crash_reports(from: &Path, to: &Path, since: SystemTime) -> usize {
     copied
 }
 
-/// Crash reports of BSA Git itself or of WebKit's processes (web content, GPU, network).
+/// Crash reports of ForgeGIT itself or of WebKit's processes (web content, GPU, network).
 fn is_crash_report(name: &str) -> bool {
     let kind = name.ends_with(".ips") || name.ends_with(".crash");
-    let whose = ["com.apple.WebKit.", "BSA Git", "bsa-git"]
+    let whose = ["com.apple.WebKit.", "ForgeGIT", "forgegit"]
         .iter()
         .any(|start| name.starts_with(start));
     kind && whose
@@ -288,12 +288,12 @@ mod tests {
     }
 
     #[test]
-    fn copies_only_bsa_gits_crash_reports() {
-        let root = std::env::temp_dir().join(format!("bsa-git-problems-{}", std::process::id()));
+    fn copies_only_forgegits_crash_reports() {
+        let root = std::env::temp_dir().join(format!("forgegit-problems-{}", std::process::id()));
         let (from, to) = (root.join("DiagnosticReports"), root.join("logs/crashes"));
         fs::create_dir_all(&from).unwrap();
         let ours =
-            "{\"app_name\":\"com.apple.WebKit.WebContent\"}\n{\"responsibleProc\" : \"BSA Git\"}";
+            "{\"app_name\":\"com.apple.WebKit.WebContent\"}\n{\"responsibleProc\" : \"ForgeGIT\"}";
         let safari =
             "{\"app_name\":\"com.apple.WebKit.WebContent\"}\n{\"responsibleProc\" : \"Safari\"}";
         fs::write(
@@ -307,12 +307,12 @@ mod tests {
         )
         .unwrap();
         fs::write(
-            from.join("bsa-git-2026-11-10-090000.ips"),
-            "{\"procName\":\"bsa-git\"}",
+            from.join("forgegit-2026-11-10-090000.ips"),
+            "{\"procName\":\"forgegit\"}",
         )
         .unwrap();
-        fs::write(from.join("Mail-2026-11-11-113009.ips"), "BSA Git").unwrap();
-        fs::write(from.join("notes.txt"), "BSA Git").unwrap();
+        fs::write(from.join("Mail-2026-11-11-113009.ips"), "ForgeGIT").unwrap();
+        fs::write(from.join("notes.txt"), "ForgeGIT").unwrap();
 
         assert_eq!(copy_crash_reports(&from, &to, UNIX_EPOCH), 2);
         let mut saved: Vec<String> = newest_first(&to)
@@ -323,16 +323,16 @@ mod tests {
         assert_eq!(
             saved,
             [
-                "bsa-git-2026-11-10-090000.ips",
-                "com.apple.WebKit.WebContent-2026-11-11-113009.ips"
+                "com.apple.WebKit.WebContent-2026-11-11-113009.ips",
+                "forgegit-2026-11-10-090000.ips"
             ]
         );
-        assert_eq!(fs::read_to_string(to.join(&saved[1])).unwrap(), ours);
+        assert_eq!(fs::read_to_string(to.join(&saved[0])).unwrap(), ours);
         // Already copied: left as they are.
         assert_eq!(copy_crash_reports(&from, &to, UNIX_EPOCH), 0);
         // Too old.
         let later = SystemTime::now() + Duration::from_secs(60);
-        fs::write(from.join("BSA Git-2026-11-11-130000.ips"), "BSA Git").unwrap();
+        fs::write(from.join("ForgeGIT-2026-11-11-130000.ips"), "ForgeGIT").unwrap();
         assert_eq!(copy_crash_reports(&from, &to, later), 0);
         fs::remove_dir_all(&root).unwrap();
     }

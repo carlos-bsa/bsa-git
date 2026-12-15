@@ -1,4 +1,4 @@
-//! BSA Git: a git history graph viewer. The Rust side reads repositories with gix and
+//! ForgeGIT: a git history graph viewer. The Rust side reads repositories with gix and
 //! changes them with the user's own git; the frontend calls it through [`commands`].
 
 // A window app has no console to print to: what it says goes in the window or the activity
@@ -57,9 +57,9 @@ pub fn run() {
     std::thread::spawn(|| {
         let _ = host::search_path();
     });
-    // A folder it was started with (Explorer's Open in BSA Git), for the window to open.
+    // A folder it was started with (Explorer's Open in ForgeGIT), for the window to open.
     open_folder::note_start();
-    // One BSA Git at a time: started again while running (with a folder from Explorer, say),
+    // One ForgeGIT at a time: started again while running (with a folder from Explorer, say),
     // the new copy hands its folders to the running one and quits. It's the first plugin, so
     // the new copy does nothing else first.
     let builder =
@@ -93,9 +93,9 @@ pub fn run() {
                 let _ = handle.emit("activity", entry);
             });
             app_icon::restore(app.handle());
-            // BSA Git's helper for repositories inside WSL ships as a resource (Windows only).
+            // ForgeGIT's helper for repositories inside WSL ships as a resource (Windows only).
             if let Ok(agent) = tauri::Manager::path(app)
-                .resolve("bsa-git-agent", tauri::path::BaseDirectory::Resource)
+                .resolve("forgegit-agent", tauri::path::BaseDirectory::Resource)
             {
                 wsl_agent::set_bundled(agent);
             }
@@ -119,13 +119,13 @@ pub fn run() {
         .build(tauri::generate_context!());
     match app {
         Ok(app) => app.run(|app, event| {
-            // A downloaded update that wasn't restarted for is installed as BSA Git quits.
+            // A downloaded update that wasn't restarted for is installed as ForgeGIT quits.
             if let tauri::RunEvent::Exit = event {
                 updates::install_on_quit(app);
             }
         }),
         // Nothing to show a window with: say why on the console, as the process ends.
         #[allow(clippy::print_stderr)]
-        Err(error) => eprintln!("BSA Git couldn't start: {error}"),
+        Err(error) => eprintln!("ForgeGIT couldn't start: {error}"),
     }
 }

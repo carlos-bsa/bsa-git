@@ -1,22 +1,22 @@
-# BSA Git roadmap
+# ForgeGIT roadmap
 
-BSA Git is Blacksmith Agency's git client: a hard fork of
+ForgeGIT is Blacksmith Agency's git client: a hard fork of
 [Tributary](https://github.com/shikoko/tributary) (MIT), with no link back to it. Windows
 first, with repositories inside WSL; macOS later.
 
 ## Phase 0: the fork (done)
 
 - [x] Copy without Tributary's history; version reset to 0.1.0
-- [x] Renamed everywhere: app, binaries (`bsa-git.exe`), crate (`bsa_git_lib`), refs
-      (`refs/bsa-git/…`), settings file (`bsa-git-settings.json`), env vars (`BSA_GIT_*`)
-- [x] App ID `com.blacksmithagency.bsagit`; updates from `carlos-bsa/bsa-git` releases
+- [x] Renamed everywhere: app, binaries (`forgegit.exe`), crate (`forgegit_lib`), refs
+      (`refs/forgegit/…`), settings file (`forgegit-settings.json`), env vars (`FORGEGIT_*`)
+- [x] App ID `com.blacksmithagency.forgegit`; updates from `carlos-bsa/bsa-git` releases
 - [x] Tributary's website, Flatpak, sponsorship, code-signing and maintainer workflows removed
 - [x] Windows-only build and release workflow (`.github/workflows/build.yml`)
-- [ ] Updater key: `npm run tauri signer generate -- -w ~/.tauri/bsa-git.key`, put the public
+- [ ] Updater key: `npm run tauri signer generate -- -w ~/.tauri/forgegit.key`, put the public
       key in `src-tauri/tauri.conf.json` (`plugins.updater.pubkey`), and the private key and
       its password in the repository's secrets `TAURI_SIGNING_PRIVATE_KEY` and
       `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`
-- [ ] Blacksmith icons: `npm run tauri icon path/to/bsa-git-1024.png` (replaces `src-tauri/icons/`)
+- [ ] Blacksmith icons: `npm run tauri icon path/to/forgegit-1024.png` (replaces `src-tauri/icons/`)
 - [ ] Blacksmith colours (`src/styles/`), and new screenshots for the README (`npm run preview:screenshots`)
 - [ ] Code signing for the Windows setup (SmartScreen warns until it's signed)
 
@@ -24,7 +24,7 @@ first, with repositories inside WSL; macOS later.
 
 See [wsl-agent.md](wsl-agent.md).
 
-- [x] `bsa-git-agent`: inotify watching inside WSL, installed and started by the app
+- [x] `forgegit-agent`: inotify watching inside WSL, installed and started by the app
 - [x] The app's watcher uses it for `\\wsl.localhost\…` repositories
 - [ ] Test on a real Windows + WSL machine with a large site (e.g. a WP Engine install with plugins tracked)
 - [ ] git commands through the agent (no `wsl.exe` per command)

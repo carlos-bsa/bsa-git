@@ -8,7 +8,7 @@ use tauri::{AppHandle, Manager, Runtime};
 use tauri_plugin_window_state::{AppHandleExt, StateFlags, WindowExt};
 
 /// What's kept. Not whether it was shown (a window saved hidden would never be shown
-/// again), nor its title bar (Windows has BSA Git's own).
+/// again), nor its title bar (Windows has ForgeGIT's own).
 const KEPT: StateFlags = StateFlags::SIZE
     .union(StateFlags::POSITION)
     .union(StateFlags::MAXIMIZED);
@@ -17,7 +17,7 @@ const KEPT: StateFlags = StateFlags::SIZE
 const MAIN: &str = "main";
 
 /// The plugin: it follows the window as it's moved and resized, and saves where it is as
-/// BSA Git quits, in the app's settings folder.
+/// ForgeGIT quits, in the app's settings folder.
 pub fn plugin<R: Runtime>() -> TauriPlugin<R> {
     tauri_plugin_window_state::Builder::default()
         .with_state_flags(KEPT)
@@ -42,7 +42,7 @@ pub fn restore<R: Runtime>(app: &AppHandle<R>) {
     let _ = window.set_focus();
 }
 
-/// Save where the window is now. Installing an update closes BSA Git without the saving
+/// Save where the window is now. Installing an update closes ForgeGIT without the saving
 /// it does as it quits (on Windows, the installer ends it straight away), so this comes first.
 pub fn save<R: Runtime>(app: &AppHandle<R>) {
     if let Err(error) = app.save_window_state(KEPT) {

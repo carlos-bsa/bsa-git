@@ -6,7 +6,7 @@
 mod common;
 
 use common::TempRepo;
-use bsa_git_lib::actions;
+use forgegit_lib::actions;
 
 fn now() -> i64 {
     std::time::SystemTime::now()

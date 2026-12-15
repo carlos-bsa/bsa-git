@@ -8,7 +8,7 @@ const REPOSITORIES_KEPT = 20;
 /** Actions bigger than this (like discarding thousands of files) aren't kept: the toast's Undo still works. */
 const LARGEST_KEPT = 20_000;
 
-/** What you did with BSA Git, in each repository, with an undo for each. */
+/** What you did with ForgeGIT, in each repository, with an undo for each. */
 export function useActionHistory(snapshot: RepoSnapshot | null) {
   const [all, setAll] = useStoredState<Record<string, HistoryEntry[]>>("history", {});
 

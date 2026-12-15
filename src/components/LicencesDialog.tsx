@@ -8,12 +8,12 @@ import { Button } from "./ui/Button";
 import { t } from "../i18n";
 import { tx } from "../i18n/rich";
 
-/** BSA Git's own entry, first in the list. */
-const OWN = "bsa-git";
+/** ForgeGIT's own entry, first in the list. */
+const OWN = "forgegit";
 
 /**
- * The licences of everything BSA Git is made with, laid out like Settings: the packages
- * on the left (with a search), the chosen one's licence on the right. BSA Git's own
+ * The licences of everything ForgeGIT is made with, laid out like Settings: the packages
+ * on the left (with a search), the chosen one's licence on the right. ForgeGIT's own
  * licence comes first.
  */
 export function LicencesDialog({ onClose }: { onClose: () => void }) {
@@ -62,7 +62,7 @@ export function LicencesDialog({ onClose }: { onClose: () => void }) {
           {!query && (
             <button className={`settings-tab${chosen === OWN ? " selected" : ""}`} onClick={() => setChosen(OWN)}>
               <span className="settings-tab-text">
-                <span>BSA Git</span>
+                <span>ForgeGIT</span>
                 <span className="settings-tab-subtitle">{t("licencesDialog.mitLicense")}</span>
               </span>
             </button>
@@ -106,10 +106,10 @@ export function LicencesDialog({ onClose }: { onClose: () => void }) {
           ) : (
             <>
               <h3>
-                {tx("licencesDialog.bsaGitPart", { part: <span className="settings-panel-subtitle">{t("licencesDialog.mitLicense")}</span> })}
+                {tx("licencesDialog.forgeGitPart", { part: <span className="settings-panel-subtitle">{t("licencesDialog.mitLicense")}</span> })}
               </h3>
               <p className="licences-note">
-                {t("licencesDialog.bsaGitIsFreeAndOpenSource", { value: packages && t("licencesDialog.itsMadeWithPackagecountOpenSource", { packageCount: packages.length }) })}
+                {t("licencesDialog.forgeGitIsFreeAndOpenSource", { value: packages && t("licencesDialog.itsMadeWithPackagecountOpenSource", { packageCount: packages.length }) })}
               </p>
               {own ? <pre className="licences-text">{own}</pre> : <p className="licences-note">{t("licencesDialog.theLicenceTextWasntInstalledWith")}</p>}
             </>

@@ -53,7 +53,7 @@ function runFile(name) {
   });
 }
 
-console.log(`BSA Git smoke test: ${files.length} files, ${workers} at a time, in ${browserName}`);
+console.log(`ForgeGIT smoke test: ${files.length} files, ${workers} at a time, in ${browserName}`);
 const leftovers = removeLeftovers();
 if (leftovers > 0) console.log(`(Removed ${leftovers} demo folder${leftovers === 1 ? "" : "s"} that earlier runs left behind when they were stopped.)`);
 const started = Date.now();

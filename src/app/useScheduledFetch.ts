@@ -33,7 +33,7 @@ interface Options {
 /**
  * Fetch latest on a schedule: at the set time, fetch every open repository, one after
  * another, and bring its branch up to date when that's a fast-forward (its Git LFS files
- * too), never merging; then say how it went. Runs while BSA Git is open and the computer
+ * too), never merging; then say how it went. Runs while ForgeGIT is open and the computer
  * awake; returns a function to run it now.
  */
 export function useScheduledFetch(options: Options): () => Promise<void> {
@@ -69,7 +69,7 @@ export function useScheduledFetch(options: Options): () => Promise<void> {
     const run = { time: Date.now(), results };
     latest.current.setRun(run);
     latest.current.notify({ text: describeRun(run) });
-    if (!document.hasFocus()) void notifySystem("BSA Git", describeRun(run));
+    if (!document.hasFocus()) void notifySystem("ForgeGIT", describeRun(run));
   }, []);
 
   const { days, time } = options;

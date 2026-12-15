@@ -10,14 +10,14 @@ use serde::Serialize;
 use ts_rs::TS;
 
 use super::Extra;
-use super::snapshot::{identity_or_bsa_git, snapshot_commit};
+use super::snapshot::{identity_or_forgegit, snapshot_commit};
 use super::support::{LITERAL, describe_files, now_millis};
 use super::validate::check_file_paths;
 use crate::error::{Error, Result};
 use crate::git::Git;
 
-/// Where snapshots are kept: `refs/bsa-git/snapshots/<milliseconds>`.
-pub(super) const SNAPSHOTS: &str = "refs/bsa-git/snapshots/";
+/// Where snapshots are kept: `refs/forgegit/snapshots/<milliseconds>`.
+pub(super) const SNAPSHOTS: &str = "refs/forgegit/snapshots/";
 
 /// A snapshot of uncommitted work.
 #[derive(Debug, Clone, Serialize, TS)]
@@ -66,7 +66,7 @@ pub fn take_snapshot(
     if paths.is_empty() {
         return Ok(None);
     }
-    let identity = identity_or_bsa_git(&git);
+    let identity = identity_or_forgegit(&git);
     let Some(id) = snapshot_commit(&git, repo.git_dir(), &paths, "Local history", &identity)?
     else {
         return Ok(None);
@@ -149,7 +149,7 @@ pub(super) fn restore_from_history(
     }
     let names: Vec<String> = chosen.iter().map(|file| file.path.clone()).collect();
     // As they are now, to undo this.
-    let identity = identity_or_bsa_git(git);
+    let identity = identity_or_forgegit(git);
     if let Some(now) = snapshot_commit(git, repo.git_dir(), &names, "Before restoring", &identity)?
     {
         let backup = format!("{SNAPSHOTS}{}", now_millis());

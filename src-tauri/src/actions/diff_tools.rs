@@ -118,7 +118,7 @@ fn available_tools(git: &Git) -> Vec<ToolChoice> {
 }
 
 /// The tools `--tool-help` says are available (before "valid, but not currently
-/// available"), leaving out the ones that need a terminal (BSA Git has none to give).
+/// available"), leaving out the ones that need a terminal (ForgeGIT has none to give).
 fn parse_tool_help(text: &str) -> Vec<(String, String)> {
     let available = text
         .split("The following tools are valid")

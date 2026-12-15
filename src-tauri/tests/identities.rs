@@ -8,8 +8,8 @@ mod common;
 use std::path::PathBuf;
 
 use common::{TempRepo, run};
-use bsa_git_lib::actions::{Action, IdentitySetup, SigningMode, repo_identity, signing_settings};
-use bsa_git_lib::repo_account::{self, ChosenBy, KnownAccount};
+use forgegit_lib::actions::{Action, IdentitySetup, SigningMode, repo_identity, signing_settings};
+use forgegit_lib::repo_account::{self, ChosenBy, KnownAccount};
 
 const KEY: &str =
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGxQ4oTTN0iSGKNPhlrkKZHzrqLmVp7HmVi2cQ6HTFxa maya@acme\n";
@@ -19,7 +19,7 @@ const KEY: &str =
 fn ssh_key(test: &str, folder: &str, name: &str) -> (PathBuf, String, String) {
     let dir = std::env::temp_dir()
         .join(format!(
-            "bsa-git-identity-keys-{}-{test}",
+            "forgegit-identity-keys-{}-{test}",
             std::process::id()
         ))
         .join(folder);
@@ -500,7 +500,7 @@ fn leaves_accounts_alone_where_there_is_no_site() {
 fn reads_the_identity_git_commits_with() {
     let repo = TempRepo::new("identity-included");
     let included = repo.path().parent().unwrap().join(format!(
-        "bsa-git-test-{}-identity-included.inc",
+        "forgegit-test-{}-identity-included.inc",
         std::process::id()
     ));
     std::fs::write(

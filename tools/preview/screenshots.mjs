@@ -25,7 +25,7 @@ mkdirSync(out, { recursive: true });
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 // Always the same folder, so the paths in the pictures stay the same from one run to the next.
-const projects = join(tmpdir(), "bsa-git-docs", "Projects");
+const projects = join(tmpdir(), "forgegit-docs", "Projects");
 const locks = await startLockServer({ port: 0 });
 let demos;
 /** Demo repositories as they're made, for a shot that changes them. */
@@ -55,13 +55,13 @@ async function open(repo, { theme = "dark", preview: fakes = {}, storage = {} } 
   await page.addInitScript(
     ([pick, fakes, storage, theme]) => {
       window.__PREVIEW__ = { pick, pullRequests: [], ...fakes };
-      localStorage.setItem("bsa-git.fetch.auto", "false");
+      localStorage.setItem("forgegit.fetch.auto", "false");
       // Not someone new: no welcome tour, no What's new.
-      localStorage.setItem("bsa-git.whatsNew.seen", JSON.stringify("999.0.0"));
-      localStorage.setItem("bsa-git.tours.off", "true");
+      localStorage.setItem("forgegit.whatsNew.seen", JSON.stringify("999.0.0"));
+      localStorage.setItem("forgegit.tours.off", "true");
       // Nor the offer to write commit messages with AI (its own smoke step shows it).
-      localStorage.setItem("bsa-git.ai.offered", "true");
-      localStorage.setItem("bsa-git.appearance", JSON.stringify({ theme }));
+      localStorage.setItem("forgegit.ai.offered", "true");
+      localStorage.setItem("forgegit.appearance", JSON.stringify({ theme }));
       for (const [key, value] of Object.entries(storage)) localStorage.setItem(key, JSON.stringify(value));
     },
     [repo ?? null, fakes, storage, theme],
@@ -93,7 +93,7 @@ async function issueBranch() {
   writeFileSync(join(folder, ".git", "team-template.txt"), "# Say what changed and why.\n\nWhy:\n\nHow to test:\n");
   git(folder, ["config", "commit.template", join(folder, ".git", "team-template.txt")]);
   writeFileSync(join(folder, "Notes.txt"), "Opening hours: noon till late\n");
-  const page = await open(folder, { storage: { [`bsa-git.issueTracker:${folder}`]: { kind: "jira", site: "studio.atlassian.net", keys: ["FEAST"] } } });
+  const page = await open(folder, { storage: { [`forgegit.issueTracker:${folder}`]: { kind: "jira", site: "studio.atlassian.net", keys: ["FEAST"] } } });
   await page.locator(".commit-row", { has: page.locator(".summary.wip") }).click();
   await page.getByRole("button", { name: "Stage all", exact: true }).click();
   await page.locator(".commit-box .commit-button", { hasText: "Commit 1 file" }).waitFor();
@@ -159,7 +159,7 @@ const shots = {
       request(21, "feature/export-pdf", "Export a notebook as a PDF", "sam-okafor", "success"),
     ];
     // The branch column wide enough for the names beside their pull requests.
-    const page = await open(folder, { preview: { ciStates, commitChecks, pullRequests }, storage: { "bsa-git.columns": { refs: 236, graph: null } } });
+    const page = await open(folder, { preview: { ciStates, commitChecks, pullRequests }, storage: { "forgegit.columns": { refs: 236, graph: null } } });
     await row(page, "Merge pull request #18 from feature/sync").click();
     await page.locator(".details", { hasText: "Merge pull request #18" }).waitFor();
     await page.locator(".graph-ci").first().waitFor({ timeout: 10_000 });
@@ -172,7 +172,7 @@ const shots = {
     const store = join(fresh().notebook, "src", "store.ts");
     let text = readFileSync(store, "utf8").replace("const VERSION = 2;", "const VERSION = 3;").replace("const PAGE_SIZE = 200;", "const PAGE_SIZE = 500;");
     writeFileSync(store, `${text}\n// Old notes are compacted once a week.\nexport const COMPACT_DAYS = 7;\n`);
-    const page = await open(demos.notebook, { storage: { "bsa-git.diff.sideBySide": true } });
+    const page = await open(demos.notebook, { storage: { "forgegit.diff.sideBySide": true } });
     await page.locator(".commit-row", { has: page.locator(".summary.wip") }).click();
     await page.locator(".details .file", { hasText: "store.ts" }).first().click();
     await page.locator(".diff-split-row").first().waitFor();
@@ -353,7 +353,7 @@ const shots = {
     ];
     const page = await open(studio, {
       preview: { issues: { all, mine: ["FEAST-23", "FEAST-21"], user: "Maya Chen" } },
-      storage: { [`bsa-git.issueTracker:${studio}`]: { kind: "jira", site: "https://studio.atlassian.net", keys: ["FEAST"] } },
+      storage: { [`forgegit.issueTracker:${studio}`]: { kind: "jira", site: "https://studio.atlassian.net", keys: ["FEAST"] } },
     });
     await row(page, "FEAST-12: leather apron sways with the barber").click({ button: "right" });
     await page.locator(".menu-item", { hasText: "New branch here" }).click();
@@ -461,7 +461,7 @@ const shots = {
   async simple() {
     const folder = fresh().studio;
     teammate(folder, people.rosa, 3, "Hang a lantern by the door", { "Content/Props/Lantern.txt": "Brass, by the door\n" }, "main");
-    const page = await open(folder, { storage: { "bsa-git.view.simple": true } });
+    const page = await open(folder, { storage: { "forgegit.view.simple": true } });
     await page.getByRole("button", { name: "Check now" }).click();
     await page.locator(".simple-status", { hasText: "update" }).waitFor({ timeout: 20_000 });
     await page.getByLabel("What you changed").fill("New barber outfit and the intro cut");
@@ -473,7 +473,7 @@ const shots = {
   /** Shelving your changes, and the team's shelves. */
   async shelves() {
     const folder = fresh().studio;
-    const shelf = (who) => `refs/bsa-git/shelves/${who}-${Date.now()}`;
+    const shelf = (who) => `refs/forgegit/shelves/${who}-${Date.now()}`;
     teammate(
       folder,
       people.rosa,
@@ -502,7 +502,7 @@ const shots = {
       const taken = await page.evaluate((path) => window.__TAURI_INTERNALS__.invoke("take_snapshot", { path, maxBytes: 50_000_000, keepDays: 7 }), folder);
       // As if taken earlier this morning.
       const time = Date.now() - minutesAgo * 60_000;
-      git(folder, ["update-ref", `refs/bsa-git/snapshots/${time}`, taken.id]);
+      git(folder, ["update-ref", `refs/forgegit/snapshots/${time}`, taken.id]);
       git(folder, ["update-ref", "-d", taken.reference]);
     };
     writeFileSync(join(folder, "Config/DefaultGame.ini"), "[/Script/Feast]\nFireplace=Stone\n");
@@ -542,7 +542,7 @@ const shots = {
       { path: demos.studio, name: "studio", openedAt: now - 86_400_000, branch: "main" },
       { path: join(projects, "old-prototype"), name: "old-prototype", openedAt: now - 30 * 86_400_000, branch: "main" },
     ];
-    const page = await open(null, { storage: { "bsa-git.recentRepositories": recent, "bsa-git.reopenLast": false } });
+    const page = await open(null, { storage: { "forgegit.recentRepositories": recent, "forgegit.reopenLast": false } });
     await page.locator(".recent-chip.changes").first().waitFor({ timeout: 15_000 });
     await settle(page, 800);
     return page;
@@ -551,7 +551,7 @@ const shots = {
 
 /**
  * The README's opening image (hero.png, at twice the size) and the social preview
- * (social-preview.png, for the repository's settings): BSA Git's icon, name and tagline
+ * (social-preview.png, for the repository's settings): ForgeGIT's icon, name and tagline
  * beside the overview screenshot.
  */
 async function hero() {
@@ -606,6 +606,6 @@ if (!only || only.has("overview") || only.has("hero")) {
 await browser.close();
 await preview.close?.();
 await locks.close?.();
-rmSync(join(tmpdir(), "bsa-git-docs"), { recursive: true, force: true });
+rmSync(join(tmpdir(), "forgegit-docs"), { recursive: true, force: true });
 console.log(failed ? `${failed} failed` : `Saved to ${out}`);
 process.exit(failed ? 1 : 0);

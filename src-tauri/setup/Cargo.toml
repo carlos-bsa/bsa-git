@@ -1,7 +1,7 @@
 [package]
-name = "bsa-git-setup"
+name = "forgegit-setup"
 version = "0.1.0"
-description = "BSA Git's setup for Windows: a window in the app's style around Tauri's installer"
+description = "ForgeGIT's setup for Windows: a window in the app's style around Tauri's installer"
 authors = ["shikoko"]
 license = "MIT"
 repository = "https://github.com/carlos-bsa/bsa-git"
@@ -15,16 +15,16 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2", features = [] }
 tauri-plugin-dialog = "2"
 serde = { version = "1", features = ["derive"] }
-# Reads where BSA Git's window was, to open an update's window on the same display.
+# Reads where ForgeGIT's window was, to open an update's window on the same display.
 serde_json = "1"
 
-# Where BSA Git is installed already, from its uninstall entry.
+# Where ForgeGIT is installed already, from its uninstall entry.
 [target.'cfg(windows)'.dependencies]
 windows-registry = "0.101"
 
 [features]
 # The window's page built into the program (as in a release), rather than from a dev server:
-# cargo build --release -p bsa-git-setup --features custom-protocol
+# cargo build --release -p forgegit-setup --features custom-protocol
 custom-protocol = ["tauri/custom-protocol"]
 
 [lints.rust]
