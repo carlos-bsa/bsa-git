@@ -353,7 +353,8 @@ pub fn load_with(path: &Path, options: LoadOptions) -> Result<RepoSnapshot, Erro
         }
     }
     let worktree = if include_status {
-        worktree_status(&repo)
+        // Inside WSL, the distribution's git says (see `worktree_status_in_wsl`).
+        super::status::worktree_status_in_wsl(location).unwrap_or_else(|| worktree_status(&repo))
     } else {
         None
     };
