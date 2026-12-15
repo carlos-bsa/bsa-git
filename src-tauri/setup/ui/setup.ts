@@ -2,7 +2,7 @@
 // or Custom install: for whom, and where. Then progress, and BSA Git is ready. Started by
 // the updater, it's the progress of the update; as the uninstall window, Uninstall (the
 // settings too, if asked). Drawn again from `state` whenever it changes.
-import "@fontsource-variable/google-sans";
+import "@fontsource-variable/inter";
 import "./setup.css";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";

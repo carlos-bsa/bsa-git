@@ -3883,6 +3883,7 @@
   "commitDetails.authored": "автор",
   "commitDetails.committed": "создатель коммита",
   "commitDetails.coAuthored": "соавтор",
+  "appearance.bsaGold": "Золото BSA",
   "appearance.azure": "Лазурный",
   "appearance.blue": "Синий",
   "appearance.violet": "Фиолетовый",

@@ -1,19 +1,21 @@
 /* The setup window: dark like BSA Git's start screen, with the app's colours and font. */
 :root {
-  --bg: #14161b;
-  --bg-panel: #1a1d24;
-  --text: #e4e7ee;
-  --text-secondary: #aab1bf;
-  --text-muted: #7b8393;
-  --border: #282d38;
-  --border-strong: #353b48;
-  --accent: #1fb5ff;
-  --accent-2: #4d7cff;
-  --accent-pair: #a77bff;
+  /* Blacksmith Agency: charcoal, with its gold as the one accent. */
+  --bg: #161718;
+  --bg-panel: #1b1d1e;
+  --text: #ececec;
+  --text-secondary: #b4b4b4;
+  --text-muted: #8a8a8a;
+  --border: #2c2e30;
+  --border-strong: #3a3c3f;
+  --accent: #c9a46e;
+  --accent-2: #a68254;
+  --accent-pair: #e3cba5;
+  --on-accent: #1a1a1a;
   --warning: #ffc966;
   --danger: #ffb3bb;
   color-scheme: dark;
-  font-family: "Google Sans Variable", "Google Sans", "Segoe UI", system-ui, sans-serif;
+  font-family: "Inter Variable", Inter, "Helvetica Neue", Arial, "Segoe UI", system-ui, sans-serif;
   font-size: 14px;
   color: var(--text);
   -webkit-font-smoothing: antialiased;
@@ -30,9 +32,8 @@ body {
   margin: 0;
   overflow: hidden;
   background:
-    radial-gradient(circle at 12% 0%, rgb(255 79 154 / 0.1), transparent 42%),
-    radial-gradient(circle at 92% 8%, rgb(255 173 31 / 0.07), transparent 40%),
-    radial-gradient(circle at 60% 110%, rgb(31 181 255 / 0.13), transparent 50%),
+    radial-gradient(circle at 15% 0%, rgb(201 164 110 / 0.1), transparent 45%),
+    radial-gradient(circle at 60% 110%, rgb(166 130 84 / 0.12), transparent 50%),
     var(--bg);
 }
 
@@ -147,10 +148,10 @@ h1 {
   border: none;
   border-radius: 8px;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #fff;
+  color: var(--on-accent);
   font-size: 14px;
   font-weight: 600;
-  box-shadow: 0 6px 20px rgb(31 181 255 / 0.25);
+  box-shadow: 0 6px 20px rgb(201 164 110 / 0.22);
 }
 
 .primary:hover:not(:disabled) {
@@ -205,7 +206,7 @@ input:focus-visible {
   width: 17px;
   height: 17px;
   margin: 0;
-  border: 1.5px solid #5a6272;
+  border: 1.5px solid #5e5e5e;
   border-radius: 5px;
   cursor: pointer;
 }
@@ -222,7 +223,7 @@ input:focus-visible {
   top: 2.5px;
   width: 4px;
   height: 9px;
-  border: solid #fff;
+  border: solid var(--on-accent);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
@@ -234,7 +235,7 @@ input:focus-visible {
   color: var(--accent);
   font-size: inherit;
   text-decoration: underline;
-  text-decoration-color: rgb(31 181 255 / 0.45);
+  text-decoration-color: rgb(201 164 110 / 0.45);
   text-underline-offset: 3px;
 }
 
@@ -332,8 +333,8 @@ h1.small {
 }
 
 .choice.on {
-  border-color: rgb(31 181 255 / 0.7);
-  background: rgb(31 181 255 / 0.08);
+  border-color: rgb(201 164 110 / 0.7);
+  background: rgb(201 164 110 / 0.08);
 }
 
 /* The radio button, drawn as a ring with a dot. */
@@ -345,7 +346,7 @@ h1.small {
   width: 16px;
   height: 16px;
   margin: 0;
-  border: 1.5px solid #5a6272;
+  border: 1.5px solid #5e5e5e;
   border-radius: 50%;
   cursor: pointer;
 }
@@ -425,7 +426,7 @@ h1.small {
   height: 100%;
   border-radius: 3px;
   background: linear-gradient(90deg, var(--accent), var(--accent-pair));
-  box-shadow: 0 0 12px rgb(31 181 255 / 0.5);
+  box-shadow: 0 0 12px rgb(201 164 110 / 0.5);
   transition: width 120ms linear;
 }
 
@@ -488,7 +489,7 @@ h1.small {
 .terms::-webkit-scrollbar-thumb {
   border: 3px solid var(--bg-panel);
   border-radius: 5px;
-  background: rgb(88 97 116 / 0.6);
+  background: rgb(100 100 100 / 0.6);
 }
 
 .sheet .buttons {

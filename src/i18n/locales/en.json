@@ -3623,6 +3623,7 @@
   "commitDetails.authored": "authored",
   "commitDetails.committed": "committed",
   "commitDetails.coAuthored": "co-authored",
+  "appearance.bsaGold": "BSA Gold",
   "appearance.azure": "Azure",
   "appearance.blue": "Blue",
   "appearance.violet": "Violet",

@@ -558,7 +558,7 @@ async function hero() {
   const root = join(here, "..", "..");
   const data = (file, type) => `data:${type};base64,${readFileSync(file).toString("base64")}`;
   const html = readFileSync(join(here, "hero.html"), "utf8")
-    .replace("{{font}}", data(join(root, "node_modules", "@fontsource-variable", "google-sans", "files", "google-sans-latin-full-normal.woff2"), "font/woff2"))
+    .replace("{{font}}", data(join(root, "node_modules", "@fontsource-variable", "inter", "files", "inter-latin-wght-normal.woff2"), "font/woff2"))
     .replace("{{icon}}", data(join(root, "src-tauri", "icons", "128x128@2x.png"), "image/png"))
     .replace("{{shot}}", data(join(out, "overview.png"), "image/png"));
   for (const [name, scale] of [

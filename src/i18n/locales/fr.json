@@ -3753,6 +3753,7 @@
   "commitDetails.authored": "auteur",
   "commitDetails.committed": "commiteur",
   "commitDetails.coAuthored": "coauteur",
+  "appearance.bsaGold": "Or BSA",
   "appearance.azure": "Azur",
   "appearance.blue": "Bleu",
   "appearance.violet": "Violet",

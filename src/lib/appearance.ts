@@ -58,8 +58,8 @@ export interface BranchKind {
 
 /** The theme's colours for the main branch, the kinds BSA Git starts with, and everything else. */
 export const BRANCH_COLOURS: Record<Theme, Record<"main" | KindPreset | "other", string>> = {
-  dark: { main: "#ffad1f", features: "#1fb5ff", fixes: "#ff5a5f", releases: "#8ce04a", other: "#a77bff" },
-  light: { main: "#cf8300", features: "#0a8bd1", fixes: "#d6333a", releases: "#4b931b", other: "#7a4fe3" },
+  dark: { main: "#c9a46e", features: "#1fb5ff", fixes: "#ff5a5f", releases: "#8ce04a", other: "#a77bff" },
+  light: { main: "#8a6b40", features: "#0a8bd1", fixes: "#d6333a", releases: "#4b931b", other: "#7a4fe3" },
 };
 
 export const DEFAULT_KINDS: BranchKind[] = [
@@ -100,7 +100,8 @@ export interface Appearance {
   shades: boolean;
 }
 
-export const DEFAULT_ACCENT = "#1fb5ff";
+/** Blacksmith Agency gold. */
+export const DEFAULT_ACCENT = "#c9a46e";
 
 export const DEFAULT_APPEARANCE: Appearance = {
   theme: "dark",
@@ -129,6 +130,7 @@ export const MAX_CUSTOM_LANES = 16;
  * a progress bar).
  */
 export const ACCENTS: { name: string; color: string; end: string; pair: string }[] = [
+  { name: t("appearance.bsaGold"), color: "#c9a46e", end: "#a68254", pair: "#8270db" },
   { name: t("appearance.azure"), color: "#1fb5ff", end: "#4d7cff", pair: "#a77bff" },
   { name: t("appearance.blue"), color: "#4d7cff", end: "#8a5cff", pair: "#19d7b4" },
   { name: t("appearance.violet"), color: "#a77bff", end: "#e65cff", pair: "#1fb5ff" },
@@ -234,8 +236,8 @@ export const BLACK: Rgb = [0, 0, 0];
 const DARK_TEXT: Rgb = [228, 231, 238];
 const LIGHT_TEXT: Rgb = [27, 31, 38];
 /** The themes' panel backgrounds (--bg-panel; --bg is close enough). */
-const DARK_BG: Rgb = [26, 29, 36];
-const LIGHT_BG: Rgb = [245, 246, 248];
+const DARK_BG: Rgb = [27, 29, 30];
+const LIGHT_BG: Rgb = [242, 242, 242];
 
 /** The accent's roles (the CSS variables) for a theme. */
 export function accentRoles(accent: string, theme: Theme): Record<string, string> {
