@@ -1,25 +1,57 @@
 name: Build
 
-# Windows x64 for now (macOS later). Pushing a tag like v0.2.0 builds the setup, signs it for
-# automatic updates (with the TAURI_SIGNING_PRIVATE_KEY secrets), and publishes a release
-# with latest.json, which installed copies check for updates. Run by hand (Actions > Build >
-# Run workflow) it builds the same files as an artifact, without a release.
+# Like ForgeSites' release workflow: whenever main carries a version (package.json) that
+# has no release yet, build the Windows setup, sign it for updates, release it here, and
+# publish a copy to the releases-only repository the app updates from (this one is private).
+# Run by hand (Actions > Build > Run workflow) it builds the same files, released or not.
 #
-# Based on Tributary's build (its code signing, macOS, Linux, Flatpak and beta channel are
-# left out).
+# Secrets: TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD (sign updates),
+# UPDATE_TOKEN (read-only, the releases repo: built into the app to check for updates),
+# RELEASES_TOKEN (can write releases and contents of the releases repo). Variable UPDATE_REPO
+# (default carlos-bsa/forge-git-releases).
 
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# One run at a time: a second push waits instead of racing to release the same version.
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+env:
+  UPDATE_REPO: ${{ vars.UPDATE_REPO || 'carlos-bsa/forge-git-releases' }}
+
 jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      released: ${{ steps.v.outputs.released }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(node -p 'require("./package.json").version')
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if gh release view "v$v" >/dev/null 2>&1; then
+            echo "released=true" >> "$GITHUB_OUTPUT"
+            echo "v$v is released already: nothing to release (raise the version to release one)."
+          fi
+
   # ForgeGIT's helper inside WSL (agent/): a static Linux binary the Windows setup carries.
   agent:
     name: WSL helper
+    needs: version
+    # On a push, only when there's a version to release; by hand, always.
+    if: needs.version.outputs.released != 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -42,7 +74,7 @@ jobs:
 
   windows:
     name: Windows
-    needs: agent
+    needs: [version, agent]
     runs-on: windows-latest
     timeout-minutes: 60
     env:
@@ -55,13 +87,7 @@ jobs:
       - name: Version
         id: version
         shell: bash
-        run: |
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
-            version="${GITHUB_REF#refs/tags/v}"
-          else
-            version=$(node -p 'require("./package.json").version')
-          fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
+        run: echo "version=${{ needs.version.outputs.version }}" >> "$GITHUB_OUTPUT"
 
       - uses: actions/download-artifact@v8
         with:
@@ -107,6 +133,9 @@ jobs:
         shell: bash
         env:
           VERSION: ${{ steps.version.outputs.version }}
+          # Built into the app, which checks the releases repo for updates with it (updates.rs).
+          FORGEGIT_UPDATE_TOKEN: ${{ secrets.UPDATE_TOKEN }}
+          FORGEGIT_UPDATE_REPO: ${{ env.UPDATE_REPO }}
         run: |
           config=$(node -e '
             console.log(JSON.stringify({
@@ -189,8 +218,8 @@ jobs:
 
   release:
     name: Release
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: windows
+    needs: [version, windows]
+    if: needs.version.outputs.released != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -203,30 +232,63 @@ jobs:
           name: forgegit-windows
           path: installers
 
-      - name: Create the release
+      - name: Release notes
         env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          V: ${{ needs.version.outputs.version }}
         run: |
-          notes=(--generate-notes)
-          if [ -f "docs/release-notes/$TAG.md" ]; then
-            node .github/scripts/release-notes.mjs "$GITHUB_REPOSITORY" "$GITHUB_SHA" "docs/release-notes/$TAG.md" release-notes.md
-            notes=(--notes-file release-notes.md)
+          if [ -f "docs/release-notes/v$V.md" ]; then
+            node .github/scripts/release-notes.mjs "$GITHUB_REPOSITORY" "$GITHUB_SHA" "docs/release-notes/v$V.md" notes.md
+          else
+            echo "ForgeGIT $V" > notes.md
           fi
-          gh release create "$TAG" installers/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --draft "${notes[@]}" --title "ForgeGIT $TAG"
+          # The update window's notes: the release notes up to "release page only".
+          sed '/<!--[[:space:]]*release page only/,$d' notes.md > update-notes.md
 
-      - name: Add the update manifest and publish
+      - name: Release here
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          V: ${{ needs.version.outputs.version }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" \
-            --jq "[.[] | select(.tag_name == \"$TAG\")][0] | {body, assets: [.assets[] | {name}]}" > release.json
-          node .github/scripts/latest-json.mjs "$GITHUB_REPOSITORY" "$TAG" release.json installers latest.json "docs/release-notes/$TAG.md"
-          if [ ! -f latest.json ]; then
-            echo "::error::No latest.json (the setup isn't signed for updates): $TAG is left as a draft."
-            exit 1
+          (cd installers && zip -q "ForgeGIT_${V}_x64-setup.zip" "ForgeGIT_${V}_x64-setup.exe")
+          if gh release view "v$V" >/dev/null 2>&1; then
+            echo "v$V was released meanwhile: nothing to do."
+            exit 0
           fi
-          gh release upload "$TAG" latest.json --repo "$GITHUB_REPOSITORY"
-          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          gh release create "v$V" installers/* --target "$GITHUB_SHA" --title "ForgeGIT $V" --notes-file notes.md
+
+      # The copy the app updates from (it can't read this private repository).
+      - name: Publish to the releases repository
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          V: ${{ needs.version.outputs.version }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::No RELEASES_TOKEN secret: not published to $UPDATE_REPO, so installed copies won't see it."
+            exit 0
+          fi
+          setup="ForgeGIT_${V}_x64-setup.exe"
+          if ! gh release view "v$V" --repo "$UPDATE_REPO" >/dev/null 2>&1; then
+            gh release create "v$V" "installers/$setup" "installers/ForgeGIT_${V}_x64-setup.zip" \
+              --repo "$UPDATE_REPO" --title "ForgeGIT $V" --notes-file notes.md
+          fi
+          if [ ! -f "installers/$setup.sig" ]; then
+            echo "::warning::The setup isn't signed for updates (no TAURI_SIGNING_PRIVATE_KEY secret): no latest.json, so installed copies won't update to it."
+            exit 0
+          fi
+          # latest.json: the setup by its address in GitHub's API, which the app downloads
+          # with its token (a private repository's download links don't take one).
+          id=$(gh api "repos/$UPDATE_REPO/releases/tags/v$V" --jq ".assets[] | select(.name == \"$setup\") | .id")
+          node -e '
+            const fs = require("fs");
+            const [v, repo, id, sigFile, notesFile] = process.argv.slice(1);
+            const windows = { signature: fs.readFileSync(sigFile, "utf8").trim(), url: `https://api.github.com/repos/${repo}/releases/assets/${id}` };
+            const notes = fs.readFileSync(notesFile, "utf8").trim();
+            fs.writeFileSync("latest.json", JSON.stringify({ version: v, notes, pub_date: new Date().toISOString(), platforms: { "windows-x86_64": windows, "windows-x86_64-nsis": windows } }, null, 2));
+          ' "$V" "$UPDATE_REPO" "$id" "installers/$setup.sig" update-notes.md
+          cat latest.json
+          gh release upload "v$V" latest.json --clobber --repo "$UPDATE_REPO"
+          # And as a file on the releases repo's default branch, where the app reads it.
+          sha=$(gh api "repos/$UPDATE_REPO/contents/latest.json" --jq .sha 2>/dev/null || true)
+          gh api -X PUT "repos/$UPDATE_REPO/contents/latest.json" \
+            -f message="ForgeGIT $V" -f content="$(base64 -w0 latest.json)" ${sha:+-f sha="$sha"} --silent
+          echo "Published v$V to $UPDATE_REPO; installed copies will offer it."

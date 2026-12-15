@@ -44,14 +44,15 @@ Tests: `npm test` (frontend), `cargo test --manifest-path src-tauri/Cargo.toml` 
 
 ## Release
 
-Raise the version in `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`
-and `agent/Cargo.toml`, add `docs/release-notes/v<version>.md`, then push a tag:
+Like ForgeSites: raise the version in `package.json`, `src-tauri/tauri.conf.json`,
+`src-tauri/Cargo.toml` and `agent/Cargo.toml`, add `docs/release-notes/v<version>.md`, and
+merge to `main`. The Build workflow sees a version with no release yet, builds and signs the
+setup, releases it here, and publishes a copy to
+[forge-git-releases](https://github.com/carlos-bsa/forge-git-releases) with `latest.json`,
+which installed copies read (with a read-only token built in) to update themselves.
 
-```bash
-git tag v0.2.0 && git push origin v0.2.0
-```
-
-The Build workflow makes the setup, signs it for updates and publishes the release.
+Secrets: `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, `UPDATE_TOKEN`
+(read-only, the releases repo) and `RELEASES_TOKEN` (writes its releases and contents).
 
 ## Licence
 
