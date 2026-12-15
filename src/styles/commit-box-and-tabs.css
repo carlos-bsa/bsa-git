@@ -529,3 +529,17 @@
     transform: rotate(360deg);
   }
 }
+
+/* On Windows, the custom title bar's drag regions use the webview's own title-bar dragging
+   (app-region), so Windows moves the window itself: across displays, with Snap and
+   shaking, as with any title bar. Tauri's data-tauri-drag-region alone starts the drag from
+   a message to the app, which didn't move the window on Windows. Like that attribute, only
+   the marked element drags: what's inside it (tabs, buttons, the repository's name) stays
+   clickable, unless it's marked too. Double-clicking still maximizes and restores. */
+:root.windows [data-tauri-drag-region]:not([data-tauri-drag-region="false"]) {
+  app-region: drag;
+}
+:root.windows [data-tauri-drag-region] :not([data-tauri-drag-region]),
+:root.windows [data-tauri-drag-region="false"] {
+  app-region: no-drag;
+}

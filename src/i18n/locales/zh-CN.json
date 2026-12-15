@@ -1432,7 +1432,7 @@
   "settingsSections.signingInShowsPullRequestsOf": "登录后可查看私有仓库的拉取请求，克隆时会列出你的仓库，Git 推送时也无需再询问凭据。",
   "settingsSections.whoYouCommitAndPushAs": "为每个仓库选择提交和推送时使用的身份，例如“工作”或“个人”。",
   "settingsSections.forks": "复刻仓库",
-  "settingsSections.yourForksOnGithubGitlabAnd": "查看和同步你在 GitHub、GitLab 和 Codeberg 上的复刻仓库。",
+  "settingsSections.yourForksOnGithubGitlabAnd": "你在 GitHub 上的复刻，以及同步它们。",
   "settingsSections.anIdentityIsTheNameAnd": "身份包括提交时使用的姓名和邮箱、签名密钥以及推送账号。你可以在状态栏为每个仓库选择身份。BSA Git 会将其保存到该仓库的 Git 设置中，终端里的 Git 也会使用。",
   "settingsSections.editTheIdentityIdentitylabel": "编辑身份“{identityLabel}”",
   "settingsSections.newIdentity": "新建身份",

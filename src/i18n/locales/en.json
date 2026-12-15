@@ -1494,7 +1494,7 @@
   "settingsSections.signingInShowsPullRequestsOf": "Signing in shows pull requests of private repositories, lists your repositories when cloning, and lets git push without asking.",
   "settingsSections.whoYouCommitAndPushAs": "Who you commit and push as, like Work or Personal, chosen for each repository.",
   "settingsSections.forks": "Forks",
-  "settingsSections.yourForksOnGithubGitlabAnd": "Your forks on GitHub, GitLab and Codeberg, and syncing them.",
+  "settingsSections.yourForksOnGithubGitlabAnd": "Your forks on GitHub, and syncing them.",
   "settingsSections.anIdentityIsTheNameAnd": "An identity is the name and email on your commits, the key that signs them and the accounts you push with. Choose one for each repository from the status bar. BSA Git saves it in that repository's git settings, so git in a terminal uses it too.",
   "settingsSections.editTheIdentityIdentitylabel": "Edit the identity {identityLabel}",
   "settingsSections.newIdentity": "New identity",

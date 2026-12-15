@@ -1556,7 +1556,7 @@
   "settingsSections.signingInShowsPullRequestsOf": "Connectez-vous pour voir les pull requests des dépôts privés, lister vos dépôts lors du clonage et pousser sans ressaisir vos identifiants.",
   "settingsSections.whoYouCommitAndPushAs": "Choisissez une identité pour les commits et les poussées de chaque dépôt, par exemple « Travail » ou « Personnel ».",
   "settingsSections.forks": "Forks",
-  "settingsSections.yourForksOnGithubGitlabAnd": "Consultez et synchronisez vos forks sur GitHub, GitLab et Codeberg.",
+  "settingsSections.yourForksOnGithubGitlabAnd": "Vos forks sur GitHub, et leur synchronisation.",
   "settingsSections.anIdentityIsTheNameAnd": "Une identité regroupe le nom et l’adresse e-mail de vos commits, la clé qui les signe et les comptes utilisés pour pousser. Choisissez-en une par dépôt dans la barre d’état. BSA Git l’enregistre dans les paramètres Git du dépôt pour que Git l’utilise aussi dans le terminal.",
   "settingsSections.editTheIdentityIdentitylabel": "Modifier l’identité {identityLabel}",
   "settingsSections.newIdentity": "Nouvelle identité",

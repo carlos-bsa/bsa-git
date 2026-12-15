@@ -53,8 +53,10 @@ export function useIssueRows(path: string, automatic: Tracker | null): SettingRo
       options: [
         { value: "auto", label: automatic ? t("issueSettingsRows.namesTheRemotesOwn", { NAMES: NAMES[automatic.kind] }) : t("issueSettingsRows.noneTheRemoteHasNoIssues") },
         { value: "github", label: t("issueSettingsRows.githubIssues") },
-        { value: "gitlab", label: t("issueSettingsRows.gitlabIssues") },
-        { value: "forgejo", label: NAMES.forgejo },
+        // GitLab and Codeberg issues aren't offered (BSA Git is set up for GitHub and
+        // Bitbucket), but stay listed for a project that already uses one.
+        ...(choice === "gitlab" ? [{ value: "gitlab", label: t("issueSettingsRows.gitlabIssues") }] : []),
+        ...(choice === "forgejo" ? [{ value: "forgejo", label: NAMES.forgejo }] : []),
         { value: "jira", label: "Jira" },
         { value: "linear", label: "Linear" },
         { value: "off", label: t("common.none") },

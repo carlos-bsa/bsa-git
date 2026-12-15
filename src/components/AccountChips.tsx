@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { accountsOn, avatarName, BITBUCKET_ORG, CODEBERG, GITHUB_COM, siteName, type Accounts, type Forge } from "../app/useAccounts";
+import { accountsOn, avatarName, BITBUCKET_ORG, CODEBERG, GITHUB_COM, OFFERED_FORGES, siteName, type Accounts, type Forge } from "../app/useAccounts";
 import { Avatar } from "./Avatar";
 import { ContextMenu } from "./ContextMenu";
 import { UserIcon, WarningIcon } from "./Icons";
@@ -27,8 +27,8 @@ interface Chip {
 }
 
 /**
- * Who you're signed in as on GitHub, GitLab, Bitbucket, Codeberg and the other Forgejo
- * servers you signed in to, one chip for each account: a click on a signed-in one offers
+ * Who you're signed in as on the sites BSA Git offers (OFFERED_FORGES: GitHub and Bitbucket),
+ * one chip for each account: a click on a signed-in one offers
  * signing in to another account there or signing out of it, on a signed-out one signing in.
  */
 export function AccountChips({ accounts, onSignIn }: Props) {
@@ -42,7 +42,7 @@ export function AccountChips({ accounts, onSignIn }: Props) {
     ...forgejo.servers
       .filter((server) => server.host === CODEBERG || server.status?.account || server.status?.tokenRejected || accountsOn(accounts.signedIn, server.host).length > 0)
       .map((server) => ({ forge: "forgejo" as const, host: server.host, status: server.status, error: server.error })),
-  ];
+  ].filter((site) => OFFERED_FORGES.includes(site.forge));
   const chips: Chip[] = sites.flatMap((site) => {
     const name = siteName(site.forge, site.host);
     const here = accountsOn(accounts.signedIn, site.host).filter((account) => account.forge === site.forge);

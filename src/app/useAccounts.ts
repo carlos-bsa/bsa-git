@@ -20,6 +20,10 @@ import type { Forge } from "../api";
 import { t } from "../i18n";
 export type { Forge };
 
+/** The sites BSA Git offers to sign in to (Blacksmith Agency uses GitHub and Bitbucket). GitLab
+ *  and Forgejo/Codeberg support is still in the code, but nothing offers them. */
+export const OFFERED_FORGES: readonly Forge[] = ["github", "bitbucket"];
+
 /** GitHub's server. */
 export const GITHUB_COM = "github.com";
 

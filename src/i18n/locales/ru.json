@@ -1618,7 +1618,7 @@
   "settingsSections.signingInShowsPullRequestsOf": "Войдите, чтобы видеть пул-реквесты приватных репозиториев, выбирать свои репозитории при клонировании и отправлять изменения без запроса учётных данных.",
   "settingsSections.whoYouCommitAndPushAs": "От чьего имени создавать и отправлять коммиты. Для каждого репозитория можно выбрать профиль, например «Работа» или «Личный».",
   "settingsSections.forks": "Форки",
-  "settingsSections.yourForksOnGithubGitlabAnd": "Просмотр и синхронизация ваших форков на GitHub, GitLab и Codeberg.",
+  "settingsSections.yourForksOnGithubGitlabAnd": "Ваши форки на GitHub и их синхронизация.",
   "settingsSections.anIdentityIsTheNameAnd": "Профиль объединяет имя и почту для коммитов, ключ для их подписи и аккаунты для отправки. Выберите профиль для каждого репозитория в строке состояния. BSA Git сохранит его в настройках Git этого репозитория, и Git в терминале тоже будет его использовать.",
   "settingsSections.editTheIdentityIdentitylabel": "Изменить профиль «{identityLabel}»",
   "settingsSections.newIdentity": "Новый профиль",

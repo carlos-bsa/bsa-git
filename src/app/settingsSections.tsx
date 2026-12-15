@@ -7,7 +7,7 @@ import { SIDEBAR_SECTIONS } from "../components/sidebar/WorkLists";
 import { describeRun, nextRun, type ScheduleDays } from "../lib/schedule";
 import type { SettingRow, SettingsSection } from "../components/SettingsDialog";
 import type { BitbucketStatus, GitHubStatus, GitLabStatus } from "../api";
-import { accountsOn, avatarName, BITBUCKET_ORG, CODEBERG, FORGEJO_SECTION, forgejoName, GITHUB_COM, GITLAB_COM, siteName, type Forge, type ForgejoServer, type SignedInAccount } from "./useAccounts";
+import { accountsOn, avatarName, BITBUCKET_ORG, CODEBERG, FORGEJO_SECTION, forgejoName, GITHUB_COM, GITLAB_COM, OFFERED_FORGES, siteName, type Forge, type ForgejoServer, type SignedInAccount } from "./useAccounts";
 import { Avatar } from "../components/Avatar";
 import type { Theme } from "../lib/appearance";
 import { FETCH_MINUTES, HISTORY_MINUTES, SCHEDULE_TIMES, ZOOM_LEVELS } from "./constants";
@@ -626,7 +626,12 @@ export function settingsSections({ preferences, onFetchLatestNow, accounts, iden
       rows: transfer,
     },
   ];
-  return sections;
+  // Only the sites BSA Git offers (OFFERED_FORGES): no GitLab or Codeberg pages, nor their
+  // rows on the Accounts page.
+  const hidden = new Set<string>([...(OFFERED_FORGES.includes("gitlab") ? [] : ["GitLab"]), ...(OFFERED_FORGES.includes("forgejo") ? [] : [FORGEJO_SECTION])]);
+  return sections
+    .filter((section) => !hidden.has(section.id))
+    .map((section) => (section.id === "Accounts" ? { ...section, rows: section.rows.filter((row) => !(row.kind === "page" && hidden.has(row.to))) } : section));
 }
 
 /** One site on the Accounts page: who's signed in there, in a few words. */
