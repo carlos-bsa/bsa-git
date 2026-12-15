@@ -1,0 +1,263 @@
+/* What makes the repository big. */
+
+.dialog.big-window {
+  width: min(760px, 100%);
+}
+
+.big {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  max-height: min(66vh, 660px);
+  margin: 0 calc(var(--space-4) * -1);
+  padding: 0 var(--space-4) var(--space-2);
+  overflow-y: auto;
+  font-size: var(--type-base);
+}
+
+/* It scrolls instead of squeezing what's in it. */
+.big > * {
+  flex-shrink: 0;
+}
+
+.big h3 {
+  margin: 0;
+  font-size: var(--type-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.big ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.big-intro {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.big-intro strong {
+  color: var(--text);
+}
+
+.big-swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-sm);
+}
+
+.big-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  min-width: 0;
+  padding: var(--space-14) var(--space-16);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--bg);
+}
+
+/* The kinds of file, by colour. */
+.big .big-legend {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-16);
+}
+
+.big-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  font-size: var(--type-sm);
+  color: var(--text-secondary);
+}
+
+/* The map: folders as blocks as big as what they take, their biggest files inside. */
+.big-map {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.big-map-folder {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid var(--bg-panel);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+}
+
+.big-map-folder.small {
+  background: var(--bg-raised);
+}
+
+.big-map-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-6);
+  height: 20px;
+  padding: 0 var(--space-6);
+  font-size: var(--type-xs);
+  line-height: 20px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.big-map-inside {
+  position: absolute;
+  inset: 0 2px 2px;
+}
+
+.big-map-tile {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  font-size: var(--type-xs);
+  line-height: 1.3;
+  transition: filter 0.12s;
+}
+
+.big-map-tile.labelled {
+  padding: var(--space-6) var(--space-8);
+}
+
+.big-map-tile:hover {
+  filter: brightness(1.12);
+}
+
+.big-map-tile.rest,
+.big-swatch.rest {
+  background: var(--bg-raised) repeating-linear-gradient(135deg, transparent 0 6px, rgb(var(--overlay-rgb) / 0.05) 6px 12px);
+  color: var(--text-muted);
+}
+
+.big-swatch.rest {
+  background-size: 6px 6px;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+/* Every folder with what it takes, the small ones the map can't show too. */
+.big .big-folders {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+}
+
+.big-folders li {
+  display: flex;
+  gap: var(--space-6);
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  font-size: var(--type-sm);
+  color: var(--text-secondary);
+}
+
+.big-folders li > span:last-child {
+  color: var(--text-muted);
+}
+
+.big-map-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.big-map-amount {
+  opacity: 0.8;
+}
+
+/* Move into Git LFS. */
+.big-lfs header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-10);
+}
+
+.big-lfs header .muted {
+  font-size: var(--type-sm);
+}
+
+.big-lfs .dialog-note-line {
+  margin: 0;
+}
+
+.big-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.big-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 28px;
+  padding: 0 var(--space-12);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--type-sm);
+  cursor: pointer;
+}
+
+.big-chip:hover {
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+.big-chip.on {
+  border-color: var(--accent);
+  background: rgb(var(--accent-rgb) / 0.12);
+  color: var(--text);
+}
+
+.big-chip-amount {
+  color: var(--text-muted);
+}
+
+.big-tip {
+  position: fixed;
+  z-index: 50;
+  max-width: 300px;
+  padding: var(--space-6) var(--space-8);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  box-shadow: 0 6px 18px var(--shadow);
+  color: var(--text);
+  font-size: var(--type-sm);
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+
+.repo-size-tag {
+  flex: none;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-pill);
+  background: var(--bg-active);
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+}
+
+.repo-size-tag.lfs {
+  background: rgb(var(--info-rgb) / 0.14);
+  color: var(--info-text);
+}

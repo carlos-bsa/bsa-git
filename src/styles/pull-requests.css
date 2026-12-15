@@ -1,0 +1,444 @@
+/* Pull requests: the dialog to open one. */
+.dialog-buttons .spacer {
+  flex: 1;
+}
+
+.request-branches {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.request-branch {
+  max-width: 280px;
+  padding: var(--space-4) var(--space-10);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  font-size: var(--type-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.request-into {
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+select.request-base {
+  width: auto;
+  min-width: 150px;
+  height: 30px;
+  font-size: var(--type-sm);
+}
+
+.request-commits {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+.request-dialog input.text-input,
+textarea.request-body {
+  font-family: var(--font);
+}
+
+textarea.request-body {
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.request-sign-in .link-button {
+  font-size: inherit;
+}
+
+/* Pull requests: one in full, over the commit list. */
+.request-number {
+  flex: none;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.request-title {
+  min-width: 0;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* One calm column: where it stands (and Merge), what else can be done, the description
+   and the conversation. */
+.request-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  max-width: 820px;
+  margin: 0 auto;
+  padding: var(--space-32) var(--space-40) var(--space-64);
+}
+
+.request-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-10);
+  color: var(--text-secondary);
+  font-size: var(--type-md);
+}
+
+.request-meta strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.request-state {
+  flex: none;
+}
+
+.request-state.open {
+  background: rgb(var(--success-rgb) / 0.16);
+  color: var(--success-text);
+}
+
+.request-state.draft {
+  background: rgb(var(--overlay-rgb) / 0.14);
+  color: var(--text-secondary);
+}
+
+.request-state.merged {
+  background: rgb(var(--purple-rgb) / 0.18);
+  color: var(--purple);
+}
+
+.request-state.closed {
+  background: rgb(var(--danger-rgb) / 0.14);
+  color: var(--danger-text);
+}
+
+.request-ref {
+  max-width: 280px;
+  border: none;
+  background: rgb(var(--overlay-rgb) / 0.12);
+  color: var(--text);
+}
+
+button.request-ref {
+  cursor: pointer;
+}
+
+button.request-ref:hover {
+  background: rgb(var(--overlay-rgb) / 0.2);
+}
+
+/* Copies its name: the icon turns into a tick once copied. */
+.request-ref.copies {
+  gap: var(--space-6);
+}
+
+/* The copy mark always shows, faintly, so it's clear a click copies (like the SHA in Details). */
+.request-ref.copies svg {
+  flex: none;
+  color: var(--text-muted);
+  opacity: 0.55;
+  transition: opacity 0.12s ease;
+}
+
+.request-ref.copies:hover svg,
+.request-ref.copies:focus-visible svg,
+.request-ref.copies.copied svg {
+  opacity: 1;
+}
+
+.request-ref.copies.copied svg {
+  color: var(--success-text);
+}
+
+.request-into {
+  display: inline-flex;
+  color: var(--text-muted);
+}
+
+.request-when {
+  color: var(--text-muted);
+}
+
+.request-facts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-20);
+  margin-top: calc(var(--space-8) * -1);
+  color: var(--text-secondary);
+  font-size: var(--type-base);
+}
+
+.request-lines {
+  display: inline-flex;
+  gap: var(--space-6);
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+}
+
+.request-lines .added {
+  color: var(--added);
+}
+
+.request-lines .removed {
+  color: var(--removed);
+}
+
+.request-avatars {
+  display: inline-flex;
+  gap: var(--space-6);
+}
+
+/* Each ringed in green or red for a verdict. */
+.request-avatar {
+  display: inline-flex;
+  border-radius: 50%;
+}
+
+.request-avatar.approved {
+  box-shadow:
+    0 0 0 1.5px var(--bg),
+    0 0 0 3px var(--success);
+}
+
+.request-avatar.changesRequested {
+  box-shadow:
+    0 0 0 1.5px var(--bg),
+    0 0 0 3px var(--danger);
+}
+
+/* Where it stands: a card with whether it can be merged, Merge, and its checks. */
+.request-status {
+  /* How wide it is decides where the river's verdict goes (tributaries.css). */
+  container: request-status / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-20) var(--space-20) var(--space-20);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl);
+  background: rgb(var(--overlay-rgb) / 0.06);
+}
+
+.request-status-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-14);
+}
+
+.request-status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgb(var(--overlay-rgb) / 0.12);
+  color: var(--text-secondary);
+}
+
+.request-status.good .request-status-icon {
+  background: rgb(var(--success-rgb) / 0.16);
+  color: var(--success);
+}
+
+.request-status.bad .request-status-icon {
+  background: rgb(var(--danger-rgb) / 0.16);
+  color: var(--danger);
+}
+
+.request-status.waiting .request-status-icon {
+  background: rgb(var(--warning-rgb) / 0.18);
+  color: var(--warning);
+}
+
+.request-status.merged .request-status-icon {
+  background: rgb(var(--purple-rgb) / 0.18);
+  color: var(--purple);
+}
+
+.request-status.closed .request-status-icon {
+  background: rgb(var(--danger-rgb) / 0.12);
+  color: var(--danger-text);
+}
+
+.request-status-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-10);
+  min-width: 0;
+}
+
+/* Trimmed to their letters, so the block of text centres on the icon beside it. */
+.request-status-text > div {
+  text-box: trim-both cap alphabetic;
+}
+
+.request-merge {
+  color: var(--text);
+  font-size: var(--type-lg);
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.request-status-said,
+.request-sign-in {
+  color: var(--text-muted);
+  font-size: var(--type-base);
+  line-height: 1.45;
+}
+
+/* Merge, and a menu of other ways (merging by itself once the checks pass). */
+.request-split {
+  display: inline-flex;
+  flex: none;
+}
+
+.request-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 34px;
+  padding: 0 var(--space-16);
+  border-radius: var(--radius-lg);
+  font-size: var(--type-md);
+}
+
+.request-split .request-primary:first-child {
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+
+.request-split .request-caret {
+  padding: 0 var(--space-10);
+  border-left: 1px solid rgb(0 0 0 / 0.2); /* a darker line on the button's colour */
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+.request-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+/* The checks: Checks, the site's chip beside it, and under them how they went (ChecksSummary),
+   as a commit's details have them; then the river, and each one on the clock. */
+.request-checks-head {
+  display: flex;
+  /* In a narrow view, Open goes under, at the end, rather than past the card's edge. */
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--text-muted);
+  font-size: var(--type-base);
+}
+
+.request-checks-title {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* Open, at the end of the heading: what they say is beside the river under it. */
+.request-checks-head .section-button {
+  margin-left: auto;
+}
+
+/* With none that ran, no river: what's said beside it, on its own. */
+.request-checks-none {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--type-base);
+}
+
+.request-status .request-check-name {
+  max-width: none;
+  overflow-x: clip;
+  overflow-y: visible;
+  color: var(--text);
+  font-size: var(--type-base);
+  text-box: trim-both cap alphabetic;
+  /* On one line, as it's as tall as its capitals (see .button-label). */
+  height: var(--cap-pixels);
+  align-content: unsafe end;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.request-check-open {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.request-check-open svg {
+  flex: none;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.request-check-open:hover .request-check-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.request-check-open:hover svg,
+.request-check-open:focus-visible svg {
+  opacity: 1;
+}
+
+/* An open pull request's files, in the details panel: its number and title, its branch and
+   the one it goes into, then the files as a commit's are listed. */
+.request-files-number {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.request-files-sides {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-4) var(--space-6);
+  margin: var(--space-8) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  overflow-wrap: anywhere;
+}
+
+.request-files-lines {
+  margin-left: auto;
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+.request-files-lines .added {
+  color: var(--added-ink);
+}
+
+.request-files-lines .removed {
+  color: var(--deleted-ink);
+}
+
+.request-files-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.request-files-missing p {
+  margin: 0;
+}

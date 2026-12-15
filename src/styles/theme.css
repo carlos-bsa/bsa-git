@@ -1,0 +1,474 @@
+/* Colours come from these roles, so the light theme, the accent colour and the diff colours
+   can change them. The accent's variations are set from JavaScript (lib/appearance.ts),
+   from the colour chosen in Settings; these are the defaults. Roles ending in -rgb are the
+   same colour as channels, for see-through versions: rgb(var(--accent-rgb) / 0.1). */
+:root {
+  /* Surfaces. The graph canvas reads --bg, --bg-selected, --graph-ring and --match. */
+  --bg: #14161b;
+  --bg-rgb: 20 22 27;
+  --bg-panel: #1a1d24;
+  --bg-raised: #222631;
+  --bg-hover: #1c2028;
+  --bg-selected: #252b38;
+  --bg-selected-rgb: 37 43 56;
+  --bg-active: #2d3341;
+  /* The tab bar, around the open repositories. */
+  --chrome: #101216;
+  --chrome-raised: #15181e;
+  --chrome-hover: #171a20;
+  /* The squares behind see-through images. */
+  --checker-a: #1c1f26;
+  --checker-b: #171a20;
+  --border: #282d38;
+  --border-strong: #353b48;
+  --border-hover: #4a5162;
+
+  --text: #e4e7ee;
+  --text-secondary: #aab1bf;
+  --text-muted: #9aa1ad;
+  --text-faint: #8b92a3;
+
+  --scrollbar: rgba(88, 97, 116, 0.6);
+  --scrollbar-hover: rgba(110, 120, 140, 0.75);
+  /* Lightens what's under it (in the light theme, darkens it). */
+  --overlay-rgb: 255 255 255;
+  --shadow: rgba(0, 0, 0, 0.45);
+  --shadow-strong: rgba(0, 0, 0, 0.55);
+  --scrim: rgba(8, 9, 12, 0.6);
+  --scrim-soft: rgba(8, 9, 12, 0.45);
+  --sunken: rgba(0, 0, 0, 0.12);
+  --knob: #cfd5e0;
+  /* Text on bright fills (avatars), and on the graph's colours (a checked-out branch's label). */
+  --on-bright: #0d0f13;
+  --on-lane: #0d0f13;
+  --on-lane-rgb: 13 15 19;
+  /* Text on the red of a failed check (a pull request's badge). */
+  --on-danger: #0d0f13;
+  /* The ring around the selected commit, and search matches next to the scrollbar. */
+  --graph-ring: #ffffff;
+  /* The logo's merge and river (the app icon's, in each theme). */
+  --logo-ink: #ffffff;
+  --logo-tile-top: #1c2333;
+  --logo-tile-bottom: #0b0e14;
+  --match: #ffd23f;
+
+  --accent: #1fb5ff;
+  --accent-rgb: 31 181 255;
+  /* Where buttons' gradients end. */
+  --accent-2: #4d7cff;
+  /* A button filled with the accent: deep enough for white text, which the bright accent
+     isn't (set from the accent you pick, in useAppearance; these are the default's). */
+  --accent-fill: #136e9b;
+  --accent-fill-2: #3c61c7;
+  --on-accent-fill: #ffffff;
+  --accent-pair: #a77bff;
+  --accent-pair-rgb: 167 123 255;
+  --on-accent: #ffffff;
+  /* Text and icons in the accent colour (readable on the background), lighter text for
+     links and the checked-out branch, softer for notes, stronger for buttons in them. */
+  --accent-ink: #1fb5ff;
+  --accent-text: #8fd8ff;
+  --accent-soft-text: #a9dcf7;
+  --accent-strong-text: #d6efff;
+
+  /* Information: notes and hints. Blue whatever the accent, so they don't look like warnings. */
+  --info: #1fb5ff;
+  --info-rgb: 31 181 255;
+  --info-text: #a9dcf7;
+  --info-strong-text: #d6efff;
+
+  --danger: #ff5c6c;
+  --danger-rgb: 255 92 108;
+  --danger-text: #ffb3bb;
+  --danger-strong-text: #ff8a96;
+  --danger-bright-text: #ffd5da;
+  --danger-solid: #cf2f3c;
+  --danger-solid-hover: #d9363f;
+  /* Text on --danger-solid: a button that deletes or discards. */
+  --on-danger-solid: #ffffff;
+
+  --warning: #ffad1f;
+  --warning-rgb: 255 173 31;
+  --warning-text: #ffc966;
+  --warning-soft-text: #ffd48a;
+  --warning-strong-text: #ffe2ad;
+  /* Notices: softer than warnings. */
+  --notice: #f0b44c;
+  --notice-rgb: 240 180 76;
+  --notice-text: #f3d29b;
+
+  --success: #36e07c;
+  --success-rgb: 54 224 124;
+  --success-text: #b8f5cf;
+  --success-strong-text: #d8fbe6;
+
+  /* Checks, by state: running, passed and failed. The theme's colours (these follow the
+     light theme's too), unless you pick your own in Settings → Appearance, which
+     applyAppearance sets on the page instead (with the text that reads on each). For what
+     shows a check's state: pull request badges, the dots on commits, the checks' bars,
+     dots, timeline and river. */
+  --check-pending: var(--warning);
+  --check-pending-rgb: var(--warning-rgb);
+  --on-check-pending: var(--on-bright);
+  --check-success: var(--success);
+  --check-success-rgb: var(--success-rgb);
+  --on-check-success: var(--on-bright);
+  --check-failure: var(--danger);
+  --check-failure-rgb: var(--danger-rgb);
+  --on-check-failure: var(--on-danger);
+  /* Branches that are safe to delete. */
+  --safe-rgb: 140 224 74;
+  --safe-text: #a9e57b;
+
+  /* Lines added and removed, in diffs and change counts. */
+  --added: #36e07c;
+  --added-rgb: 54 224 124;
+  --added-number: #5fbf86;
+  --removed: #ff5c6c;
+  --removed-rgb: 255 92 108;
+  --removed-number: #cc7a83;
+  /* Counts of added, changed and deleted files, on a tint of their colour. */
+  --added-ink: #36e07c;
+  --modified-ink: #ffad1f;
+  --deleted-ink: #ff7381;
+
+  --purple: #a77bff;
+  --purple-rgb: 167 123 255;
+
+  /* Team activity: kinds of work, checked for colour blindness on this background, and
+     people once the graph colours run out. */
+  --kind-code: #3987e5;
+  --kind-art: #d95926;
+  --kind-levels: #199e70;
+  --kind-audio: #c98500;
+  --kind-other: #596071;
+  --team-other: #596071;
+  /* Code, coloured by its syntax (diffs, blame, conflicts). */
+  --syntax-keyword: #c792ea;
+  --syntax-string: #a5d98a;
+  --syntax-number: #f0a36e;
+  --syntax-comment: #8992a1;
+  --syntax-function: #6cb6ff;
+  --syntax-type: #e8c47a;
+  --syntax-attribute: #5ccfe6;
+  --syntax-tag: #ff7b8a;
+  --teal: #19d7b4;
+  --teal-rgb: 25 215 180;
+  --pink-rgb: 255 79 154;
+
+  /* Google Sans for the interface, JetBrains Mono for what you'd type in a terminal:
+     SHAs, branch and tag labels, file names, git commands, shortcuts. */
+  --font: "Google Sans Variable", "Google Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  color-scheme: dark;
+  font-family: var(--font);
+  font-size: var(--type-base);
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-rgb: 255 255 255;
+  --bg-panel: #f5f6f8;
+  --bg-raised: #ffffff;
+  --bg-hover: #eef0f3;
+  --bg-selected: #e1e6ef;
+  --bg-selected-rgb: 225 230 239;
+  --bg-active: #e3e7ee;
+  --chrome: #e6e8ec;
+  --chrome-raised: #eef0f3;
+  --chrome-hover: #dee1e6;
+  --checker-a: #e8eaee;
+  --checker-b: #f6f7f9;
+  --border: #dde0e6;
+  --border-strong: #c8cdd6;
+  --border-hover: #a9b0bc;
+
+  --text: #1b1f26;
+  --text-secondary: #464e5c;
+  --text-muted: #535b6b;
+  --text-faint: #5f6778;
+
+  --scrollbar: rgba(120, 128, 145, 0.45);
+  --scrollbar-hover: rgba(95, 103, 120, 0.6);
+  --overlay-rgb: 0 0 0;
+  --shadow: rgba(25, 32, 45, 0.16);
+  --shadow-strong: rgba(25, 32, 45, 0.24);
+  --scrim: rgba(25, 30, 40, 0.32);
+  --scrim-soft: rgba(25, 30, 40, 0.22);
+  --sunken: rgba(0, 0, 0, 0.025);
+  --knob: #ffffff;
+  --on-lane: #ffffff;
+  --on-lane-rgb: 255 255 255;
+  --on-danger: #ffffff;
+  --graph-ring: #1b1f26;
+  --logo-ink: #141a26;
+  --logo-tile-top: #ffffff;
+  --logo-tile-bottom: #e5eaf2;
+  --match: #c99700;
+
+  --accent: #1fb5ff;
+  --accent-rgb: 31 181 255;
+  --accent-2: #4d7cff;
+  --accent-pair: #a77bff;
+  --accent-pair-rgb: 167 123 255;
+  --accent-ink: #0e6d9b;
+  --accent-text: #0f6da0;
+  --accent-soft-text: #1b6690;
+  --accent-strong-text: #0b4c70;
+
+  --info: #0a8bd1;
+  --info-rgb: 10 139 209;
+  --info-text: #1b6690;
+  --info-strong-text: #0b4c70;
+
+  --danger: #d63040;
+  --danger-rgb: 214 48 64;
+  --danger-text: #a3202d;
+  --danger-strong-text: #c32a39;
+  --danger-bright-text: #8a1a25;
+  --danger-solid: #d63040;
+  --danger-solid-hover: #bf2534;
+
+  --warning: #d68000;
+  --warning-rgb: 214 128 0;
+  --warning-text: #93570a;
+  --warning-soft-text: #875008;
+  --warning-strong-text: #6b4006;
+  --notice: #c98a12;
+  --notice-rgb: 214 150 30;
+  --notice-text: #7a5308;
+
+  --success: #189e52;
+  --success-rgb: 24 158 82;
+  --success-text: #136b39;
+  --success-strong-text: #0d4f29;
+  --safe-rgb: 80 150 20;
+  --safe-text: #3b7010;
+
+  --added: #189e52;
+  --added-rgb: 24 158 82;
+  --added-number: #267549;
+  --removed: #d63040;
+  --removed-rgb: 214 48 64;
+  --removed-number: #a44a55;
+  --added-ink: #106b38;
+  --modified-ink: #875100;
+  --deleted-ink: #a92633;
+
+  --purple: #7a4ce3;
+  --purple-rgb: 122 76 227;
+  --syntax-keyword: #a626a4;
+  --syntax-string: #2f7d32;
+  --syntax-number: #b45309;
+  --syntax-comment: #616774;
+  --syntax-function: #1d5fd1;
+  --syntax-type: #8a5a00;
+  --syntax-attribute: #0f7f8f;
+  --syntax-tag: #c62d42;
+  --teal: #00957f;
+  --teal-rgb: 0 149 127;
+  --pink-rgb: 230 60 130;
+
+  --kind-code: #2a78d6;
+  --kind-art: #eb6834;
+  --kind-levels: #1baf7a;
+  --kind-audio: #eda100;
+  --kind-other: #a3a9b5;
+  --team-other: #a3a9b5;
+
+  color-scheme: light;
+}
+
+/* Added and removed in blue and orange, which people with red-green colour blindness tell apart. */
+:root[data-diff-colors="blue-orange"] {
+  --added: #4aa3ff;
+  --added-rgb: 74 163 255;
+  --added-number: #75abe0;
+  --removed: #ff8f2e;
+  --removed-rgb: 255 143 46;
+  --removed-number: #d29a66;
+  --added-ink: #55a9ff;
+}
+
+:root[data-theme="light"][data-diff-colors="blue-orange"] {
+  --added: #0969da;
+  --added-rgb: 9 105 218;
+  --added-number: #3468a6;
+  --removed: #c25100;
+  --removed-rgb: 194 81 0;
+  --removed-number: #8e5a34;
+  --added-ink: #0757b5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Sizes, so the same kinds of things match everywhere: pick a step, not a number of pixels.
+   Text in nine steps: most of the interface is --type-sm, captions and counts --type-xs,
+   text to read --type-base, and titles from --type-lg up. Corners grow with what they
+   round: marks and tags, then buttons and fields, then cards and windows. Space (padding,
+   margins and gaps) in steps named for their size: every 2px up to 16, then wider apart. */
+:root {
+  --type-xs: 11px;
+  --type-sm: 12px;
+  --type-base: 13px;
+  --type-md: 14px;
+  --type-lg: 16px;
+  --type-xl: 18px;
+  --type-2xl: 22px;
+  --type-3xl: 26px;
+  --type-4xl: 30px;
+  /* One number shown large, like the team's commits this week. */
+  --type-hero: 52px;
+
+  /* The capitals' height in whole screen pixels, as tall as words on a control are (with
+     text-box: trim-both cap alphabetic, height: var(--cap-pixels) and align-content:
+     unsafe end), so they're drawn in its middle. Browsers draw letters on whole screen
+     pixels: the baseline rounded to the nearest one, and the capitals a whole number of
+     pixels tall (at 100%, 8 at --type-xs and 9 at --type-sm and --type-base). They round
+     the control's edges too, apart from its words. Trimmed to their capitals, a fraction
+     of a pixel tall, and centred, words came out a pixel high or low depending on where
+     the control was: "Show" and "Re-run failed" were low in some places and not in
+     others. In a box of whole pixels, centred a whole number of pixels from the control's
+     edges, with the baseline at its bottom, they round with the edges wherever the control
+     is. That needs the room inside the control, less the capitals, to be even: controls
+     with words at --type-sm or --type-base are an odd number of pixels tall, and with
+     words at --type-xs or --type-md an even number (a border above and below adds two).
+     Moving the words by the fraction instead (by position or translate) wasn't enough:
+     layout keeps places in 64ths of a pixel, so a baseline meant to be halfway between
+     two pixels, as an odd control's is in an even row, rounded either way. cap is
+     resolved where it's used, in the words' own font and size. */
+  --cap-pixels: round(nearest, 1cap, var(--device-pixel, 1px));
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-3xl: 14px;
+  --radius-4xl: 20px;
+  /* Ends rounded right off, whatever the height. */
+  --radius-pill: 999px;
+
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  /* It's an app: only text that is worth copying can be selected. */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+/* Dropdowns' lists: the app's colours, not the select's own (often muted) text on the
+   system's light list, which was hard to read. */
+select option,
+select optgroup {
+  background-color: var(--bg-raised);
+  color: var(--text);
+}
+
+select option:disabled {
+  color: var(--text-faint);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+/* Keyboard focus, the same everywhere: a ring in the accent colour, just inside what has it,
+   where nothing around it can cut it off. Fields show it in their border instead. */
+:root {
+  --focus-ring: 2px solid var(--accent);
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.selectable,
+.details-summary,
+.details-body,
+.person-name {
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  /* A little see-through, so the commit list's marks show under it. */
+  background: var(--scrollbar);
+  border: 3px solid transparent;
+  border-radius: var(--radius-md);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-hover);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 0.8s linear infinite;
+}

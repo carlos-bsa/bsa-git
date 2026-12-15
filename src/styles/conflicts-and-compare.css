@@ -1,0 +1,303 @@
+/* Resolving a conflicted text file, conflict by conflict. */
+
+.conflict-editor {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.conflict-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-8) var(--space-14);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  font-size: var(--type-base);
+}
+
+.conflict-progress {
+  color: var(--text-secondary);
+}
+
+.conflict-progress strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.conflict-bar .spacer,
+.conflict-card-header .spacer {
+  flex: 1;
+}
+
+.conflict-segments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-10) var(--space-14) var(--space-40);
+}
+
+.conflict-clean,
+.conflict-result,
+.conflict-side pre,
+.conflict-base pre {
+  margin: 0;
+  font-family: var(--mono);
+  font-variant-ligatures: none;
+  font-size: var(--type-sm);
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+
+.conflict-clean {
+  padding: 0 var(--space-10);
+  color: var(--text-muted);
+}
+
+.conflict-fold {
+  align-self: flex-start;
+  margin: var(--space-2) var(--space-6);
+  padding: 1px var(--space-8);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: rgb(var(--overlay-rgb) / 0.05);
+  color: var(--text-faint);
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+}
+
+.conflict-fold:hover {
+  background: rgb(var(--overlay-rgb) / 0.09);
+  color: var(--text-secondary);
+}
+
+.conflict-clean-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.conflict-card {
+  margin: var(--space-8) 0;
+  border: 1px solid rgb(var(--warning-rgb) / 0.45);
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.conflict-card.resolved {
+  border-color: var(--border-strong);
+}
+
+.conflict-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-6) var(--space-8) var(--space-6) var(--space-12);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--type-sm);
+}
+
+.conflict-number {
+  color: var(--warning-text);
+  font-weight: 600;
+}
+
+.conflict-card.resolved .conflict-number {
+  color: var(--text-secondary);
+}
+
+.conflict-chosen {
+  color: var(--accent-ink);
+}
+
+.conflict-choices {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.conflict-choices button {
+  height: 24px;
+  padding: 0 var(--space-10);
+  border: none;
+  border-left: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  white-space: nowrap;
+}
+
+.conflict-choices button:first-child {
+  border-left: none;
+}
+
+.conflict-choices button:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.conflict-choices button.selected {
+  background: rgb(var(--accent-rgb) / 0.16);
+  color: var(--accent-ink);
+}
+
+.conflict-sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.conflict-side {
+  min-width: 0;
+}
+
+.conflict-side + .conflict-side {
+  border-left: 1px solid var(--border);
+}
+
+.conflict-side-label {
+  padding: var(--space-6) var(--space-10) var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.conflict-side-label span {
+  margin-left: var(--space-4);
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.conflict-side pre {
+  padding: var(--space-2) var(--space-10) var(--space-8);
+}
+
+.conflict-side.mine pre {
+  background: rgb(var(--info-rgb) / 0.06);
+}
+
+.conflict-side.theirs pre {
+  background: rgb(var(--purple-rgb) / 0.07);
+}
+
+.conflict-side.mine .conflict-side-label {
+  color: var(--info-text);
+}
+
+.conflict-side.theirs .conflict-side-label {
+  color: var(--purple);
+}
+
+.conflict-result {
+  padding: var(--space-6) var(--space-12) var(--space-8);
+  background: rgb(var(--accent-rgb) / 0.05);
+}
+
+.conflict-empty {
+  color: var(--text-faint);
+  font-family: var(--font);
+  font-style: italic;
+}
+
+.conflict-base {
+  padding: var(--space-4) var(--space-12) var(--space-8);
+  border-top: 1px dashed var(--border);
+  font-size: var(--type-sm);
+}
+
+.conflict-base pre {
+  margin-top: var(--space-4);
+  color: var(--text-muted);
+}
+
+.conflict-edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-8);
+}
+
+.conflict-textarea {
+  width: 100%;
+  padding: var(--space-8) var(--space-10);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-variant-ligatures: none;
+  font-size: var(--type-sm);
+  line-height: 20px;
+  resize: vertical;
+  tab-size: 4;
+}
+
+.conflict-textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.conflict-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+
+/* Two commits or branches compared, in the details panel. */
+
+.compare-sides {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-bottom: var(--space-12);
+}
+
+.compare-side {
+  min-width: 0;
+  overflow: hidden;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  font-size: var(--type-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compare-side.to {
+  background: rgb(var(--accent-rgb) / 0.14);
+  color: var(--accent-text);
+}
+
+.compare-swap {
+  flex: none;
+}
+
+.compare-how {
+  margin-bottom: var(--space-12);
+}
+
+.compare-facts {
+  margin-bottom: var(--space-14);
+  font-size: var(--type-base);
+  line-height: 1.5;
+}
+
+.compare-facts p {
+  margin: 0 0 var(--space-6);
+}
+
+.compare-facts strong {
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+  font-weight: 500;
+}

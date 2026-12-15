@@ -1,0 +1,135 @@
+/* Who changed each line: a gutter with each stretch's author, then the lines. */
+
+.blame-lines {
+  position: relative;
+  min-width: max-content;
+  font-size: var(--type-sm);
+}
+
+.blame-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: 240px 3px var(--number-width, 6ch) auto;
+  height: 20px;
+  line-height: 20px;
+}
+
+/* Around the gutter, for the table's structure only. */
+.blame-cell {
+  display: contents;
+}
+
+.blame-row.start {
+  border-top: 1px solid var(--border);
+}
+
+.blame-row.hovered {
+  background: rgb(var(--accent-rgb) / 0.06);
+}
+
+.blame-gutter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+  padding: 0 var(--space-10);
+  overflow: hidden;
+  border: none;
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--type-sm);
+  text-align: left;
+  white-space: nowrap;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+/* A stretch's first line: who and when, and the step back to the version before it. */
+.blame-gutter-cell {
+  display: flex;
+  min-width: 0;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg-panel);
+}
+
+.blame-gutter-cell .blame-gutter {
+  flex: 1;
+  position: static;
+}
+
+.blame-back {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  border: none;
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.blame-row.hovered .blame-back,
+.blame-back:focus-visible {
+  opacity: 1;
+}
+
+.blame-back:hover {
+  color: var(--accent-ink);
+}
+
+.blame-gutter:not(:disabled):hover {
+  color: var(--text);
+}
+
+.blame-gutter.summary {
+  display: block;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+}
+
+.blame-author {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.blame-when {
+  flex: none;
+  margin-left: auto;
+  color: var(--text-faint);
+}
+
+.blame-you {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 1.5px dashed var(--text-faint);
+  border-radius: 50%;
+}
+
+.blame-age {
+  background: var(--accent);
+}
+
+.blame-number {
+  padding: 0 var(--space-8);
+  color: var(--text-faint);
+  font-family: var(--mono);
+  text-align: right;
+  user-select: none;
+}
+
+.blame-text {
+  padding-right: var(--space-24);
+  font-family: var(--mono);
+  font-variant-ligatures: none;
+  white-space: pre;
+  tab-size: 4;
+}

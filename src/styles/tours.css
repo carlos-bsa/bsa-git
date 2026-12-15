@@ -1,0 +1,298 @@
+/* Guided tours: the window dimmed but for what's being explained, a card beside it, and
+   offers in the corner. --tour-color is the tour's own graph colour. */
+.tour {
+  --tour-dim: rgb(0 0 0 / 0.36); /* lighter than a dialog's scrim: the window stays readable */
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+}
+
+/* The window dimmed but for the hole (TourOverlay's Dimming). */
+.tour-dim {
+  position: absolute;
+  inset: 0;
+  fill: var(--tour-dim);
+  pointer-events: none;
+}
+
+/* The highlight: a ring in the tour's colour, with a glow that breathes. Only its opacity is
+   animated, which is cheap; the shadows stay small. */
+.tour-hole {
+  position: absolute;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 0 0 2px var(--tour-color);
+  pointer-events: none;
+}
+
+.tour-hole::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 34px 9px var(--tour-glow);
+  content: "";
+  animation: tour-breathe 2.4s ease-in-out infinite;
+}
+
+.tour-card {
+  position: absolute;
+  width: 330px;
+  padding: var(--space-16) var(--space-20) var(--space-10);
+  border: 1px solid var(--tour-soft);
+  border-radius: var(--radius-3xl);
+  background:
+    linear-gradient(155deg, var(--tour-soft), transparent 55%),
+    rgb(var(--bg-rgb) / 0.9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 50px var(--shadow-strong);
+  animation: tour-card-in 220ms ease-out;
+}
+
+/* Pointing at what it explains. */
+.tour-card[data-side="right"]::before,
+.tour-card[data-side="left"]::before,
+.tour-card[data-side="below"]::before,
+.tour-card[data-side="above"]::before {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--tour-soft);
+  background: rgb(var(--bg-rgb) / 0.94);
+  content: "";
+}
+
+.tour-card[data-side="right"]::before {
+  top: calc(var(--arrow, 50%) - 7px);
+  left: -7px;
+  border-top: none;
+  border-right: none;
+  transform: rotate(45deg);
+}
+
+.tour-card[data-side="left"]::before {
+  top: calc(var(--arrow, 50%) - 7px);
+  right: -7px;
+  border-bottom: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+.tour-card[data-side="below"]::before {
+  top: -7px;
+  left: calc(50% - 6px);
+  border-right: none;
+  border-bottom: none;
+  transform: rotate(45deg);
+}
+
+.tour-card[data-side="above"]::before {
+  bottom: -7px;
+  left: calc(50% - 6px);
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+.tour-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--tour-color);
+  font-size: var(--type-xs);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tour-card h3 {
+  margin: var(--space-8) 0 var(--space-6);
+  font-size: var(--type-lg);
+  letter-spacing: -0.01em;
+}
+
+.tour-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--type-base);
+  line-height: 1.55;
+}
+
+.tour-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-14);
+}
+
+.tour-buttons .spacer {
+  flex: 1;
+}
+
+.link-button.tour-skip {
+  color: var(--text-muted);
+  font-size: var(--type-base);
+}
+
+.link-button.tour-never {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-10);
+  padding: var(--space-8) 0 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  text-align: left;
+}
+
+.tour-progress {
+  height: 3px;
+  margin: calc(var(--space-4) * -1) 0 var(--space-12);
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background: var(--border);
+}
+
+.tour-progress span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-xs);
+  background: linear-gradient(90deg, var(--tour-color), var(--tour-next));
+  transition: width 300ms ease-out;
+}
+
+.tour-offer-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-2xl);
+  background: linear-gradient(135deg, var(--tour-color), var(--tour-next, var(--tour-color)));
+  box-shadow: 0 6px 18px var(--tour-glow, transparent);
+  color: var(--on-lane);
+}
+
+/* The offer in the corner. */
+.tour-offer {
+  position: fixed;
+  right: 18px;
+  bottom: 42px;
+  z-index: 70;
+  display: flex;
+  gap: var(--space-12);
+  width: 370px;
+  padding: var(--space-14) var(--space-16);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-3xl);
+  background:
+    radial-gradient(80% 120% at 0% 0%, var(--tour-soft), transparent 70%),
+    var(--bg-panel);
+  box-shadow: 0 16px 44px var(--shadow-strong);
+  animation: tour-card-in 260ms ease-out;
+}
+
+.tour-offer .tour-offer-tile {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-xl);
+  background: var(--tour-soft);
+  box-shadow: none;
+  color: var(--tour-color);
+}
+
+.tour-offer-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.tour-offer-text strong {
+  font-size: var(--type-md);
+}
+
+.tour-offer-text > span {
+  color: var(--text-secondary);
+  font-size: var(--type-base);
+  line-height: 1.45;
+}
+
+.tour-offer-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-6);
+}
+
+.tour-offer-buttons button {
+  white-space: nowrap;
+}
+
+.tour-offer-buttons .link-button {
+  flex-basis: 100%;
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  text-align: left;
+}
+
+/* Help → Tours. */
+.tours-list {
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-12) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.tours-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-10) var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.tours-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.tours-text strong {
+  font-size: var(--type-md);
+}
+
+.tours-text span {
+  color: var(--text-muted);
+  font-size: var(--type-base);
+}
+
+.tours-done {
+  color: var(--added);
+}
+
+.tours-offered {
+  font-size: var(--type-base);
+}
+
+@keyframes tour-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+@keyframes tour-breathe {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}

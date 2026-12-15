@@ -1,0 +1,232 @@
+name: Build
+
+# Windows x64 for now (macOS later). Pushing a tag like v0.2.0 builds the setup, signs it for
+# automatic updates (with the TAURI_SIGNING_PRIVATE_KEY secrets), and publishes a release
+# with latest.json, which installed copies check for updates. Run by hand (Actions > Build >
+# Run workflow) it builds the same files as an artifact, without a release.
+#
+# Based on Tributary's build (its code signing, macOS, Linux, Flatpak and beta channel are
+# left out).
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # BSA Git's helper inside WSL (agent/): a static Linux binary the Windows setup carries.
+  agent:
+    name: WSL helper
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: agent
+      - name: Test
+        run: cargo test --manifest-path agent/Cargo.toml
+      - name: Build
+        run: cargo build --release --target x86_64-unknown-linux-musl --manifest-path agent/Cargo.toml
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wsl-agent
+          path: agent/target/x86_64-unknown-linux-musl/release/bsa-git-agent
+          if-no-files-found: error
+
+  windows:
+    name: Windows
+    needs: agent
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      TARGET: x86_64-pc-windows-msvc
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Version
+        id: version
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            version="${GITHUB_REF#refs/tags/v}"
+          else
+            version=$(node -p 'require("./package.json").version')
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: wsl-agent
+          path: agent/target/x86_64-unknown-linux-musl/release
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Third-party notices
+        run: node tools/notices.mjs
+
+      - name: Terms of use
+        shell: bash
+        run: |
+          mkdir -p src-tauri/target
+          node tools/terms-rtf.mjs src-tauri/target/TERMS.rtf
+          echo "TERMS_RTF=$GITHUB_WORKSPACE/src-tauri/target/TERMS.rtf" >> "$GITHUB_ENV"
+
+      # The uninstall window: the setup without installers in it, installed with the app as
+      # a resource, which the uninstall entry points to (src-tauri/windows/hooks.nsh).
+      - name: Uninstall window
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          npm run setup:build
+          BSA_GIT_VERSION="$VERSION" TAURI_CONFIG="{\"version\":\"$VERSION\"}" \
+            cargo build --release --manifest-path src-tauri/Cargo.toml -p bsa-git-setup --features custom-protocol --target $TARGET
+          mkdir -p src-tauri/target/uninstall
+          cp "src-tauri/target/$TARGET/release/bsa-git-setup.exe" src-tauri/target/uninstall/bsa-git-uninstall.exe
+
+      - name: Build the program
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          config=$(node -e '
+            console.log(JSON.stringify({
+              version: process.env.VERSION,
+              bundle: {
+                licenseFile: process.env.TERMS_RTF,
+                resources: {
+                  "target/uninstall/bsa-git-uninstall.exe": "bsa-git-uninstall.exe",
+                  "../agent/target/x86_64-unknown-linux-musl/release/bsa-git-agent": "bsa-git-agent",
+                },
+              },
+            }));
+          ')
+          echo "$config" > "$RUNNER_TEMP/tauri-config.json"
+          npm run tauri build -- --target $TARGET --config "$config" --no-bundle
+
+      # Making an installer marks the program inside as installed by one (for the updater),
+      # which changes the file: done here, and the installers are made without it.
+      - name: Mark the program as installed by an installer
+        shell: bash
+        run: |
+          node -e '
+            const fs = require("fs");
+            const file = process.argv[1];
+            const data = fs.readFileSync(file);
+            const at = data.indexOf("__TAURI_BUNDLE_TYPE_VAR_UNK");
+            if (at < 0) { console.error(`::error::${file} has no bundle type to mark.`); process.exit(1); }
+            data.write("__TAURI_BUNDLE_TYPE_VAR_NSS", at);
+            fs.writeFileSync(file, data);
+          ' "src-tauri/target/$TARGET/release/bsa-git.exe"
+
+      - name: Build the installers
+        shell: bash
+        run: |
+          bundle=src-tauri/target/$TARGET/release/bundle/nsis
+          work=src-tauri/target/setup-installers
+          rm -rf "$bundle" "$work"
+          mkdir -p "$work"
+          npm run tauri bundle -- --target $TARGET --bundles nsis --no-binary-patching --config "$RUNNER_TEMP/tauri-config.json" \
+            --config '{"bundle":{"createUpdaterArtifacts":false}}'
+          mv "$(ls "$bundle"/*-setup.exe)" "$work/just-me.exe"
+          npm run tauri bundle -- --target $TARGET --bundles nsis --no-binary-patching --config "$RUNNER_TEMP/tauri-config.json" \
+            --config '{"bundle":{"createUpdaterArtifacts":false,"windows":{"nsis":{"installMode":"perMachine"}}}}'
+          mv "$(ls "$bundle"/*-setup.exe)" "$work/everyone.exe"
+
+      # What people download: BSA Git's own setup, carrying both installers.
+      - name: Build the setup
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          bundle=src-tauri/target/$TARGET/release/bundle/nsis
+          work=src-tauri/target/setup-installers
+          mkdir -p out
+          npm run setup:build
+          BSA_GIT_INSTALLER="$(cygpath -w "$PWD/$work/just-me.exe")" \
+          BSA_GIT_INSTALLER_ALL="$(cygpath -w "$PWD/$work/everyone.exe")" \
+          BSA_GIT_VERSION="$VERSION" TAURI_CONFIG="{\"version\":\"$VERSION\"}" \
+            cargo build --release --manifest-path src-tauri/Cargo.toml -p bsa-git-setup --features custom-protocol --target $TARGET
+          cp "src-tauri/target/$TARGET/release/bsa-git-setup.exe" "out/BSA-Git_${VERSION}_x64-setup.exe"
+
+      - name: Sign the setup for updates
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          if [ -n "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            npm run tauri signer sign -- --app-version "$VERSION" "out/BSA-Git_${VERSION}_x64-setup.exe"
+          else
+            echo "::warning::No TAURI_SIGNING_PRIVATE_KEY secret: the setup isn't signed for automatic updates."
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bsa-git-windows
+          path: out/*
+          if-no-files-found: error
+
+  release:
+    name: Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: bsa-git-windows
+          path: installers
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          notes=(--generate-notes)
+          if [ -f "docs/release-notes/$TAG.md" ]; then
+            node .github/scripts/release-notes.mjs "$GITHUB_REPOSITORY" "$GITHUB_SHA" "docs/release-notes/$TAG.md" release-notes.md
+            notes=(--notes-file release-notes.md)
+          fi
+          gh release create "$TAG" installers/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --draft "${notes[@]}" --title "BSA Git $TAG"
+
+      - name: Add the update manifest and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" \
+            --jq "[.[] | select(.tag_name == \"$TAG\")][0] | {body, assets: [.assets[] | {name}]}" > release.json
+          node .github/scripts/latest-json.mjs "$GITHUB_REPOSITORY" "$TAG" release.json installers latest.json "docs/release-notes/$TAG.md"
+          if [ ! -f latest.json ]; then
+            echo "::error::No latest.json (the setup isn't signed for updates): $TAG is left as a draft."
+            exit 1
+          fi
+          gh release upload "$TAG" latest.json --repo "$GITHUB_REPOSITORY"
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest

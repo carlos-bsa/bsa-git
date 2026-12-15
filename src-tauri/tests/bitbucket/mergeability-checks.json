@@ -1,0 +1,253 @@
+{
+ "size": 20,
+ "values": [
+  {
+   "type": "pullrequest_state_check",
+   "status": "PASSED",
+   "required": true,
+   "blocking": false,
+   "state": "OPEN"
+  },
+  {
+   "type": "current_user_permission_check",
+   "status": "FAILED",
+   "required": true,
+   "blocking": true
+  },
+  {
+   "type": "git_mergeability_check",
+   "status": "PASSED",
+   "required": true,
+   "blocking": false,
+   "reason": "clean"
+  },
+  {
+   "type": "standard_merge_check",
+   "status": "PASSED",
+   "required": true,
+   "blocking": false,
+   "check": {
+    "type": "standard_merge_check_definition",
+    "kind": "minimum_approvals"
+   },
+   "requirement": {
+    "minimum_approvals": 1
+   },
+   "observed": {
+    "approval_count": 1
+   }
+  },
+  {
+   "type": "standard_merge_check",
+   "status": "PASSED",
+   "required": true,
+   "blocking": false,
+   "check": {
+    "type": "standard_merge_check_definition",
+    "kind": "no_changes_requested"
+   },
+   "requirement": {
+    "changes_requested_allowed": false
+   },
+   "observed": {
+    "changes_requested": false
+   }
+  },
+  {
+   "type": "standard_merge_check",
+   "status": "PASSED",
+   "required": true,
+   "blocking": false,
+   "check": {
+    "type": "standard_merge_check_definition",
+    "kind": "minimum_successful_builds"
+   },
+   "requirement": {
+    "minimum_successful_builds": 2
+   },
+   "observed": {
+    "successful_build_count": 2
+   }
+  },
+  {
+   "type": "standard_merge_check",
+   "status": "PASSED",
+   "required": true,
+   "blocking": false,
+   "check": {
+    "type": "standard_merge_check_definition",
+    "kind": "failed_builds"
+   },
+   "requirement": {
+    "failed_builds_allowed": false
+   },
+   "observed": {
+    "failed_build_count": 0
+   }
+  },
+  {
+   "type": "standard_merge_check",
+   "status": "PASSED",
+   "required": true,
+   "blocking": false,
+   "check": {
+    "type": "standard_merge_check_definition",
+    "kind": "in_progress_builds"
+   },
+   "requirement": {
+    "in_progress_builds_allowed": false
+   },
+   "observed": {
+    "in_progress_build_count": 0
+   }
+  },
+  {
+   "type": "standard_merge_check",
+   "status": "FAILED",
+   "required": true,
+   "blocking": true,
+   "check": {
+    "type": "standard_merge_check_definition",
+    "kind": "resolved_tasks"
+   },
+   "requirement": {
+    "unresolved_tasks_allowed": false
+   },
+   "observed": {
+    "unresolved_task_count": 6
+   }
+  },
+  {
+   "type": "custom_pre_merge_check",
+   "status": "PASSED",
+   "required": true,
+   "blocking": false,
+   "check": {
+    "type": "custom_merge_check_definition",
+    "id": "ari:cloud:ecosystem::extension/fac2c22d-9e72-4fdf-978a-9bc9f368baf6/36243670-7228-411e-8681-763488c1cda5/static/lint-codeowners-configuration-v2",
+    "name": "CODEOWNERS configuration validation"
+   },
+   "uuid": "{7d988b1d-af71-455e-9362-77b2c24e9158}"
+  },
+  {
+   "type": "custom_pre_merge_check",
+   "status": "PASSED",
+   "required": true,
+   "blocking": false,
+   "check": {
+    "type": "custom_merge_check_definition",
+    "id": "ari:cloud:ecosystem::extension/fac2c22d-9e72-4fdf-978a-9bc9f368baf6/36243670-7228-411e-8681-763488c1cda5/static/check-codeowners-approval-v2",
+    "name": "Enough approvals from CODEOWNERS"
+   },
+   "uuid": "{445673ac-8831-424b-a2f5-b0ad60bf0c30}"
+  },
+  {
+   "type": "custom_pre_merge_check",
+   "status": "PASSED",
+   "required": false,
+   "blocking": false,
+   "check": {
+    "type": "custom_merge_check_definition",
+    "id": "ari:cloud:ecosystem::extension/fac2c22d-9e72-4fdf-978a-9bc9f368baf6/36243670-7228-411e-8681-763488c1cda5/static/ensure-codeowners-reviewers-v2",
+    "name": "Ensure enough CODEOWNERS are reviewers"
+   },
+   "uuid": "{2c1f9b75-e4dc-4318-bbb0-f640fc98ddf2}"
+  },
+  {
+   "type": "custom_pre_merge_check",
+   "status": "PASSED",
+   "required": true,
+   "blocking": false,
+   "check": {
+    "type": "custom_merge_check_definition",
+    "id": "ari:cloud:ecosystem::extension/60b38695-7d82-43a5-a5e4-87967dd57881/36f5b089-e62b-45f7-9073-6ceaf7c7d720/static/forge-bitbucket-risk-mitigation-known-risks-merge-check",
+    "name": "Known risks in changes"
+   },
+   "uuid": "{a11cc24d-8ea6-4f09-8276-0b8d2192987d}",
+   "message": "Repository is excluded from Known Risks checks. (go/known-risks-check)"
+  },
+  {
+   "type": "custom_pre_merge_check",
+   "status": "PASSED",
+   "required": true,
+   "blocking": false,
+   "check": {
+    "type": "custom_merge_check_definition",
+    "id": "ari:cloud:ecosystem::extension/60b38695-7d82-43a5-a5e4-87967dd57881/36f5b089-e62b-45f7-9073-6ceaf7c7d720/static/forge-bitbucket-risk-mitigation-merge-check",
+    "name": "Risk Mitigation form on PR overview panel completed"
+   },
+   "uuid": "{3292571f-7cd9-42eb-af9b-052902b767c8}",
+   "message": "DISABLED_OR_EXEMPTED"
+  },
+  {
+   "type": "custom_pre_merge_check",
+   "status": "PASSED",
+   "required": false,
+   "blocking": false,
+   "check": {
+    "type": "custom_merge_check_definition",
+    "id": "ari:cloud:ecosystem::extension/9f0426b0-462d-42c0-aab2-def22de4937b/fad3f36b-0dd7-4ed2-8aa5-a639f42668b4/static/jiraIdTitleChecker",
+    "name": "Jira issue key present in pull request title"
+   },
+   "uuid": "{c7777a22-4ed5-4112-975d-3ee3ee32f922}",
+   "message": "A Jira issue key or NOISSUE/NOTICKET/NONE/[Renovate] was found in the pull request title."
+  },
+  {
+   "type": "custom_pre_merge_check",
+   "status": "PASSED",
+   "required": false,
+   "blocking": false,
+   "check": {
+    "type": "custom_merge_check_definition",
+    "id": "ari:cloud:ecosystem::extension/9f0426b0-462d-42c0-aab2-def22de4937b/fad3f36b-0dd7-4ed2-8aa5-a639f42668b4/static/prgbComplianceCheck",
+    "name": "PRGB Change Management Compliance"
+   },
+   "uuid": "{1385effd-6962-4f73-a630-dec53ae26910}",
+   "message": "PR target does not require compliance checks. If you need compliance on the target branch, then a repo admin should configure it in the repository settings.\nFor more information reach out in #help-managed-workspaces"
+  },
+  {
+   "type": "custom_on_merge_check",
+   "status": "PENDING",
+   "required": true,
+   "blocking": false,
+   "check": {
+    "type": "custom_merge_check_definition",
+    "id": "ari:cloud:ecosystem::extension/3387d558-38e2-47b9-b574-e83031461be9/b46de246-7c66-4cef-961d-d260f243e648/static/trust-greenlight-pipelines-merge-check",
+    "name": "Trust Greenlight Checks (go/trustgreenlightfaqs)"
+   }
+  },
+  {
+   "type": "custom_on_merge_check",
+   "status": "PENDING",
+   "required": true,
+   "blocking": false,
+   "check": {
+    "type": "custom_merge_check_definition",
+    "id": "ari:cloud:ecosystem::extension/fac2c22d-9e72-4fdf-978a-9bc9f368baf6/36243670-7228-411e-8681-763488c1cda5/static/check-codeowners-approval-v2",
+    "name": "Enough approvals from CODEOWNERS"
+   }
+  },
+  {
+   "type": "custom_on_merge_check",
+   "status": "PENDING",
+   "required": false,
+   "blocking": false,
+   "check": {
+    "type": "custom_merge_check_definition",
+    "id": "ari:cloud:ecosystem::extension/9f0426b0-462d-42c0-aab2-def22de4937b/fad3f36b-0dd7-4ed2-8aa5-a639f42668b4/static/jiraIdTitleChecker",
+    "name": "Jira issue key present in pull request title"
+   }
+  },
+  {
+   "type": "custom_on_merge_check",
+   "status": "PENDING",
+   "required": false,
+   "blocking": false,
+   "check": {
+    "type": "custom_merge_check_definition",
+    "id": "ari:cloud:ecosystem::extension/9f0426b0-462d-42c0-aab2-def22de4937b/fad3f36b-0dd7-4ed2-8aa5-a639f42668b4/static/prgbComplianceCheck",
+    "name": "PRGB Change Management Compliance"
+   }
+  }
+ ]
+}

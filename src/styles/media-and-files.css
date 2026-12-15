@@ -1,0 +1,461 @@
+/* Pictures, sounds, videos and 3D models in the diff view */
+
+.diff-media-frame {
+  padding: var(--space-20);
+}
+
+.diff-media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+}
+
+.diff-media-side {
+  margin: 0;
+  min-width: 0;
+}
+
+.diff-media-side figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-10);
+  margin-bottom: var(--space-8);
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.diff-media-facts {
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.diff-media-missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  padding: var(--space-12);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text-faint);
+  text-align: center;
+}
+
+.diff-media-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-16);
+  font-size: var(--type-sm);
+}
+
+.diff-sound {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+}
+
+.diff-waveform {
+  width: 100%;
+  height: 72px;
+  cursor: pointer;
+}
+
+.diff-sound audio {
+  width: 100%;
+  height: 34px;
+}
+
+.diff-video video {
+  display: block;
+  width: 100%;
+  max-height: 56vh;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: #000; /* letterboxed in black, like a video player */
+}
+
+.diff-model-frame {
+  position: relative;
+  height: min(52vh, 460px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 50% 40%, var(--bg-raised), var(--chrome-raised));
+  overflow: hidden;
+}
+
+.diff-model-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.diff-model-canvas:active {
+  cursor: grabbing;
+}
+
+.diff-model-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.diff-model-facts {
+  grid-column: 1 / -1;
+  justify-self: center;
+  border-collapse: collapse;
+  font-size: var(--type-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.diff-model-facts th {
+  padding: var(--space-4) var(--space-16) var(--space-4) 0;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-align: left;
+}
+
+.diff-model-facts td {
+  min-width: 140px;
+  padding: var(--space-4) var(--space-12);
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.diff-model-facts tr.changed td {
+  color: var(--text);
+}
+
+.diff-model-facts tr.changed td:last-child {
+  color: var(--warning-text);
+}
+
+/* 3D or text, for models stored as text */
+.diff-switch {
+  display: inline-flex;
+  flex: none;
+  padding: var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.diff-switch button {
+  display: inline-flex;
+  align-items: center;
+  /* Odd, for words at --type-sm: see --cap-pixels. */
+  height: 25px;
+  padding: 0 var(--space-10);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--type-sm);
+  cursor: pointer;
+}
+
+.diff-switch button.selected {
+  background: var(--bg-raised);
+  color: var(--text);
+}
+
+/* Pictures before and after: side by side, wiped, faded or with the changed pixels lit up. */
+.diff-images-frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+}
+
+.diff-image-modes {
+  align-self: center;
+}
+
+.diff-image-sizes {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.diff-image-sizes > span {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-10);
+}
+
+.diff-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-12);
+}
+
+.diff-overlay-frame {
+  padding: var(--space-12);
+}
+
+.diff-overlay-stage {
+  position: relative;
+  max-width: 100%;
+  margin: 0 auto;
+  touch-action: none;
+  user-select: none;
+}
+
+.diff-overlay-stage.swipe {
+  cursor: ew-resize;
+}
+
+.diff-overlay-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+
+.diff-overlay-stage.pixelated img {
+  image-rendering: pixelated;
+}
+
+/* The line between before (left of it) and after (right of it), with a grip. */
+.diff-swipe-handle {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35); /* stands out on any picture */
+  pointer-events: none;
+}
+
+.diff-swipe-handle span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 28px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  transform: translate(-50%, -50%);
+}
+
+.diff-overlay-slider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+}
+
+.diff-overlay-slider input {
+  width: min(320px, 50%);
+  accent-color: var(--accent);
+}
+
+.diff-pixels {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
+
+.diff-pixels-summary {
+  margin: 0;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* The kind of each file (picture, sound, code, …): a small icon, quieter than its name. */
+.file-kind {
+  flex: none;
+  color: var(--text-faint);
+  opacity: 0.9;
+}
+
+.file:hover .file-kind,
+.file.shown .file-kind {
+  color: var(--text-muted);
+}
+
+.diff-kind {
+  align-self: center;
+  color: var(--text-muted);
+}
+
+/* A long file list: a field to narrow it down, and room for the rows not drawn */
+
+.file-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 30px;
+  margin: var(--space-2) 0 var(--space-8);
+  padding: 0 var(--space-4) 0 var(--space-10);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text-muted);
+}
+
+.file-filter:focus-within {
+  border-color: var(--accent);
+}
+
+.file-filter input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-sm);
+}
+
+.file-filter-count {
+  flex: none;
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.file-spacer {
+  list-style: none;
+}
+
+/* Pictures written into text files (data: URLs, notebook outputs): small before → after. */
+.diff-picture-thumbs {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.diff-picture-thumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: repeating-conic-gradient(var(--checker-a) 0 25%, var(--checker-b) 0 50%) 0 0 / 10px 10px;
+}
+
+.diff-picture-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.diff-picture-thumb.missing {
+  color: var(--text-faint);
+  background: var(--bg-panel);
+}
+
+.diff-picture-arrow {
+  color: var(--text-faint);
+}
+
+.diff-picture-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  text-align: left;
+}
+
+.diff-picture-card-name {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.diff-picture-card-sizes {
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  font-weight: 400;
+}
+
+.diff-picture-compare {
+  padding: var(--space-16) var(--space-20) var(--space-20);
+}
+
+/* In the lines: each picture folded into a label (a button that shows its letters again). */
+.diff-picture-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  /* Odd, for words at --type-sm (see --cap-pixels), and within the line's 20px. */
+  height: 19px;
+  margin: 0 var(--space-2);
+  padding: 0 var(--space-6) 0 var(--space-2);
+  vertical-align: top;
+  margin-top: 1px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: var(--type-sm);
+  cursor: pointer;
+}
+
+.diff-picture-chip:hover {
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+.diff-picture-chip img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+/* Under the lines a picture changed in: before → after, and Compare. */
+.diff-picture-inline {
+  border-top: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--border);
+  background: var(--bg-panel);
+  font-family: var(--font);
+}
+
+.diff-picture-inline-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-14);
+  padding: var(--space-8) var(--space-16) var(--space-8) calc(124px + var(--space-4)); /* under the lines' text: past both line numbers and the sign */
+}
+
+.diff-picture-inline.split .diff-picture-inline-bar {
+  padding-left: calc(72px + var(--space-4)); /* under the text: past a line number and the sign */
+}
+
+.diff-picture-inline .hunk-button {
+  opacity: 1;
+}

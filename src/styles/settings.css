@@ -1,0 +1,1048 @@
+/* Settings */
+
+.settings-window {
+  width: min(960px, 100%);
+}
+
+/* The sections on the left, the chosen one's settings on the right, at a fixed size so
+   switching sections doesn't make the window jump. */
+.settings {
+  display: flex;
+  height: min(640px, 76vh);
+  margin: var(--space-4) calc(var(--space-24) * -1) 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 236px;
+  flex: none;
+  padding: var(--space-16) var(--space-12);
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  background: var(--sunken);
+}
+
+.settings-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-10) var(--space-12);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.settings-tab:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.settings-tab.selected {
+  background: var(--bg-selected);
+  color: var(--text);
+}
+
+.settings-tab-icon {
+  display: flex;
+  flex: none;
+  color: var(--text-muted);
+}
+
+.settings-tab.selected .settings-tab-icon {
+  color: var(--accent-ink);
+}
+
+.settings-tab-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* A section's name on its own, trimmed to its capitals so it sits in the middle (see
+   .button-label). One with a subtitle under it is left as two lines. */
+.settings-tab-text > span:only-child {
+  text-box: trim-both cap alphabetic;
+  height: var(--cap-pixels);
+  align-content: unsafe end;
+}
+
+.settings-tab-subtitle {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-panel {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-24) var(--space-32) var(--space-28);
+  overflow-y: auto;
+  /* Another section eases in rather than swapping at once. */
+  animation: lift-in 0.16s ease-out;
+}
+
+.settings-panel h3 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  margin: 0 0 var(--space-12);
+  color: var(--text);
+  font-size: var(--type-xl);
+  font-weight: 600;
+}
+
+.settings-panel-subtitle {
+  color: var(--text-muted);
+  font-size: var(--type-base);
+  font-weight: 400;
+}
+
+.settings-panel .settings-row:last-child {
+  border-bottom: none;
+}
+
+/* A line under the title about the whole section (Accounts). */
+.settings-intro {
+  margin: calc(var(--space-6) * -1) 0 var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  line-height: 1.5;
+}
+
+/* A row that opens a section inside this one, like Accounts' GitHub. */
+.settings-page-row {
+  width: 100%;
+  border-top: none;
+  border-right: none;
+  border-left: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.settings-page-row .settings-control {
+  color: var(--text-muted);
+}
+
+.settings-page-row:hover .settings-label > span:first-child {
+  color: var(--accent-ink);
+}
+
+.settings-page-row:hover .settings-control {
+  color: var(--text);
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-28);
+  min-height: 60px;
+  padding: var(--space-14) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-row.disabled .settings-label {
+  opacity: 0.5;
+}
+
+.settings-label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  flex: 1;
+}
+
+/* An identity's window: two fields side by side, names in the app's own font. */
+.identity-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+.identity-dialog .identity-input {
+  min-width: 0;
+  font-family: inherit;
+}
+
+.identity-select {
+  width: 100%;
+}
+
+.identity-dialog .identity-accounts-hint {
+  margin: 0;
+}
+
+/* A label with a picture before it, like an account's. */
+.settings-label-icon {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.settings-label-icon img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.settings-hint {
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  line-height: 1.5;
+}
+
+.settings-control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  max-width: 60%;
+  flex: none;
+}
+
+.settings-select {
+  height: 30px;
+  max-width: 100%;
+  padding: 0 var(--space-8);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-sm);
+}
+
+/* A dropdown draws its own words, centred by the font's line box, and they can't be trimmed to
+   their capitals like a button's. Elsewhere that leaves them within half a screen pixel of the
+   middle, but Windows draws them a pixel higher: at 100%, 8 pixels above the capitals and 11
+   below. A pixel more room above them puts them in the middle there too. */
+:root.windows .settings-select {
+  padding-top: var(--space-2);
+  padding-bottom: 0;
+}
+
+.settings-select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.settings-checks {
+  display: flex;
+  gap: var(--space-14);
+}
+
+/* Appearance: theme, accent and graph colour pickers. */
+
+.theme-picker,
+.lane-picker {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.theme-choice,
+.lane-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.theme-choice:hover,
+.lane-choice:hover {
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+.theme-choice.chosen,
+.lane-choice.chosen {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+  color: var(--text);
+}
+
+/* Graph line bends: a commit and its two branches, drawn as the graph draws them. */
+.bend-sample {
+  width: 58px;
+  height: 36px;
+}
+
+/* Checks on dots: a little merge in the graph's colours, its dot showing its checks. */
+.ci-dot-sample {
+  /* The lane a little left of the middle, so the lane and the merged one are centred. */
+  --sample-x: calc(50% - 7px);
+  position: relative;
+  width: 58px;
+  height: 36px;
+  overflow: hidden;
+}
+
+.ci-dot-sample-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--sample-x);
+  width: 2px;
+  background: var(--lane);
+  transform: translateX(-50%);
+}
+
+/* The merged branch, coming up from below on the right. */
+.ci-dot-sample-branch {
+  position: absolute;
+  top: calc(50% - 1px);
+  bottom: -2px;
+  left: var(--sample-x);
+  width: 14px;
+  border-top: 2px solid var(--lane-2);
+  border-right: 2px solid var(--lane-2);
+  border-top-right-radius: var(--radius-xl);
+}
+
+.ci-dot-sample-node {
+  position: absolute;
+  top: 50%;
+  left: var(--sample-x);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lane);
+  transform: translate(-50%, -50%);
+}
+
+/* A tiny window: a sidebar and a few rows, in each theme's colours. */
+.theme-sample {
+  display: flex;
+  width: 58px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgb(var(--overlay-rgb) / 0.12);
+}
+
+.theme-sample-sidebar {
+  width: 16px;
+}
+
+.theme-sample-rows {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-6);
+}
+
+.theme-sample-rows > span {
+  height: 3px;
+  border-radius: var(--radius-xs);
+}
+
+.theme-sample.dark {
+  background: #14161b; /* the dark theme's, whichever is on */
+}
+
+.theme-sample.dark .theme-sample-sidebar {
+  background: #1a1d24; /* the dark theme's */
+}
+
+.theme-sample.dark .theme-sample-rows > span {
+  background: #3a4050; /* the dark theme's */
+}
+
+.theme-sample.light {
+  background: #ffffff; /* the light theme's, whichever is on */
+}
+
+.theme-sample.light .theme-sample-sidebar {
+  background: #eceef2; /* the light theme's */
+}
+
+.theme-sample.light .theme-sample-rows > span {
+  background: #d3d7df; /* the light theme's */
+}
+
+/* Half and half. */
+.theme-sample.system {
+  background: linear-gradient(135deg, #14161b 50%, #ffffff 50%); /* both themes' */
+}
+
+.theme-sample.system .theme-sample-sidebar {
+  background: #1a1d24; /* the dark theme's */
+}
+
+.theme-sample.system .theme-sample-rows > span {
+  background: #8a909c; /* between the two themes' */
+}
+
+/* The first row is selected, in the accent colour. */
+.theme-sample > .theme-sample-rows > span:first-child {
+  width: 70%;
+  background: var(--accent);
+}
+
+.accent-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-6);
+  max-width: 300px;
+}
+
+.accent-swatch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: #fff; /* the tick, on every accent colour */
+  box-shadow: inset 0 0 0 1px rgb(var(--overlay-rgb) / 0.12);
+  transition: transform 0.12s;
+}
+
+.accent-swatch:hover {
+  transform: scale(1.1);
+}
+
+.accent-swatch.chosen {
+  box-shadow: 0 0 0 2px var(--bg-panel), 0 0 0 4px var(--accent);
+}
+
+.accent-swatch svg {
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.6)); /* so it shows on light swatches too */
+}
+
+/* Any colour: a rainbow ring until one is picked. */
+.accent-custom {
+  background: conic-gradient(#ff4f9a, #ffad1f, #ffe24a, #36e07c, #1fb5ff, #a77bff, #ff4f9a); /* every colour: pick your own */
+  cursor: pointer;
+}
+
+.accent-custom > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg-panel);
+  color: var(--text);
+  font-size: var(--type-sm);
+  line-height: 1;
+}
+
+.accent-custom input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Round swatches: the ring goes around them, where it doesn't cover the colour. */
+.accent-custom:focus-within {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.lane-sample {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+}
+
+/* The accent swatches with the colour as a hex code next to them. */
+.accent-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-8);
+}
+
+.hex-field {
+  width: 88px;
+  height: 26px;
+  padding: 0 var(--space-8);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--type-sm);
+}
+
+.hex-field:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* No colours yet: a plus, in the middle of a sample's height. */
+.lane-sample-empty {
+  display: inline-flex;
+  align-items: center;
+  width: auto !important;
+  height: auto !important;
+  min-height: 18px;
+  padding: 0 var(--space-10);
+  color: var(--text-muted);
+}
+
+/* Your own graph colours: each one a swatch to click and change. */
+.lane-editor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  max-width: 320px;
+}
+
+.lane-editor-swatch {
+  position: relative;
+  touch-action: none;
+}
+
+.lane-editor-swatch label {
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+/* The colour being dragged: picked up, the others making room as it passes. */
+.lane-editor.dragging,
+.lane-editor.dragging .lane-editor-swatch input {
+  cursor: grabbing;
+}
+
+.lane-editor-swatch.lifted label {
+  transform: scale(1.18);
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--overlay-rgb) / 0.25),
+    0 6px 16px var(--shadow);
+}
+
+.lane-editor.dragging .lane-editor-swatch .lane-editor-remove {
+  display: none;
+}
+
+.lane-editor-swatch label,
+.lane-editor-add {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px rgb(var(--overlay-rgb) / 0.15);
+  cursor: pointer;
+}
+
+.lane-editor-swatch input,
+.lane-editor-add input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lane-editor-add {
+  border: 1px dashed var(--border-hover);
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: var(--type-md);
+}
+
+.lane-editor-remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: none;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  font-size: var(--type-xs);
+  line-height: 13px;
+}
+
+.lane-editor-swatch:hover .lane-editor-remove,
+.lane-editor-remove:focus-visible {
+  display: block;
+}
+
+/* The checks' colours: a swatch for each state with its name beside it, then the theme's. */
+.check-colors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-12);
+}
+
+.check-color {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  cursor: pointer;
+}
+
+.check-color-swatch {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px rgb(var(--overlay-rgb) / 0.15);
+}
+
+.check-color-swatch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.check-color:focus-within .check-color-swatch {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.lane-sample > span {
+  width: 6px;
+  height: 18px;
+  border-radius: var(--radius-sm);
+}
+
+.switch {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  background: var(--bg-raised);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.switch.on {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+.switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--knob);
+  transition: transform 0.15s;
+}
+
+.switch.on .switch-knob {
+  background: #fff; /* white on any accent colour */
+  transform: translateX(14px);
+}
+
+.switch:disabled {
+  opacity: 0.5;
+}
+
+.name-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-6);
+}
+
+.name-chip {
+  background: var(--bg-raised);
+}
+
+.name-chip button {
+  display: inline-flex;
+  padding: var(--space-4);
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.name-chip button:hover {
+  background: var(--bg-selected);
+  color: var(--text);
+}
+
+.name-input {
+  width: 110px;
+  height: 24px;
+  padding: 0 var(--space-8);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-2xl);
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-sm);
+}
+
+.name-input:focus {
+  border-style: solid;
+  border-color: var(--accent);
+}
+
+.settings-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.template-input {
+  width: 100%;
+  min-height: 96px;
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+  resize: vertical;
+}
+
+/* Third-party licences: laid out like Settings, with a search above the packages. */
+.licences-window {
+  width: min(940px, 100%);
+}
+
+.licences-nav {
+  width: 290px;
+}
+
+.licences-search {
+  position: sticky;
+  top: -10px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: calc(var(--space-10) * -1) calc(var(--space-10) * -1) var(--space-6);
+  padding: var(--space-10) var(--space-12);
+  border-bottom: 1px solid var(--border);
+  background: var(--sunken);
+  color: var(--text-muted);
+}
+
+.licences-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-base);
+}
+
+.licences-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.licences-empty {
+  margin: var(--space-8) var(--space-10);
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+.licences-home {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin: var(--space-2) 0 var(--space-12);
+  font-size: var(--type-sm);
+}
+
+.licences-note {
+  margin: 0 0 var(--space-12);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.licences-text {
+  margin: 0 0 var(--space-12);
+  padding: var(--space-12) var(--space-14);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--sunken);
+  color: var(--text-secondary);
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+/* A section that's part of the one above it: indented, its icon smaller and quieter, and
+   joined to that one by a line from under its icon. */
+.settings-tab.sub {
+  padding-left: 38px; /* under the parent tab's name */
+}
+
+.settings-tab.sub::before,
+.settings-tab.sub::after {
+  content: "";
+  position: absolute;
+  left: 19px;
+  border-color: var(--border-strong);
+  pointer-events: none;
+}
+
+.settings-tab.sub::before {
+  top: -4px;
+  bottom: 0;
+  border-left: 1px solid var(--border-strong);
+}
+
+.settings-tab.sub.first::before {
+  top: -12px;
+}
+
+.settings-tab.sub::after {
+  top: 50%;
+  width: 11px;
+  border-top: 1px solid var(--border-strong);
+}
+
+/* The last one turns the corner instead of going on down. */
+.settings-tab.sub.last::before {
+  bottom: 50%;
+  width: 11px;
+  border-bottom: 1px solid var(--border-strong);
+  border-bottom-left-radius: var(--radius-md);
+}
+
+.settings-tab.sub.last::after {
+  display: none;
+}
+
+.settings-tab.sub .settings-tab-icon {
+  opacity: 0.7;
+  transform: scale(0.85);
+}
+
+/* Sets the last sections apart (Export and import). */
+.settings-nav-line {
+  height: 1px;
+  margin: var(--space-12) var(--space-8);
+  background: var(--border);
+}
+
+/* "Appearance ›" before a section inside it: goes to Appearance. */
+.settings-panel-parent {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.settings-panel-parent:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.settings-panel-crumb {
+  margin-left: calc(var(--space-2) * -1);
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* A row of its own across the whole width (SSH keys). */
+.settings-block {
+  padding: var(--space-4) 0 var(--space-12);
+}
+
+/* SSH keys: a card for each, or the steps to make the first. */
+.ssh-keys {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.ssh-key {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-12) var(--space-14);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--bg-panel);
+}
+
+.ssh-key-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--text-muted);
+}
+
+.ssh-key-name {
+  color: var(--text);
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.ssh-key-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-left: auto;
+}
+
+.ssh-key-state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 21px;
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-pill);
+  background: rgb(var(--overlay-rgb) / 0.07);
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+}
+
+.ssh-key-state.accepted {
+  background: rgb(var(--success-rgb) / 0.14);
+  color: var(--success-text);
+  font-weight: 600;
+}
+
+.ssh-key-meta {
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+.ssh-key-fingerprint {
+  color: var(--text-faint);
+  font-family: var(--mono);
+  font-size: var(--type-xs);
+}
+
+.ssh-key-public {
+  margin-top: var(--space-6);
+  padding: var(--space-8) var(--space-10);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-family: var(--mono);
+  font-size: var(--type-xs);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.ssh-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ssh-steps > li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: var(--space-12);
+}
+
+.ssh-step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  font-weight: 700;
+}
+
+.ssh-steps > li.now .ssh-step-number {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.ssh-steps > li.done .ssh-step-number {
+  border-color: var(--success-text);
+  background: var(--success-text);
+  color: var(--bg);
+}
+
+.ssh-step-title {
+  margin: var(--space-4) 0 var(--space-2);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ssh-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.ssh-make {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-10);
+  margin-top: var(--space-10);
+}
+
+.ssh-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+}
+
+.ssh-error {
+  margin: 0;
+  color: var(--danger-text);
+  font-size: var(--type-sm);
+}

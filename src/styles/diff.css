@@ -1,0 +1,750 @@
+/* Diff view: a file's changes, over the commit list. */
+
+.center-pane {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.file.openable {
+  cursor: pointer;
+}
+
+.file.shown,
+.file.shown:hover {
+  background: var(--bg-selected);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.file.shown .file-name {
+  color: var(--text);
+}
+
+.diff-view {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.diff-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: 44px;
+  padding: 0 var(--space-10) 0 var(--space-8);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  flex: none;
+}
+
+.diff-steps {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+}
+
+/* What the changes were opened from, like a pull request: back to it, before them. */
+.diff-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 280px;
+  /* Odd, for words at --type-sm: see --cap-pixels. */
+  height: 29px;
+  padding: 0 var(--space-10) 0 var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--type-sm);
+  cursor: pointer;
+}
+
+.diff-back svg {
+  flex: none;
+}
+
+.diff-back .button-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diff-back:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.diff-count {
+  margin-left: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  white-space: nowrap;
+}
+
+/* The file's name, its changes, folder and chips, on one line: what doesn't fit goes on a
+   second, out of sight, rather than showing cut in half (a chip without its end). The folder
+   comes last to be left out: it starts with no width and takes the room that's left, ending
+   in "…" when that's too little. */
+.diff-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: baseline;
+  gap: var(--space-8);
+  height: 19px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.diff-name {
+  font-family: var(--mono);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: none;
+  max-width: 60%;
+}
+
+.diff-dir {
+  flex: 1 1 0;
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+  color: var(--text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.diff-source {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 18px;
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-xl);
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  font-size: var(--type-xs);
+}
+
+.diff-stats {
+  flex: none;
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+}
+
+.diff-stats .added {
+  color: var(--added);
+}
+
+.diff-stats .removed {
+  color: var(--removed);
+}
+
+.diff-option {
+  flex: none;
+  font-size: var(--type-sm);
+  white-space: nowrap;
+}
+
+/* When the changes are narrow, the tool button shows only its icon (its name is in the tooltip).
+   (Only a button with an icon: one with just words keeps them.) */
+.diff-header {
+  container: diff-header / inline-size;
+}
+
+@container diff-header (max-width: 760px) {
+  .diff-header .outline-button.tool-button:has(svg) .button-label {
+    display: none;
+  }
+}
+
+/* Narrower still: the file's name and changes before where it is and which version. */
+@container diff-header (max-width: 560px) {
+  .diff-count,
+  .diff-header .diff-dir,
+  .diff-header .diff-source {
+    display: none;
+  }
+}
+
+@container diff-header (max-width: 420px) {
+  .diff-header .diff-option {
+    display: none;
+  }
+}
+
+/* Under a commit's file's changes: which commit they're from, and the way to the same file in
+   the newer or older commit. */
+.diff-commit-bar {
+  container: diff-commit-bar / inline-size;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: 36px;
+  padding: 0 var(--space-10) 0 var(--space-8);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  flex: none;
+}
+
+.diff-commit-summary {
+  min-width: 0;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diff-commit-who {
+  flex: none;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  white-space: nowrap;
+}
+
+/* The keys, as a reminder, at the far end. */
+.diff-commit-keys {
+  margin-left: auto;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 var(--space-8);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+  white-space: nowrap;
+}
+
+/* Narrower: the commit's message before who made it and when, and before the reminder. */
+@container diff-commit-bar (max-width: 900px) {
+  .diff-commit-keys {
+    display: none;
+  }
+}
+
+@container diff-commit-bar (max-width: 600px) {
+  .diff-commit-who {
+    display: none;
+  }
+}
+
+.diff-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  /* Review threads in it are as wide as there's room for (100cqi). */
+  container-type: inline-size;
+}
+
+.diff-lines {
+  min-width: max-content;
+  padding-bottom: var(--space-16);
+  font-family: var(--mono);
+  /* Show the characters as typed: "=>" and "===" stay as they are. */
+  font-variant-ligatures: none;
+  font-size: var(--type-sm);
+  line-height: 20px;
+}
+
+.diff-hunk-header {
+  display: flex;
+  gap: var(--space-10);
+  height: 26px;
+  align-items: center;
+  margin-top: var(--space-8);
+  padding: 0 var(--space-12);
+  background: rgb(var(--accent-rgb) / 0.06);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.diff-hunk:first-child .diff-hunk-header {
+  margin-top: 0;
+  border-top: none;
+}
+
+.diff-hunk-dots {
+  color: var(--text-faint);
+}
+
+/* Stage, unstage or discard a hunk: kept in view at the right while scrolling sideways. */
+.diff-hunk-actions {
+  position: sticky;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-left: auto;
+  /* Over the heading when it's long: the header's own colour, so the heading goes under. */
+  padding-left: var(--space-10);
+  background: linear-gradient(rgb(var(--accent-rgb) / 0.06), rgb(var(--accent-rgb) / 0.06)) var(--bg);
+  box-shadow: -10px 0 8px -4px var(--bg);
+  font-family: var(--font);
+}
+
+.diff-hunk-section {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hunk-button {
+  display: inline-flex;
+  align-items: center;
+  /* Odd, for words at --type-sm: see --cap-pixels. */
+  height: 21px;
+  padding: 0 var(--space-8);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  line-height: 1;
+  opacity: 0.75;
+  transition: opacity 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.diff-hunk:hover .hunk-button,
+.hunk-button:focus-visible {
+  opacity: 1;
+}
+
+.hunk-button:hover:not(:disabled) {
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+.hunk-button.primary:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.hunk-chosen {
+  color: var(--accent-ink);
+  font-size: var(--type-sm);
+}
+
+/* Changed lines can be chosen by their numbers and sign. */
+.diff-lines.picking .diff-row.pickable .diff-number,
+.diff-lines.picking .diff-row.pickable .diff-sign {
+  cursor: pointer;
+}
+
+.diff-lines.picking .diff-row.pickable:hover .diff-number {
+  color: var(--text);
+}
+
+.diff-row.chosen {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.diff-row.chosen .diff-number,
+.diff-row.chosen .diff-sign {
+  background: linear-gradient(rgb(var(--accent-rgb) / 0.22), rgb(var(--accent-rgb) / 0.22)) var(--bg);
+  color: var(--text);
+}
+
+/* The chosen lines' buttons, over the bottom of the changes. */
+.line-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-6) var(--space-6) var(--space-6) var(--space-14);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  background: var(--bg-raised);
+  box-shadow: 0 10px 30px var(--shadow);
+  font-size: var(--type-base);
+  transform: translateX(-50%);
+  animation: line-bar-in 0.16s ease-out;
+}
+
+@keyframes line-bar-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+}
+
+.diff-hunk-section {
+  color: var(--text-secondary);
+}
+
+.diff-row {
+  display: grid;
+  grid-template-columns: 52px 52px 20px auto;
+}
+
+.diff-number {
+  padding: 0 var(--space-8);
+  text-align: right;
+  color: var(--text-faint);
+  user-select: none;
+  position: sticky;
+  background: var(--bg);
+}
+
+.diff-number:first-child {
+  left: 0;
+}
+
+.diff-number:nth-child(2) {
+  left: 52px;
+  border-right: 1px solid var(--border);
+}
+
+.diff-sign {
+  text-align: center;
+  color: var(--text-faint);
+  user-select: none;
+}
+
+.diff-text {
+  padding-right: var(--space-24);
+  white-space: pre;
+  tab-size: 4;
+}
+
+/* The code can be selected and copied (the numbers and signs can't: see diffSelection.ts). */
+.diff-lines .diff-text {
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+
+/* Selected code in the accent colour, over the colours of the changed lines and words. */
+.diff-lines .diff-text::selection,
+.diff-lines .diff-text *::selection {
+  background: rgb(var(--accent-rgb) / 0.34);
+}
+
+/* Side by side, a selection stays on the side it started on. */
+.diff-lines.split[data-selecting="left"] .diff-half[data-side="right"] .diff-text,
+.diff-lines.split[data-selecting="right"] .diff-half[data-side="left"] .diff-text {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Long lines wrapped to the width of the changes (Wrap lines), instead of scrolled to. A
+   wrapped line keeps its numbers and sign on its first row, and its colour on all of them. */
+.diff-lines.wrap {
+  min-width: 0;
+}
+
+.diff-lines.wrap .diff-row {
+  grid-template-columns: 52px 52px 20px minmax(0, 1fr);
+}
+
+/* A pull request's changes, with its review comments: a column at the start for the marks
+   on lines that have them. It's last in each row, but drawn first; the line numbers move
+   over for it. */
+.diff-lines.noted {
+  /* Where the code starts: after the marks, both line numbers and the sign. Threads line up
+     with it; side by side, with the marks' column. */
+  --code-start: calc(26px + 52px + 52px + 20px);
+  --notes-start: var(--code-start);
+}
+
+.diff-lines.noted.split {
+  --notes-start: var(--space-40);
+}
+
+.diff-lines.noted .diff-row {
+  grid-template-columns: 26px 52px 52px 20px auto;
+}
+
+.diff-lines.noted.wrap .diff-row {
+  grid-template-columns: 26px 52px 52px 20px minmax(0, 1fr);
+}
+
+.diff-lines.noted .diff-split-row {
+  grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.diff-lines.noted .diff-row > .diff-number:first-child {
+  left: 26px;
+}
+
+.diff-lines.noted .diff-row > .diff-number:nth-child(2) {
+  left: 78px;
+}
+
+.diff-note-cell {
+  grid-row: 1;
+  grid-column: 1;
+  position: sticky;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+}
+
+/* How many comments a line has: filled while they show, an outline while they're hidden. */
+.diff-note-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent-fill);
+  font-family: var(--font);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.diff-note-mark[aria-expanded="false"] {
+  background: transparent;
+  color: var(--accent-text);
+}
+
+/* A line's review threads, under it: in line with the code, and kept in view while the
+   changes scroll sideways. */
+.diff-notes {
+  padding: var(--space-8) 0 var(--space-12);
+  font-family: var(--font);
+  font-size: var(--type-base);
+  font-variant-ligatures: normal;
+  white-space: normal;
+}
+
+.diff-notes > [role="cell"] {
+  position: sticky;
+  left: var(--notes-start);
+  width: min(640px, calc(100cqi - var(--notes-start) - var(--space-16)));
+  min-width: 280px;
+  margin-left: var(--notes-start);
+}
+
+.diff-lines.wrap .diff-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.diff-row.added {
+  background: rgb(var(--added-rgb) / 0.09);
+}
+
+.diff-row.added .diff-number {
+  background: linear-gradient(rgb(var(--added-rgb) / 0.1), rgb(var(--added-rgb) / 0.1)) var(--bg);
+  color: var(--added-number);
+}
+
+.diff-row.added .diff-sign {
+  color: var(--added);
+}
+
+.diff-row.removed {
+  background: rgb(var(--removed-rgb) / 0.09);
+}
+
+.diff-row.removed .diff-number {
+  background: linear-gradient(rgb(var(--removed-rgb) / 0.1), rgb(var(--removed-rgb) / 0.1)) var(--bg);
+  color: var(--removed-number);
+}
+
+.diff-row.removed .diff-sign {
+  color: var(--removed);
+}
+
+/* Changed words in plain text on their highlight: a code colour on it was too faint. */
+.diff-row mark,
+.diff-row mark * {
+  color: var(--text);
+}
+
+.diff-row mark {
+  border-radius: var(--radius-xs);
+}
+
+.diff-row.added mark {
+  background: rgb(var(--added-rgb) / 0.3);
+}
+
+.diff-row.removed mark {
+  background: rgb(var(--removed-rgb) / 0.32);
+}
+
+/* Side by side: before on the left, after on the right, long lines wrapping. */
+.diff-lines.split {
+  min-width: 0;
+}
+
+.diff-split-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.diff-half {
+  display: grid;
+  grid-template-columns: 52px 20px minmax(0, 1fr);
+  min-width: 0;
+}
+
+.diff-half + .diff-half {
+  border-left: 1px solid var(--border);
+}
+
+.diff-half .diff-number {
+  position: static;
+  border-right: 1px solid var(--border);
+}
+
+.diff-half .diff-text {
+  padding-right: var(--space-12);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.diff-half.empty {
+  background: repeating-linear-gradient(-45deg, transparent 0 5px, rgb(var(--overlay-rgb) / 0.035) 5px 10px);
+}
+
+.diff-half.added {
+  background: rgb(var(--added-rgb) / 0.09);
+}
+
+.diff-half.added .diff-number {
+  background: rgb(var(--added-rgb) / 0.1);
+  color: var(--added-number);
+}
+
+.diff-half.added .diff-sign {
+  color: var(--added);
+}
+
+.diff-half.removed {
+  background: rgb(var(--removed-rgb) / 0.09);
+}
+
+.diff-half.removed .diff-number {
+  background: rgb(var(--removed-rgb) / 0.1);
+  color: var(--removed-number);
+}
+
+.diff-half.removed .diff-sign {
+  color: var(--removed);
+}
+
+.diff-half mark,
+.diff-half mark * {
+  color: var(--text);
+}
+
+.diff-half mark {
+  border-radius: var(--radius-xs);
+}
+
+.diff-half.added mark {
+  background: rgb(var(--added-rgb) / 0.3);
+}
+
+.diff-half.removed mark {
+  background: rgb(var(--removed-rgb) / 0.32);
+}
+
+.diff-lines.picking .diff-half.pickable .diff-number,
+.diff-lines.picking .diff-half.pickable .diff-sign {
+  cursor: pointer;
+}
+
+.diff-lines.picking .diff-half.pickable:hover .diff-number {
+  color: var(--text);
+}
+
+.diff-half.chosen {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.diff-half.chosen .diff-number,
+.diff-half.chosen .diff-sign {
+  background: rgb(var(--accent-rgb) / 0.22);
+  color: var(--text);
+}
+
+.diff-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  min-height: 60%;
+  padding: var(--space-24);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.diff-message strong {
+  color: var(--text);
+  font-size: var(--type-md);
+}
+
+.diff-image-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  padding: var(--space-12);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  /* A checkerboard, so transparent parts show. */
+  background: repeating-conic-gradient(var(--checker-a) 0 25%, var(--checker-b) 0 50%) 0 0 / 16px 16px;
+}
+
+.diff-image-frame img {
+  max-width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+.diff-image-frame img.enlarged {
+  image-rendering: pixelated;
+}
+
+.diff-image-missing {
+  color: var(--text-faint);
+}
+
+.diff-binary-sizes {
+  margin: var(--space-14) 0 0;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .diff-option,
+  .diff-dir {
+    display: none;
+  }
+
+  .diff-view .outline-button:has(svg) .button-label {
+    display: none;
+  }
+}

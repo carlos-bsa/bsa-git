@@ -1,0 +1,239 @@
+/* The details panel's Changes tab (components/CommitChanges.tsx): the commit in a line or
+   two, then every file's changes one after another, each under its name, which stays at
+   the top while its lines scroll by. */
+
+/* The switch between a commit's details and its changes, where the panel's name was. */
+.details-tabs {
+  margin-left: calc(-1 * var(--space-8));
+}
+
+/* Inside the button's trimmed words (.button-label), so it sits on their line, as the
+   forks' site counts do. */
+.details-tab-count {
+  margin-left: var(--space-4);
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wider than the details, but never so wide the commit list has no room. */
+.details-frame.changes-frame {
+  max-width: 60vw;
+}
+
+.details-frame.changes-frame > * {
+  width: min(var(--panel-width), 60vw);
+}
+
+.commit-changes {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* Room to scroll the last file's name up to the top. */
+  padding-bottom: var(--space-28);
+}
+
+.changes-commit {
+  padding: var(--space-14) var(--space-20) var(--space-12);
+}
+
+.changes-summary {
+  color: var(--text);
+  font-size: var(--type-md);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.changes-who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+  margin-top: var(--space-8);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+}
+
+.changes-author {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.changes-when {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.changes-sha {
+  flex: none;
+  margin-left: auto;
+  color: var(--text-faint);
+}
+
+.changes-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-8) var(--space-20);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.changes-toolbar .spacer {
+  flex: 1;
+}
+
+.changes-count {
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+}
+
+.changes-filter {
+  padding: var(--space-10) var(--space-20) 0;
+}
+
+.changes-filter .file-filter {
+  margin: 0;
+}
+
+.changes-message {
+  padding: var(--space-16) var(--space-20);
+  overflow-wrap: anywhere;
+}
+
+.changes-more {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-16);
+}
+
+/* A file: its name, which stays at the top while its changes scroll by, then its lines. */
+.changes-file {
+  border-bottom: 1px solid var(--border);
+}
+
+.changes-file-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 36px;
+  padding: 0 var(--space-8) 0 var(--space-10);
+  background: var(--bg-panel);
+}
+
+.changes-file.open .changes-file-head {
+  border-bottom: 1px solid var(--border);
+}
+
+.changes-fold {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0 var(--space-4);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.changes-fold:hover {
+  background: var(--bg-hover);
+}
+
+.changes-fold > svg:first-child {
+  flex: none;
+  color: var(--text-muted);
+  transition: transform 0.12s ease;
+}
+
+.changes-fold[aria-expanded="true"] > svg:first-child {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .changes-fold > svg:first-child {
+    transition: none;
+  }
+}
+
+.changes-name {
+  flex: none;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+}
+
+.changes-name.actor {
+  font-family: var(--font);
+}
+
+.changes-dir {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-faint);
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+  /* A long folder is cut at its start, as in the list of files: its last folders say the most. */
+  direction: rtl;
+}
+
+.changes-file-head .diff-stats {
+  margin: 0 var(--space-4);
+}
+
+/* Its lines, as over the commit list, in less room: narrower line numbers, and long lines wrapped. */
+.changes-body {
+  background: var(--bg);
+}
+
+.changes-body .diff-lines {
+  padding-bottom: 0;
+}
+
+.changes-body .diff-lines.wrap .diff-row {
+  grid-template-columns: 40px 40px 18px minmax(0, 1fr);
+}
+
+.changes-body .diff-number {
+  padding: 0 var(--space-6);
+}
+
+.changes-body .diff-number:nth-child(2) {
+  left: 40px;
+}
+
+.changes-body .diff-text {
+  padding-right: var(--space-12);
+}
+
+.changes-body .diff-hunk-header {
+  margin-top: 0;
+}
+
+.changes-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-20);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  overflow-wrap: anywhere;
+}

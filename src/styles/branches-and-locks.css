@@ -1,0 +1,671 @@
+/* Prune branches */
+
+.prune-list {
+  max-height: min(52vh, 460px);
+  margin: var(--space-12) 0 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  list-style: none;
+}
+
+.prune-row + .prune-row {
+  border-top: 1px solid var(--border);
+}
+
+.prune-row label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-10);
+  padding: var(--space-10) var(--space-12);
+  cursor: pointer;
+}
+
+.prune-row:hover {
+  background: var(--bg-hover);
+}
+
+/* A row to read, not to tick (KeepRememberedDialog): laid out as a ticked one is. */
+.prune-line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-10);
+  padding: var(--space-10) var(--space-12);
+}
+
+.keep-remembered-list .prune-row:hover {
+  background: none;
+}
+
+/* A branch rebased on its remote (TakeUpstreamDialog): each of its commits, and its new
+   version there, if it has one. */
+.rebased-row {
+  display: grid;
+  grid-template-columns: auto auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12);
+}
+
+.rebased-row + .rebased-row {
+  border-top: 1px solid var(--border);
+}
+
+/* Without its new version: the summary takes the arrow's and the new id's columns. */
+.rebased-row.only-here .rebased-summary {
+  grid-column: 2 / 5;
+}
+
+.rebased-row.only-here {
+  background: rgb(var(--warning-rgb) / 0.06);
+}
+
+.rebased-id {
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: var(--type-xs);
+}
+
+.rebased-arrow {
+  color: var(--text-faint);
+}
+
+.rebased-summary {
+  overflow: hidden;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rebased-row.rebased-more {
+  display: flex;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+.rebased-list + p {
+  margin-top: var(--space-12);
+}
+
+/* A remote's move (MoveRemoteDialog): its old address and the new one, one above the other. */
+.move-from {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4) var(--space-12);
+  margin: var(--space-4) 0 var(--space-14);
+  padding: var(--space-10) var(--space-12);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  font-size: var(--type-sm);
+}
+
+.move-from > span:nth-child(odd) {
+  color: var(--text-muted);
+}
+
+.move-from > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.move-old {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+.prune-row input {
+  margin-top: var(--space-4);
+  accent-color: var(--danger-solid);
+  flex: none;
+}
+
+/* The same list for tags and branches to push (PushTagsDialog, PushBranchesDialog): ticking
+   adds, so in the accent. */
+:is(.push-tags-list, .push-branches-list) .prune-row input {
+  accent-color: var(--accent);
+}
+
+/* Push branches: where it checked what the remote has, and the branches only remembered
+   from the remote under a heading of their own, with room above it to start a new part. */
+.push-checked {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: var(--space-4) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+}
+
+.push-checked-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--success-text);
+  flex: none;
+}
+
+.push-section {
+  margin: var(--space-28) 0 0;
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.push-section + .hint {
+  margin-top: var(--space-6);
+}
+
+.prune-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.prune-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.prune-name {
+  color: var(--text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.prune-row:not(.chosen) .prune-name {
+  color: var(--text-secondary);
+}
+
+/* A small chip (chips.css), squarer: a fact about the branch, not a state. */
+.prune-tag {
+  border-radius: var(--radius-sm);
+}
+
+.prune-tag.gone {
+  background: rgb(var(--warning-rgb) / 0.12);
+  color: var(--warning-text);
+}
+
+.prune-tag.merged {
+  background: rgb(var(--safe-rgb) / 0.12);
+  color: var(--safe-text);
+}
+
+/* Old: nobody has committed to it lately. A fact, not a warning. */
+.prune-tag.idle {
+  background: rgb(var(--overlay-rgb) / 0.08);
+  color: var(--text-secondary);
+}
+
+.prune-tag.unmerged {
+  background: rgb(var(--danger-rgb) / 0.12);
+  color: var(--danger-strong-text);
+}
+
+/* Whether old branches are offered too, and how old. */
+.prune-idle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+}
+
+.prune-summary {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prune-when {
+  color: var(--text-faint);
+  font-size: var(--type-sm);
+  white-space: nowrap;
+  flex: none;
+}
+
+.dialog-note-line {
+  margin: var(--space-8) 0 0;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+/* Small buttons at the end of a sidebar heading (prune branches, manage remotes), shown
+   while the pointer is on it. */
+.sidebar-heading-row {
+  position: relative;
+}
+
+.sidebar-heading-row:has(.sidebar-heading-action) .sidebar-heading {
+  padding-right: var(--space-32);
+}
+
+.sidebar-heading-row:has(.sidebar-heading-action + .sidebar-heading-action) .sidebar-heading {
+  padding-right: 54px; /* room for both buttons */
+}
+
+.sidebar-heading-actions {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.sidebar-heading-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-faint);
+  opacity: 0;
+}
+
+.sidebar-heading-row:hover .sidebar-heading-action,
+.sidebar-heading-action:focus-visible {
+  opacity: 1;
+}
+
+.sidebar-heading-action:hover {
+  background: var(--bg-raised);
+  color: var(--text);
+}
+
+/* "3 branches gone from origin · Clean up" in the status bar. */
+.status-hint {
+  gap: 0;
+  padding: 0;
+  color: var(--warning-text);
+}
+
+.status-hint .status-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: 20px;
+  padding: 0 var(--space-6);
+  border: none;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  background: rgb(var(--warning-rgb) / 0.1);
+  color: inherit;
+  font: inherit;
+}
+
+.status-hint-action {
+  margin-left: var(--space-4);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.status-hint-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: rgb(var(--warning-rgb) / 0.1);
+  color: inherit;
+  opacity: 0.7;
+}
+
+.status-hint-close:hover,
+.status-hint .status-button:hover {
+  background: rgb(var(--warning-rgb) / 0.18);
+  opacity: 1;
+}
+
+/* Branch safety: protected branches, what a delete would lose, restoring backups. */
+
+.sidebar-lock {
+  display: inline-flex;
+  color: var(--text-faint);
+  flex: none;
+}
+
+.type-to-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-top: var(--space-14);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+}
+
+.type-to-confirm strong {
+  color: var(--text);
+}
+
+.safe-note {
+  margin: var(--space-10) 0 0;
+  padding: var(--space-8) var(--space-10);
+  border-radius: var(--radius-md);
+  background: rgb(var(--safe-rgb) / 0.08);
+  color: var(--safe-text);
+  font-size: var(--type-sm);
+}
+
+.lost-commits p {
+  margin: 0;
+}
+
+.lost-commits ul {
+  margin: var(--space-6) 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.lost-commits li {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lost-commits li .mono {
+  color: var(--warning-text);
+}
+
+.restore-list {
+  max-height: min(52vh, 460px);
+  margin: var(--space-12) 0 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  list-style: none;
+}
+
+.restore-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-10) var(--space-12);
+}
+
+.restore-row + .restore-row {
+  border-top: 1px solid var(--border);
+}
+
+.restore-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.restore-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.restore-name {
+  color: var(--text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.restore-event {
+  padding: 1px var(--space-6);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  font-size: var(--type-xs);
+  white-space: nowrap;
+}
+
+.restore-event.deleted,
+.restore-event.deletedFromRemote {
+  background: rgb(var(--danger-rgb) / 0.12);
+  color: var(--danger-strong-text);
+}
+
+.restore-event.forcePushed,
+.restore-event.reset,
+.restore-event.rebased {
+  background: rgb(var(--warning-rgb) / 0.12);
+  color: var(--warning-text);
+}
+
+.restore-when {
+  margin-left: auto;
+  color: var(--text-faint);
+  font-size: var(--type-sm);
+  white-space: nowrap;
+}
+
+.restore-commit {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.restore-outcome {
+  color: var(--text-faint);
+  font-size: var(--type-sm);
+}
+
+.restore-remove {
+  flex: none;
+}
+
+/* Git LFS locks */
+
+.file-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  flex: none;
+  font-size: var(--type-xs);
+}
+
+.file-lock.mine {
+  color: var(--accent-ink);
+}
+
+.file-lock.theirs {
+  color: var(--warning);
+}
+
+.file-lock-owner {
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lock-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  margin: var(--space-4) 0 var(--space-10);
+  padding: var(--space-8) var(--space-10);
+  border-radius: var(--radius-md);
+  background: rgb(var(--warning-rgb) / 0.1);
+  color: var(--warning-soft-text);
+  font-size: var(--type-sm);
+  line-height: 1.45;
+}
+
+.lock-warning svg {
+  flex: none;
+  margin-top: var(--space-2);
+}
+
+.lock-warning strong {
+  color: var(--warning-strong-text);
+}
+
+.sidebar-locked .sidebar-icon {
+  color: var(--warning);
+}
+
+.sidebar-locked.mine .sidebar-icon {
+  color: var(--accent-ink);
+}
+
+.sidebar-lock-owner {
+  max-width: 45%;
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+  text-overflow: ellipsis;
+  flex: none;
+}
+
+/* Conflicts: keep one side's version */
+
+.files h3 {
+  white-space: nowrap;
+}
+
+.files.conflicts h3 .link-button + .link-button {
+  margin-left: var(--space-2);
+}
+
+.conflict-help {
+  margin: calc(var(--space-2) * -1) 0 var(--space-6);
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  line-height: 1.45;
+}
+
+.file.with-choices .file-dir {
+  flex: 1;
+}
+
+.file-choices {
+  display: inline-flex;
+  gap: var(--space-4);
+  margin-left: auto;
+  flex: none;
+}
+
+.file-choice {
+  height: 20px;
+  padding: 0 var(--space-8);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  font-size: var(--type-xs);
+}
+
+.file-choice:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.file.with-choices .file-action {
+  margin-left: 0;
+}
+
+/* File history */
+
+.file.highlighted {
+  background: rgb(var(--accent-rgb) / 0.1);
+}
+
+.file.highlighted .file-name {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.banner-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+.banner-steps .icon-button {
+  width: 22px;
+  height: 22px;
+}
+
+.banner-step-count {
+  min-width: 64px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A file's history: list only its commits. At the right, before the way out. */
+.banner-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-left: auto;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.banner-switch .switch {
+  flex: none;
+}
+
+/* Windows: the tab bar is the title bar, with the window's own buttons at the right */
+
+.tab-bar.with-window-controls {
+  padding-right: 0;
+}
+
+.window-controls {
+  display: flex;
+  align-self: stretch;
+  margin-left: var(--space-8);
+  flex: none;
+}
+
+.window-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.window-control:hover {
+  background: rgb(var(--overlay-rgb) / 0.08);
+  color: var(--text);
+}
+
+.window-control:active {
+  background: rgb(var(--overlay-rgb) / 0.05);
+}
+
+.window-control.close:hover {
+  background: #c42b1c; /* Windows' own close button */
+  color: #fff; /* Windows' own close button */
+}
+
+.window-control.close:active {
+  background: #c8463a; /* Windows' own close button */
+}

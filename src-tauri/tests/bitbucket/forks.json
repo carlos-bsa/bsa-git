@@ -1,0 +1,104 @@
+{
+  "values": [
+    {
+      "full_name": "northwind/secrets-scanner",
+      "links": {
+        "html": {
+          "href": "https://bitbucket.org/northwind/secrets-scanner"
+        },
+        "clone": [
+          {
+            "name": "https",
+            "href": "https://bitbucket.org/northwind/secrets-scanner.git"
+          },
+          {
+            "name": "ssh",
+            "href": "git@ssh.bitbucket.org:northwind/secrets-scanner.git"
+          }
+        ]
+      },
+      "slug": "secrets-scanner",
+      "is_private": false,
+      "updated_on": "2026-11-26T23:36:57.131256+00:00",
+      "uuid": "{f3d4019d-4690-46df-819b-eb468373c74a}",
+      "mainbranch": {
+        "name": "main"
+      },
+      "parent": null
+    },
+    {
+      "full_name": "northwind/atlas-tools-modules",
+      "links": {
+        "html": {
+          "href": "https://bitbucket.org/northwind/atlas-tools-modules"
+        },
+        "clone": [
+          {
+            "name": "https",
+            "href": "https://bitbucket.org/northwind/atlas-tools-modules.git"
+          },
+          {
+            "name": "ssh",
+            "href": "git@ssh.bitbucket.org:northwind/atlas-tools-modules.git"
+          }
+        ]
+      },
+      "slug": "atlas-tools-modules",
+      "is_private": false,
+      "updated_on": "2026-11-25T13:40:26.979378+00:00",
+      "uuid": "{48e473f6-929f-4b39-b803-54e6d05d4f0e}",
+      "mainbranch": {
+        "name": "master"
+      },
+      "parent": {
+        "full_name": "harbour/atlas-tools",
+        "links": {
+          "html": {
+            "href": "https://bitbucket.org/harbour/atlas-tools"
+          }
+        },
+        "uuid": "{55b39384-5e6e-4bbc-9d25-c7a3d34d8746}",
+        "mainbranch": {
+          "name": "master"
+        }
+      }
+    },
+    {
+      "full_name": "northwind/forge-workshop",
+      "links": {
+        "html": {
+          "href": "https://bitbucket.org/northwind/forge-workshop"
+        },
+        "clone": [
+          {
+            "name": "https",
+            "href": "https://bitbucket.org/northwind/forge-workshop.git"
+          },
+          {
+            "name": "ssh",
+            "href": "git@ssh.bitbucket.org:northwind/forge-workshop.git"
+          }
+        ]
+      },
+      "slug": "forge-workshop",
+      "is_private": false,
+      "updated_on": "2025-11-21T05:27:56.210999+00:00",
+      "uuid": "{a907723b-2a43-42e2-90e7-13ec1832d43d}",
+      "mainbranch": {
+        "name": "main"
+      },
+      "parent": {
+        "full_name": "harbour/getting-started",
+        "links": {
+          "html": {
+            "href": "https://bitbucket.org/harbour/getting-started"
+          }
+        },
+        "uuid": "{91d2a22c-60a5-454f-9a18-704bf0fd4db8}",
+        "mainbranch": {
+          "name": "main"
+        }
+      }
+    }
+  ]
+}

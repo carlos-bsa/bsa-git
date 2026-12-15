@@ -1,0 +1,494 @@
+/* Repository view */
+
+.app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  /* 48px inside the 1px border: the search box (30px) starts on a whole pixel, and the
+     buttons and the branch's chip, an odd number of pixels tall for their words, do with a
+     pixel of margin below them (see .toolbar .tool-button). */
+  height: 49px;
+  padding: 0 var(--space-10) 0 var(--space-14);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  flex: none;
+}
+
+/* Centred in the toolbar, an odd number of pixels tall in its even 48, they'd start half a
+   pixel down. Their words' baseline is drawn on a whole CSS pixel and their edges on the
+   nearest screen pixel, so the words came out a screen pixel low: Fetch, Pull and Push at
+   150%, the branch's name at 200%. A pixel of margin below moves them up onto a whole
+   pixel. (Below rather than on top: at 125%, where nothing is a whole number of screen
+   pixels tall, a pixel lower left the buttons' words a screen pixel high.) */
+.toolbar .tool-button,
+.toolbar .head-chip {
+  margin-bottom: 1px;
+}
+
+/* The sidebar's button and the branch: as wide as the sidebar, so the search box starts
+   where the history does (wider only when they need it). */
+.toolbar-repo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  flex: none;
+  width: calc(var(--history-left, 0px) - var(--space-14) - var(--space-16));
+  min-width: max-content;
+}
+
+.repo-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  height: 28px;
+  padding: 0 var(--space-6);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  font-size: var(--type-md);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.repo-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.repo-name svg {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.repo-name:hover {
+  background: var(--bg-raised);
+}
+
+.icon-button.active {
+  color: var(--accent-ink);
+}
+
+.head-chip {
+  min-width: 0;
+  max-width: 220px;
+  background: rgb(var(--accent-rgb) / 0.14);
+  color: var(--accent-text);
+  white-space: nowrap;
+  flex: none;
+}
+
+.head-chip svg {
+  flex: none;
+}
+
+.head-chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.head-chip.detached {
+  background: rgb(var(--warning-rgb) / 0.14);
+  color: var(--warning-soft-text);
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  flex: none;
+  margin-left: auto;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 var(--space-4);
+  background: var(--border-strong);
+}
+
+/* Search box */
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex: 1 1 240px;
+  min-width: 150px;
+  max-width: 520px;
+  height: 30px;
+  padding: 0 var(--space-4) 0 var(--space-10);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  color: var(--text-muted);
+}
+
+/* Messages, Files or Code: what the search box looks in. The box is as wide as the kind's
+   name (a hidden copy of it, with the menu's padding), and the menu fills it. */
+.search-mode-box {
+  position: relative;
+  flex: none;
+  display: flex;
+}
+
+.search-mode-size {
+  visibility: hidden;
+  height: 22px;
+  padding: 0 var(--space-20) 0 var(--space-6);
+  font-size: var(--type-sm);
+  white-space: nowrap;
+}
+
+.search-mode {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 22px;
+  padding: 0 var(--space-20) 0 var(--space-6);
+  border: none;
+  border-radius: var(--radius-md);
+  background: rgb(var(--overlay-rgb) / 0.06)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 16 16' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E")
+    no-repeat right 5px center;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--type-sm);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.search-mode:hover {
+  background-color: rgb(var(--overlay-rgb) / 0.1);
+  color: var(--text);
+}
+
+.search:focus-within {
+  border-color: var(--accent);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-4);
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+
+.search input::placeholder {
+  color: var(--text-faint);
+}
+
+.search-count {
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  white-space: nowrap;
+}
+
+.icon-button.small {
+  width: 22px;
+  height: 22px;
+}
+
+.icon-button:disabled {
+  opacity: 0.4;
+  background: transparent;
+}
+
+.commit-row.dimmed > .cell {
+  opacity: 0.32;
+}
+
+/* Commits on the graph as their authors' pictures (or initials), ringed in the lane's
+   colour, right on the lines. */
+.commit-row > .graph-cell {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* A commit's node: its author's picture in a ring of its lane's colour. The ring is a shadow
+   of the picture itself, not a box around it: two boxes can be rounded to different pixels
+   and leave the picture off-centre in its ring, a shadow can't. */
+.graph-node {
+  --ring: var(--lane);
+  --ring-width: 2px;
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: flex;
+  border-radius: 50%;
+  background: var(--ring);
+  box-shadow: 0 0 0 var(--ring-width) var(--ring);
+  transform: translate(-50%, -50%);
+}
+
+.graph-node .avatar {
+  display: flex;
+}
+
+.commit-list.dense .graph-node {
+  --ring-width: 1.5px;
+}
+
+/* The checked-out commit: a thicker ring, glowing a little. */
+.graph-node.head {
+  --ring-width: 3px;
+  box-shadow:
+    0 0 0 var(--ring-width) var(--ring),
+    0 0 9px 2px var(--lane);
+}
+
+.graph-node.selected {
+  --ring: var(--graph-ring);
+}
+
+/* In a lit lane (the pointer on one of its branch's labels): on a dark background, a lighter
+   ring, as the lane's lines are. The graph glows under it (graphPainter); the row would cut
+   off a glow of its own. */
+:root:not([data-theme="light"]) .graph-node.lit {
+  --ring: color-mix(in srgb, var(--lane) 65%, white); /* a lighter tint of the lane's colour */
+}
+
+/* A faded commit, or one outside the lit lane: its picture faint on the list's background
+   (which keeps the lines behind it from showing through), in a muted ring of its lane's
+   colour. */
+.commit-row.dimmed .graph-node,
+.commit-list.lane-lit .graph-node:not(.lit) {
+  --ring: color-mix(in srgb, var(--lane) 35%, var(--bg));
+  background: var(--bg);
+}
+
+.commit-row.dimmed .graph-node.selected,
+.commit-list.lane-lit .graph-node.selected:not(.lit) {
+  --ring: var(--graph-ring);
+}
+
+.commit-row.dimmed .graph-node .avatar,
+.commit-list.lane-lit .graph-node:not(.lit) .avatar {
+  opacity: 0.35;
+}
+
+/* A commit's CI, half outside its node's lower right: passed, failed or running. It's cut
+   out of the node: it sits in a disc of the row's colour, a little wider than it, that stays
+   put while the dot itself pulses (or the picture under it would show through). */
+.graph-ci {
+  --ci-ring: var(--bg);
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--ci-ring);
+  transform: translate(calc(-50% + var(--ci-offset)), calc(-50% + var(--ci-offset)));
+}
+
+.commit-list.dense .graph-ci {
+  width: 6px;
+  height: 6px;
+}
+
+/* Clicked, it opens the commit's checks: a target wider than the dot, around it. */
+.graph-ci {
+  cursor: pointer;
+}
+
+.graph-ci::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+}
+
+.commit-row:hover .graph-ci {
+  --ci-ring: var(--bg-hover);
+}
+
+.commit-row.selected .graph-ci {
+  --ci-ring: var(--bg-selected);
+}
+
+.graph-ci.success {
+  background: var(--check-success);
+}
+
+.graph-ci.failure {
+  background: var(--check-failure);
+}
+
+.graph-ci.cancelled {
+  background: var(--text-faint);
+}
+
+.graph-ci.pending {
+  background: var(--check-pending);
+  animation: request-pending 1.4s ease-in-out infinite;
+}
+
+/* Beside a node or on an author's picture, only the dot pulses, over the cut-out disc. */
+.graph-ci:not(.on-dot) {
+  background: var(--ci-ring);
+}
+
+.graph-ci:not(.on-dot)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ci);
+}
+
+.graph-ci.pending:not(.on-dot) {
+  animation: none;
+}
+
+.graph-ci.pending:not(.on-dot)::after {
+  animation: request-pending 1.4s ease-in-out infinite;
+}
+
+/* A dot on the graph showing its checks itself (Graph settings, "Checks on dots"): in
+   their colour, ringed in its lane's ("ringed"); in its lane's colour, ringed in theirs
+   ("halo"); or in their colour alone ("filled"). A selected commit's ring goes around it. */
+.graph-ci.success {
+  --ci: var(--check-success);
+}
+
+.graph-ci.failure {
+  --ci: var(--check-failure);
+}
+
+.graph-ci.pending {
+  --ci: var(--check-pending);
+}
+
+.graph-ci.cancelled {
+  --ci: var(--text-faint);
+}
+
+.graph-ci.on-dot {
+  --ci-edge: var(--ci-ring);
+  --ci-select: transparent;
+}
+
+.commit-row.selected .graph-ci.on-dot {
+  --ci-edge: var(--graph-ring);
+  --ci-select: var(--graph-ring);
+}
+
+.graph-ci.on-dot.ringed {
+  width: 9px;
+  height: 9px;
+  background: var(--ci);
+  box-shadow:
+    0 0 0 2px var(--lane),
+    0 0 0 3.5px var(--ci-edge);
+}
+
+.graph-ci.on-dot.halo {
+  width: 8px;
+  height: 8px;
+  background: var(--lane);
+  box-shadow:
+    0 0 0 2px var(--ci-ring),
+    0 0 0 4px var(--ci),
+    0 0 0 5.5px var(--ci-select);
+}
+
+.graph-ci.on-dot.filled {
+  width: 10px;
+  height: 10px;
+  background: var(--ci);
+  box-shadow: 0 0 0 1.5px var(--ci-edge);
+}
+
+.commit-row.dimmed .graph-ci {
+  opacity: 0.35;
+}
+
+/* Fetch / Pull / Push */
+
+.tool-button .count {
+  /* A circle, or a pill for two digits or more. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  /* Odd, as the button is, with digits that are an odd number of pixels tall: see
+     --cap-pixels. */
+  min-width: 19px;
+  height: 19px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--accent-fill);
+  color: var(--on-accent-fill);
+  font-size: var(--type-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.tool-button .count > span {
+  display: block;
+  /* Trims the line box to the top of the digits and the baseline, so centring
+     the box centres the digits themselves. */
+  text-box: trim-both cap alphabetic;
+  height: var(--cap-pixels);
+  align-content: unsafe end;
+}
+
+.split-button {
+  display: flex;
+}
+
+.split-button .tool-button:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.split-button .menu-toggle {
+  padding: 0 var(--space-6);
+  border-left: none;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.pulse {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+/* Narrow windows: icons only. */
+@media (max-width: 1180px) {
+  .tool-button .label {
+    display: none;
+  }
+
+  .toolbar .tool-button {
+    padding: 0 var(--space-8);
+  }
+}
+
+.workspace {
+  /* For the sidebar opened over the list from its strip, in a narrow window. */
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}

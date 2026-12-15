@@ -1,0 +1,33 @@
+{
+ "values": [
+  {
+   "type": "diffstat",
+   "lines_added": 1,
+   "lines_removed": 1,
+   "status": "modified",
+   "old": {
+    "path": ".bitbucket/CODEOWNERS",
+    "type": "commit_file",
+    "escaped_path": ".bitbucket/CODEOWNERS",
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/src/d3d92ee74d85d920f1e62cb915e6ae29f876a425/.bitbucket/CODEOWNERS"
+     }
+    }
+   },
+   "new": {
+    "path": ".bitbucket/CODEOWNERS",
+    "type": "commit_file",
+    "escaped_path": ".bitbucket/CODEOWNERS",
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/src/019117301360bbffee9f4560adbc56d7026e6246/.bitbucket/CODEOWNERS"
+     }
+    }
+   }
+  }
+ ],
+ "pagelen": 500,
+ "size": 1,
+ "page": 1
+}

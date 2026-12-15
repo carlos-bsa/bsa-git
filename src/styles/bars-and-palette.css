@@ -1,0 +1,630 @@
+/* Bars under the toolbar */
+
+.progress-strip,
+.operation-bar,
+.view-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-6) var(--space-14);
+  border-bottom: 1px solid var(--border);
+  flex: none;
+}
+
+.progress-strip {
+  background: var(--bg-panel);
+}
+
+/* A bar that slides open under the toolbar (and closed again), easing what's below it
+   down instead of pushing it all at once. */
+.slide-down {
+  display: grid;
+  grid-template-rows: 1fr;
+  flex: none;
+  animation: slide-down-open 180ms ease-out;
+}
+
+.slide-down > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.slide-down.closing {
+  animation: slide-down-close 180ms ease-in forwards;
+}
+
+@keyframes slide-down-open {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+@keyframes slide-down-close {
+  to {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+.progress-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progress-detail {
+  color: var(--text-muted);
+}
+
+/* The words in a column of their own, so the bar starts in the same place however long they
+   get as the numbers change (in a narrow window they're cut short with "…", and the
+   tooltip has the details). Figures of one width, so they don't jostle either. */
+.progress-strip .progress-text {
+  flex: 0 0 min(580px, 50%);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The bar, and under it, when files are being counted, a thinner one for them. */
+.progress-bars {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 120px;
+}
+
+.progress-track {
+  flex: 1;
+  min-width: 120px;
+  height: 4px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-raised);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+@keyframes progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+.progress-bars .progress-track {
+  flex: none;
+  min-width: 0;
+}
+
+.progress-track.progress-files {
+  height: 3px;
+}
+
+/* The files: the accent's partner colour, so the two bars can't be mistaken for each other. */
+.progress-fill.progress-files-fill {
+  background: linear-gradient(to right, rgb(var(--accent-pair-rgb) / 0.5), var(--accent-pair));
+}
+
+.progress-fill.indeterminate {
+  width: 30%;
+  animation: progress-slide 1.2s ease-in-out infinite;
+}
+
+.secondary-button.small {
+  /* Odd, for its words: see --cap-pixels. */
+  height: 27px;
+  padding: 0 var(--space-10);
+  font-weight: 500;
+}
+
+.operation-bar {
+  flex-wrap: wrap;
+  background: rgb(var(--warning-rgb) / 0.08);
+  border-bottom-color: rgb(var(--warning-rgb) / 0.3);
+}
+
+.operation-text {
+  flex: 1;
+  min-width: 200px;
+  color: var(--text-secondary);
+}
+
+.operation-title {
+  color: var(--text);
+}
+
+.operation-text strong {
+  color: var(--warning-soft-text);
+}
+
+.operation-buttons {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.operation-buttons button {
+  /* Odd, for its words: see --cap-pixels. */
+  height: 29px;
+}
+
+.view-banner {
+  padding: var(--space-6) var(--space-14);
+  background: rgb(var(--accent-rgb) / 0.07);
+  color: var(--text-secondary);
+}
+
+.view-banner svg {
+  color: var(--accent-ink);
+  flex: none;
+}
+
+.view-banner strong {
+  color: var(--text);
+}
+
+/* Something to fix in the repository's setup, like Git LFS files that weren't downloaded. */
+.notice-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  margin: var(--space-8) var(--space-12) 0;
+  padding: var(--space-8) var(--space-8) var(--space-8) var(--space-12);
+  border: 1px solid rgb(var(--notice-rgb) / 0.35);
+  border-radius: var(--radius-lg);
+  background: rgb(var(--notice-rgb) / 0.08);
+  color: var(--notice-text);
+  flex: none;
+}
+
+/* Banners in boxes stack with 8px between them, and the last one keeps 8px from what's
+   below, so its edge doesn't sit on the panels. */
+:is(.notice-banner, .error-banner.inline):not(:has(+ .notice-banner, + .error-banner.inline)) {
+  margin-bottom: var(--space-8);
+}
+
+.notice-banner > svg {
+  flex: none;
+  color: var(--notice);
+}
+
+/* Its words, which take the room the buttons leave. */
+.notice-banner > span {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Its words are trimmed to their capitals (.button-label), in the middle of its height. */
+.notice-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  /* Odd, for its words: see --cap-pixels. */
+  height: 29px;
+  padding: 0 var(--space-10);
+  border: 1px solid rgb(var(--notice-rgb) / 0.5);
+  border-radius: var(--radius-md);
+  background: rgb(var(--notice-rgb) / 0.14);
+  color: var(--warning-strong-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.notice-action:hover:not(:disabled) {
+  background: rgb(var(--notice-rgb) / 0.24);
+}
+
+/* An offer rather than a problem, like releasing locks after a push. */
+.notice-banner.info {
+  border-color: rgb(var(--info-rgb) / 0.35);
+  background: rgb(var(--info-rgb) / 0.08);
+  color: var(--info-text);
+}
+
+.notice-banner.info > svg {
+  color: var(--info);
+}
+
+.notice-banner.info .notice-action {
+  border-color: rgb(var(--info-rgb) / 0.5);
+  background: rgb(var(--info-rgb) / 0.14);
+  color: var(--info-strong-text);
+}
+
+.notice-banner.info .notice-action:hover:not(:disabled) {
+  background: rgb(var(--info-rgb) / 0.24);
+}
+
+/* What arrived since you were last here (SinceBanner): each part goes to its commit. */
+.since-banner .since-link {
+  color: var(--info-strong-text);
+  font-size: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--info-rgb) / 0.45);
+  text-underline-offset: 2px;
+}
+
+.since-banner .since-link:hover:not(:disabled) {
+  text-decoration-color: currentColor;
+}
+
+/* Commit list extras */
+
+.commit-row.drop-target {
+  background: rgb(var(--accent-rgb) / 0.16);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* A commit dragged onto a local branch's label, in the graph or the sidebar (see lib/drag.ts). */
+.ref-pill.drop-target {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.sidebar-item.drop-target {
+  background: rgb(var(--accent-rgb) / 0.16);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* Dragging a label onto a commit, or a commit onto a label (see lib/drag.ts). It's opaque,
+   so a commit's summary reads over the list's text. */
+.drag-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  padding: var(--space-2) var(--space-8);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: linear-gradient(rgb(var(--accent-rgb) / 0.22), rgb(var(--accent-rgb) / 0.22)), var(--bg-raised);
+  color: var(--text);
+  font-size: var(--type-sm);
+  font-weight: 600;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Branch and tag labels in the graph can be dragged onto commits. */
+:is(.refs-cell, .message-labels) .ref-pill.branch,
+:is(.refs-cell, .message-labels) .ref-pill.tag {
+  cursor: grab;
+}
+
+body.dragging-label,
+body.dragging-label *,
+body.dragging-commit,
+body.dragging-commit * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+.avatar.picture {
+  object-fit: cover;
+  background: var(--bg-raised);
+}
+
+.sidebar-counts {
+  display: inline-flex;
+  gap: var(--space-4);
+  margin-left: auto;
+  color: var(--text-faint);
+  font-family: var(--mono);
+  font-size: var(--type-xs);
+  flex: none;
+}
+
+/* Its upstream was rebased elsewhere with its commits. */
+.sidebar-counts.rebased {
+  align-items: center;
+  color: var(--accent-text);
+}
+
+/* Hover preview */
+
+.commit-preview {
+  position: fixed;
+  z-index: 15;
+  width: 360px;
+  padding: var(--space-12) var(--space-14);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  background: var(--bg-raised);
+  box-shadow: 0 12px 32px var(--shadow-strong);
+  pointer-events: none;
+}
+
+/* What the thing under the pointer says (a branch's label, the checks' dot), above the commit. */
+.preview-hint {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-10);
+  padding-bottom: var(--space-10);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  overflow-wrap: anywhere;
+}
+
+.preview-hint > div:first-child {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.preview-summary {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.preview-body {
+  margin-top: var(--space-6);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.preview-refs {
+  margin-top: var(--space-8);
+}
+
+.preview-refs .ref-pills {
+  flex-wrap: wrap;
+  max-width: none;
+}
+
+.preview-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-10);
+  font-size: var(--type-sm);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.preview-meta code {
+  margin-left: auto;
+  color: var(--text-faint);
+  font-family: var(--mono);
+  font-size: var(--type-xs);
+}
+
+.preview-meta .muted {
+  overflow: hidden;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+}
+
+.preview-dates {
+  margin-top: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+}
+
+.preview-files {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--border);
+  font-size: var(--type-sm);
+}
+
+/* Command palette */
+
+.palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  display: flex;
+  justify-content: center;
+  padding-top: 12vh;
+  background: var(--scrim-soft);
+}
+
+.palette {
+  width: min(580px, calc(100% - 32px));
+  max-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-2xl);
+  background: var(--bg-panel);
+  box-shadow: 0 24px 64px var(--shadow-strong);
+  overflow: hidden;
+  align-self: flex-start;
+}
+
+.palette-input {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: 0 var(--space-16);
+  height: 48px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  flex: none;
+}
+
+.palette-input input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-lg);
+}
+
+.palette-list {
+  margin: 0;
+  padding: var(--space-6);
+  list-style: none;
+  overflow-y: auto;
+}
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  height: 34px;
+  padding: 0 var(--space-10);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.palette-item.active {
+  background: var(--bg-selected);
+}
+
+.palette-icon {
+  display: inline-flex;
+  width: 16px;
+  color: var(--text-muted);
+  flex: none;
+}
+
+.palette-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette-group {
+  color: var(--text-faint);
+  font-size: var(--type-sm);
+}
+
+.palette-item kbd {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  font-family: var(--mono);
+  font-size: var(--type-xs);
+  white-space: nowrap;
+}
+
+.palette-empty {
+  padding: var(--space-14) var(--space-10);
+  color: var(--text-muted);
+}
+
+/* Hovering the progress bar during a Git LFS transfer: its speed, and its files. */
+.transfer-panel {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 340px;
+  padding: var(--space-12) var(--space-14);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  background: var(--bg-raised);
+  box-shadow: 0 12px 32px var(--shadow);
+  font-size: var(--type-sm);
+  pointer-events: none;
+}
+
+.transfer-speed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.transfer-speed svg {
+  width: 100%;
+  height: 54px;
+  overflow: visible;
+}
+
+.transfer-speed-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.transfer-speed-figures {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.transfer-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: baseline;
+}
+
+.transfer-row > span:last-child,
+.transfer-recent > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transfer-recent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* A file: its name, then its folder (which gives way first) or its size. */
+.transfer-file {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.transfer-file > .mono {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transfer-file > .muted {
+  flex: 0 1000 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--type-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transfer-size {
+  flex: none;
+  color: var(--text-secondary);
+}

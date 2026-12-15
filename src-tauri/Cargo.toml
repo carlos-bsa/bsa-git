@@ -1,0 +1,96 @@
+[package]
+name = "bsa-git"
+version = "0.1.0"
+description = "Blacksmith Agency's git client, built for WordPress repos in WSL"
+authors = ["Blacksmith Agency"]
+license = "MIT"
+repository = "https://github.com/carlos-bsa/bsa-git"
+edition = "2024"
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "bsa_git_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+base64 = "0.23"
+tauri = { version = "2", features = ["image-png"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+# System notifications, for new commits found by a background fetch.
+tauri-plugin-notification = "2"
+# Installs new versions from the project's GitHub releases.
+tauri-plugin-updater = "2"
+# Remembers where the window was (its display, place, size, maximised), for the next start.
+tauri-plugin-window-state = "2"
+# Talks to GitHub, GitLab, Jira and Linear (the same HTTP client the updater uses).
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Textures the window can't show by itself, made into PNG previews (textures.rs).
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tga", "dds", "exr", "tiff", "hdr"] }
+# Gravatar finds pictures by a SHA-256 hash of the email address.
+sha2 = "0.11"
+# Pure-Rust git implementation: reads history without needing git installed.
+gix = { version = "0.91", default-features = false, features = ["sha1", "blob-diff", "status", "max-performance"] }
+thiserror = "2"
+ts-rs = { version = "12", features = ["no-serde-warnings"] }
+# Notices changes to a repository's files made outside the app, to show them at once.
+notify = "9"
+# Leaves out what .gitignore ignores (build output) when watching: ripgrep's matcher.
+ignore = "0.4"
+# Blender files are often compressed (gzip before Blender 3.0, zstd since): their
+# preview pictures are read from the start of them (textures/blend.rs).
+flate2 = "1"
+ruzstd = "0.9"
+# How much room is left on a disk, before downloading gigabytes of Git LFS files (lfs_count.rs).
+fs4 = "1"
+# Reads a workflow file, to know which of a run's jobs waits for which (github/runs.rs).
+yaml-rust2 = "0.13"
+# One BSA Git at a time: started again (from Explorer's Open in BSA Git, say), it hands its
+# folders to the one running (open_folder.rs).
+tauri-plugin-single-instance = "2.5.5"
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+
+# The Dock icon on macOS, which follows the app's theme (app_icon.rs).
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSImage"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSData"] }
+
+# The taskbar icon on Windows, which follows the app's theme too (app_icon.rs). The version
+# Tauri uses, so the window handle it gives fits (see .github/dependabot.yml).
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_UI_HiDpi", "Win32_UI_WindowsAndMessaging"] }
+
+# Spell checking in text fields on Linux, which WebKitGTK leaves off (spelling.rs). The same
+# version Tauri's webview uses.
+[target.'cfg(target_os = "linux")'.dependencies]
+webkit2gtk = "3"
+
+[lints.rust]
+# The only exceptions, allowed where they are: setting the app's icon on macOS and Windows (app_icon.rs),
+# and the tests keeping this computer's git config away from the app's git (tests/common/mod.rs).
+unsafe_code = "deny"
+
+[lints.clippy]
+# App code reports errors instead of panicking; tests may unwrap.
+unwrap_used = "warn"
+expect_used = "warn"
+
+# The app, and its setup for Windows (setup/), which shares its dependencies and build folder.
+[workspace]
+members = [".", "setup"]

@@ -1,0 +1,350 @@
+/* Confirmation dialog */
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-24);
+  /* A dialog taller than the window (About, in the smallest one) scrolls, from its top. */
+  overflow-y: auto;
+  background: var(--scrim);
+}
+
+.dialog:focus-visible {
+  outline: none;
+}
+
+.dialog {
+  position: relative;
+  /* In the middle when it fits, and from the top when it's taller than the window: centred
+     by the backdrop instead, its top would be out of reach above it. */
+  margin: auto;
+  width: min(480px, 100%);
+  padding: var(--space-20) var(--space-24);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-2xl);
+  background: var(--bg-panel);
+  box-shadow: 0 20px 60px var(--shadow-strong);
+}
+
+.dialog h2 {
+  margin: 0 0 var(--space-10);
+  font-size: var(--type-lg);
+}
+
+/* The close button in the corner (Dialog's `closable`). */
+.dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.dialog p {
+  margin: 0;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.clone-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: var(--space-4) 0 0;
+  padding: var(--space-10) var(--space-12) var(--space-12);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.clone-options legend {
+  padding: 0 var(--space-6);
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dialog .clone-options .hint {
+  margin: calc(var(--space-4) * -1) 0 var(--space-2);
+}
+
+/* Lined up with the checkbox's label. */
+.dialog .clone-options .checkbox-hint {
+  margin-left: var(--space-24);
+}
+
+.clone-options-toggle {
+  align-self: flex-start;
+}
+
+.sign-in-browser {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  margin: var(--space-14) 0 var(--space-4);
+}
+
+.sign-in-browser .hint {
+  margin: 0;
+}
+
+.dialog .hint.warning {
+  color: var(--notice-text);
+}
+
+/* The scopes a site's token needs, two to a line. */
+.token-scopes {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: var(--space-2) var(--space-16);
+  margin: var(--space-6) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.token-scopes code {
+  font-family: var(--mono);
+  font-size: var(--type-xs);
+  color: var(--text-secondary);
+}
+
+.diagnostics-text {
+  max-height: 46vh;
+  margin: var(--space-12) 0 0;
+  padding: var(--space-10) var(--space-12);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.dialog code {
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+  color: var(--accent-text);
+}
+
+.commit-ref {
+  color: var(--text);
+}
+
+.dialog-consequences {
+  margin: var(--space-14) 0 0;
+  padding-left: var(--space-20);
+  color: var(--text-secondary);
+}
+
+.dialog-consequences li + li {
+  margin-top: var(--space-6);
+}
+
+.dialog-consequences .danger {
+  color: var(--danger-text);
+}
+
+.dialog .error-banner {
+  margin-top: var(--space-14);
+}
+
+.dialog-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  margin-top: var(--space-20);
+}
+
+.dialog-buttons .spacer {
+  flex: 1;
+}
+
+.secondary-button,
+.danger-button,
+.danger-outline-button {
+  /* Room for an icon before the label, as every kind of button has. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  /* Odd, for words at --type-base: see --cap-pixels. */
+  height: 33px;
+  padding: 0 var(--space-14);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+.secondary-button {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-raised);
+}
+
+.danger-button {
+  border: none;
+  background: var(--danger-solid);
+  color: var(--on-danger-solid);
+}
+
+.danger-button:hover:not(:disabled) {
+  background: var(--danger-solid-hover);
+}
+
+.secondary-button:disabled,
+.danger-button:disabled {
+  opacity: 0.6;
+}
+
+.details-actions {
+  margin-top: var(--space-16);
+}
+
+.danger-outline-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  /* Odd, as .outline-button is: see --cap-pixels. */
+  height: 29px;
+  padding: 0 var(--space-10);
+  border: 1px solid rgb(var(--danger-rgb) / 0.45);
+  background: transparent;
+  color: var(--danger-strong-text);
+  font-weight: 500;
+}
+
+.danger-outline-button:hover {
+  background: rgb(var(--danger-rgb) / 0.1);
+}
+
+/* A button's text, trimmed to its capital letters, so it sits in the middle of the button,
+   and an icon next to it lines up with the letters, rather than with the font's line box
+   (which has more room below the letters than above, and differs from font to font). It
+   isn't lifted from there: lifting it a little, so words of mostly small letters look
+   centred, became a whole screen pixel or none depending on the text's size and the
+   display's scale, and every time it was a pixel, the words looked high ("Show" at 100%,
+   the menu bar's names at 150%). Its box is as tall as its capitals in whole screen pixels,
+   with them at its bottom, so they're drawn in the middle (see --cap-pixels). It stays on
+   one line and ends in "…" when it doesn't fit. Clipped sideways only: letters like "p"
+   reach below the trimmed box. */
+.button-label {
+  min-width: 0;
+  overflow-x: clip;
+  overflow-y: visible;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+  height: var(--cap-pixels);
+  align-content: unsafe end;
+}
+
+/* A chip's text (a branch name, a state), trimmed like a button's so it sits in the middle
+   of the chip, next to its icon. */
+.chip-text {
+  min-width: 0;
+  overflow-x: clip;
+  overflow-y: visible;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+  height: var(--cap-pixels);
+  align-content: unsafe end;
+}
+
+/* Windows places a chip's letters a little higher than the other systems do: by less than a
+   fifth of a screen pixel, but when their baseline falls halfway between two screen pixels,
+   enough to put them on the upper one (the Beta chip at 150% had 8 pixels above its letters
+   and 10 below). Moved down by a fifth of a screen pixel, they round as they do elsewhere.
+   A fixed ⅔px (one screen pixel at 150%) was too much at 100%: it moved letters that were
+   in the middle a whole pixel down (the pull request number, 4 pixels above and 2 below). */
+:root.windows .chip-text {
+  position: relative;
+  top: calc(var(--device-pixel, 1px) / 5);
+}
+
+.details-actions .outline-button,
+.details-actions .danger-outline-button {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.details-actions svg {
+  flex: none;
+}
+
+/* Dialog forms */
+
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-top: var(--space-14);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  color: var(--text-secondary);
+}
+
+.text-input {
+  height: 34px;
+  padding: 0 var(--space-10);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  outline: none;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-family: var(--mono);
+  font-size: var(--type-base);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.text-input:focus {
+  border-color: var(--accent);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--text-secondary);
+}
+
+.checkbox input {
+  accent-color: var(--accent);
+}
+
+.primary-small-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  /* As tall as .secondary-button, beside it. */
+  height: 33px;
+  padding: 0 var(--space-14);
+  border: none;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--accent-fill), var(--accent-fill-2));
+  color: var(--on-accent-fill);
+  font-weight: 600;
+}
+
+.primary-small-button:disabled {
+  opacity: 0.5;
+}
+
+.dialog .error-banner {
+  white-space: pre-wrap;
+}

@@ -1,0 +1,157 @@
+{
+ "comment_count": 2,
+ "task_count": 6,
+ "type": "pullrequest",
+ "id": 5510,
+ "title": "[Renovate] Update dependency typescript to v7 [NO-CODEOWNERS] (master)",
+ "description": "Updates TypeScript.",
+ "state": "DECLINED",
+ "draft": false,
+ "merge_commit": null,
+ "close_source_branch": false,
+ "closed_by": {
+  "display_name": "Maya Chen",
+  "type": "user",
+  "uuid": "{a249531f-f080-4260-8a01-6be368a7ad86}",
+  "account_id": "712020:ed35c4bf5a1a",
+  "nickname": "Maya Chen",
+  "links": {
+   "avatar": {
+    "href": "https://avatar-management.example/initials/MC-1.png"
+   }
+  }
+ },
+ "author": {
+  "display_name": "studio-renovate-bot",
+  "type": "app_user",
+  "uuid": "{950a53ac-a35b-4017-8cd7-120cf273aeed}",
+  "account_id": "712020:e420e58795be",
+  "nickname": "studio-renovate-bot",
+  "links": {
+   "avatar": {
+    "href": "https://avatar-management.example/initials/s-1.png"
+   }
+  },
+  "kind": "workspace_access_token"
+ },
+ "reason": "",
+ "created_on": "2026-11-07T20:09:01.999521+00:00",
+ "updated_on": "2026-12-08T19:08:59.751699+00:00",
+ "destination": {
+  "branch": {
+   "name": "master"
+  },
+  "commit": {
+   "hash": "fffbda07758e",
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/commit/fffbda07758e"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui/commits/fffbda07758e"
+    }
+   },
+   "type": "commit"
+  },
+  "repository": {
+   "type": "repository",
+   "full_name": "northwind/atlas-ui",
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui"
+    },
+    "avatar": {
+     "href": "https://bytebucket.org/ravatar/{2f0c41aa-1d2e-4b7a-9c55-0a1b2c3d4e5f}?ts=86317"
+    }
+   },
+   "name": "atlas-ui",
+   "uuid": "{2f0c41aa-1d2e-4b7a-9c55-0a1b2c3d4e5f}"
+  }
+ },
+ "source": {
+  "branch": {
+   "name": "issue/renovate-master-typescript-7.n",
+   "links": {}
+  },
+  "commit": {
+   "hash": "cac541495ced",
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/commit/cac541495ced"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui/commits/cac541495ced"
+    }
+   },
+   "type": "commit"
+  },
+  "repository": {
+   "type": "repository",
+   "full_name": "northwind/atlas-ui",
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui"
+    },
+    "avatar": {
+     "href": "https://bytebucket.org/ravatar/{2f0c41aa-1d2e-4b7a-9c55-0a1b2c3d4e5f}?ts=86317"
+    }
+   },
+   "name": "atlas-ui",
+   "uuid": "{2f0c41aa-1d2e-4b7a-9c55-0a1b2c3d4e5f}"
+  }
+ },
+ "links": {
+  "self": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5510"
+  },
+  "html": {
+   "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5510"
+  },
+  "commits": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5510/commits"
+  },
+  "approve": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5510/approve"
+  },
+  "request-changes": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5510/request-changes"
+  },
+  "diff": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/diff/northwind/atlas-ui:cac541495ced%0Dfffbda07758e?from_pullrequest_id=5510&topic=true&exclude_files=8d74170f-e08f-41d8-8d65-ce063fa86348"
+  },
+  "diffstat": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/diffstat/northwind/atlas-ui:cac541495ced%0Dfffbda07758e?from_pullrequest_id=5510&topic=true&exclude_files=8d74170f-e08f-41d8-8d65-ce063fa86348"
+  },
+  "comments": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5510/comments"
+  },
+  "activity": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5510/activity"
+  },
+  "merge": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5510/merge"
+  },
+  "decline": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5510/decline"
+  },
+  "statuses": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5510/statuses"
+  },
+  "mergeability_checks": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5510/mergeability/checks"
+  }
+ },
+ "summary": {
+  "type": "rendered",
+  "raw": "Updates TypeScript.",
+  "markup": "markdown",
+  "html": "<p>Updates TypeScript.</p>"
+ },
+ "queued": false
+}

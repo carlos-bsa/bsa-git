@@ -1,0 +1,121 @@
+/* Right-click menu */
+
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.context-menu {
+  position: fixed;
+  min-width: 220px;
+  padding: var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  box-shadow: 0 10px 30px var(--shadow);
+  outline: none;
+}
+
+/* A menu taller than the window (ContextMenu gives it the height there is): its items scroll. */
+.menu-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  width: 100%;
+  /* Odd, for words at --type-base (see --cap-pixels): its padding alone left it a fraction of
+     a pixel tall, 25.3px without an icon. */
+  min-height: 27px;
+  padding: var(--space-8) var(--space-10);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* With an icon, 32px from its padding: odd too. */
+.menu-item:has(> .menu-icon > svg) {
+  min-height: 33px;
+}
+
+.menu-item:hover:not(:disabled),
+.menu-item.open,
+.menu-item:focus-visible {
+  background: var(--bg-active);
+}
+
+/* On the highlight, an item's shortcut is a step brighter: the faint text it has otherwise
+   reads at 4 to 1 on it in the dark theme, under the 4.5 to 1 small text needs. */
+.menu-item:hover:not(:disabled) :is(.menu-shortcut, .menu-aside),
+.menu-item.open :is(.menu-shortcut, .menu-aside),
+.menu-item:focus-visible :is(.menu-shortcut, .menu-aside) {
+  color: var(--text-muted);
+}
+
+/* A submenu's arrow, on the right. */
+.menu-chevron {
+  display: inline-flex;
+  margin-left: auto;
+  padding-left: var(--space-12);
+  color: var(--text-muted);
+}
+
+.menu-item.danger {
+  color: var(--danger-strong-text);
+}
+
+.menu-icon {
+  display: inline-flex;
+  width: 16px;
+  color: var(--text-muted);
+  flex: none;
+}
+
+.menu-item.danger .menu-icon {
+  color: inherit;
+}
+
+.menu-item:disabled .menu-icon {
+  color: var(--text-faint);
+}
+
+.menu-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.menu-detail {
+  font-size: var(--type-xs);
+  color: var(--text-muted);
+}
+
+.menu-detail .good {
+  color: var(--success-text);
+}
+
+.menu-detail .bad {
+  color: var(--warning-text);
+}
+
+.menu-item:disabled .menu-detail {
+  color: var(--text-faint);
+}
+
+.menu-separator {
+  height: 1px;
+  margin: var(--space-4) var(--space-6);
+  background: var(--border-strong);
+}
+
+.menu-item:disabled {
+  color: var(--text-faint);
+}

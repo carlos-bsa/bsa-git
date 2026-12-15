@@ -1,0 +1,315 @@
+{
+ "comment_count": 14,
+ "task_count": 1,
+ "type": "pullrequest",
+ "id": 5628,
+ "title": "ATLAS-198: Keep options that arrive late",
+ "description": "Keeps the options that arrive after the select is upgraded.",
+ "state": "MERGED",
+ "draft": false,
+ "merge_commit": {
+  "hash": "8209363276a5",
+  "links": {
+   "self": {
+    "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/commit/8209363276a5"
+   },
+   "html": {
+    "href": "https://bitbucket.org/northwind/atlas-ui/commits/8209363276a5"
+   }
+  },
+  "type": "commit"
+ },
+ "close_source_branch": true,
+ "closed_by": {
+  "display_name": "Theo Park",
+  "type": "user",
+  "uuid": "{0c8d85f7-783f-4852-89ed-0a2cd951be9c}",
+  "account_id": "712020:15f2fb20d728",
+  "nickname": "Theo Park",
+  "links": {
+   "avatar": {
+    "href": "https://avatar-management.example/initials/TP-1.png"
+   }
+  }
+ },
+ "author": {
+  "display_name": "Theo Park",
+  "type": "user",
+  "uuid": "{0c8d85f7-783f-4852-89ed-0a2cd951be9c}",
+  "account_id": "712020:15f2fb20d728",
+  "nickname": "Theo Park",
+  "links": {
+   "avatar": {
+    "href": "https://avatar-management.example/initials/TP-1.png"
+   }
+  }
+ },
+ "reason": "",
+ "created_on": "2026-12-02T14:52:10.227343+00:00",
+ "updated_on": "2026-12-05T07:57:32.979567+00:00",
+ "destination": {
+  "branch": {
+   "name": "release/9.12.x"
+  },
+  "commit": {
+   "hash": "54cf269ed943",
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/commit/54cf269ed943"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui/commits/54cf269ed943"
+    }
+   },
+   "type": "commit"
+  },
+  "repository": {
+   "type": "repository",
+   "full_name": "northwind/atlas-ui",
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui"
+    },
+    "avatar": {
+     "href": "https://bytebucket.org/ravatar/{2f0c41aa-1d2e-4b7a-9c55-0a1b2c3d4e5f}?ts=86317"
+    }
+   },
+   "name": "atlas-ui",
+   "uuid": "{2f0c41aa-1d2e-4b7a-9c55-0a1b2c3d4e5f}"
+  }
+ },
+ "source": {
+  "branch": {
+   "name": "issue/release/9.12.x/atlas-ui-select-late-options",
+   "links": {},
+   "sync_strategies": [
+    "merge_commit",
+    "rebase"
+   ]
+  },
+  "commit": {
+   "hash": "fc0cf9f5f611",
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/commit/fc0cf9f5f611"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui/commits/fc0cf9f5f611"
+    }
+   },
+   "type": "commit"
+  },
+  "repository": {
+   "type": "repository",
+   "full_name": "northwind/atlas-ui",
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui"
+    },
+    "avatar": {
+     "href": "https://bytebucket.org/ravatar/{2f0c41aa-1d2e-4b7a-9c55-0a1b2c3d4e5f}?ts=86317"
+    }
+   },
+   "name": "atlas-ui",
+   "uuid": "{2f0c41aa-1d2e-4b7a-9c55-0a1b2c3d4e5f}"
+  }
+ },
+ "reviewers": [
+  {
+   "display_name": "Sam Okafor",
+   "type": "user",
+   "uuid": "{3473e284-bfae-4bde-8647-e745fe7c53fe}",
+   "account_id": "712020:ecd294683765",
+   "nickname": "Sam Okafor",
+   "links": {
+    "avatar": {
+     "href": "https://avatar-management.example/initials/SO-1.png"
+    }
+   }
+  },
+  {
+   "display_name": "Maya Chen",
+   "type": "user",
+   "uuid": "{a249531f-f080-4260-8a01-6be368a7ad86}",
+   "account_id": "712020:ed35c4bf5a1a",
+   "nickname": "Maya Chen",
+   "links": {
+    "avatar": {
+     "href": "https://avatar-management.example/initials/MC-1.png"
+    }
+   }
+  }
+ ],
+ "participants": [
+  {
+   "type": "participant",
+   "user": {
+    "display_name": "studio-core-bot",
+    "type": "app_user",
+    "uuid": "{cd6bd128-b600-442f-8383-792e0ca3bb27}",
+    "account_id": "712020:eaff698a928e",
+    "nickname": "studio-core-bot",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/s-1.png"
+     }
+    },
+    "kind": "project_access_token"
+   },
+   "role": "PARTICIPANT",
+   "approved": false,
+   "state": null,
+   "participated_on": "2026-12-04T11:53:14.242965+00:00"
+  },
+  {
+   "type": "participant",
+   "user": {
+    "display_name": "Maya Chen",
+    "type": "user",
+    "uuid": "{a249531f-f080-4260-8a01-6be368a7ad86}",
+    "account_id": "712020:ed35c4bf5a1a",
+    "nickname": "Maya Chen",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/MC-1.png"
+     }
+    }
+   },
+   "role": "REVIEWER",
+   "approved": false,
+   "state": null,
+   "participated_on": null
+  },
+  {
+   "type": "participant",
+   "user": {
+    "display_name": "Studio Karma",
+    "type": "app_user",
+    "uuid": "{102ce192-9e73-47c4-8c50-d4b4133db7a8}",
+    "account_id": "712020:5c4940da8b64",
+    "nickname": "Studio Karma",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/SK-1.png"
+     }
+    },
+    "kind": "forge_app"
+   },
+   "role": "PARTICIPANT",
+   "approved": false,
+   "state": null,
+   "participated_on": "2026-12-04T14:26:49.373613+00:00"
+  },
+  {
+   "type": "participant",
+   "user": {
+    "display_name": "Lena Ortiz",
+    "type": "user",
+    "uuid": "{e6ef846a-33e6-41a7-80ba-d6ee61adfc05}",
+    "account_id": "712020:9e9f15817740",
+    "nickname": "lena-ortiz",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/LO-1.png"
+     }
+    }
+   },
+   "role": "PARTICIPANT",
+   "approved": true,
+   "state": "approved",
+   "participated_on": "2026-12-03T17:12:23.591126+00:00"
+  },
+  {
+   "type": "participant",
+   "user": {
+    "display_name": "Theo Park",
+    "type": "user",
+    "uuid": "{0c8d85f7-783f-4852-89ed-0a2cd951be9c}",
+    "account_id": "712020:15f2fb20d728",
+    "nickname": "Theo Park",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/TP-1.png"
+     }
+    }
+   },
+   "role": "PARTICIPANT",
+   "approved": false,
+   "state": null,
+   "participated_on": "2026-12-04T14:26:47.450109+00:00"
+  },
+  {
+   "type": "participant",
+   "user": {
+    "display_name": "Sam Okafor",
+    "type": "user",
+    "uuid": "{3473e284-bfae-4bde-8647-e745fe7c53fe}",
+    "account_id": "712020:ecd294683765",
+    "nickname": "Sam Okafor",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/SO-1.png"
+     }
+    }
+   },
+   "role": "REVIEWER",
+   "approved": true,
+   "state": "approved",
+   "participated_on": "2026-12-04T11:40:25.407755+00:00"
+  }
+ ],
+ "links": {
+  "self": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628"
+  },
+  "html": {
+   "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5628"
+  },
+  "commits": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/commits"
+  },
+  "approve": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/approve"
+  },
+  "request-changes": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/request-changes"
+  },
+  "diff": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/diff/northwind/atlas-ui:fc0cf9f5f611%0D54cf269ed943?from_pullrequest_id=5628&topic=true&exclude_files=8d74170f-e08f-41d8-8d65-ce063fa86348"
+  },
+  "diffstat": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/diffstat/northwind/atlas-ui:fc0cf9f5f611%0D54cf269ed943?from_pullrequest_id=5628&topic=true&exclude_files=8d74170f-e08f-41d8-8d65-ce063fa86348"
+  },
+  "comments": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/comments"
+  },
+  "activity": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/activity"
+  },
+  "merge": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/merge"
+  },
+  "decline": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/decline"
+  },
+  "statuses": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/statuses"
+  },
+  "mergeability_checks": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/mergeability/checks"
+  }
+ },
+ "summary": {
+  "type": "rendered",
+  "raw": "Keeps the options that arrive after the select is upgraded.",
+  "markup": "markdown",
+  "html": "<p>Keeps the options that arrive after the select is upgraded.</p>"
+ },
+ "queued": false
+}

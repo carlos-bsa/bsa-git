@@ -1,0 +1,98 @@
+/* Chips: small labels for a state (Open, Approved, Beta, 3 changes…) or a name (a branch).
+   Their sizes and shapes are all here; each one's colours are with its area.
+   - Two heights: small (20px) beside text and in lists, medium (25px) on their own: even
+     for words at --type-xs and odd at --type-sm, so they're in the middle (see --cap-pixels).
+   - States are pills, their words in bold; names are tags (rounded rectangles) in the code
+     font, as GitHub shows them.
+   - The text is trimmed to its letters (<Chip>, or `chip-text`), so it sits in the middle
+     whatever the font's spacing above and below. */
+.about-beta,
+.site-chip,
+.mentioned-issue-status,
+.request-review,
+.recent-chip,
+.team-branch-chip,
+.prune-tag,
+.edit-tag,
+.wsl-chip,
+.request-state,
+.request-ref,
+.name-chip,
+.head-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Small. */
+.about-beta,
+.site-chip,
+.mentioned-issue-status,
+.request-review,
+.recent-chip,
+.team-branch-chip,
+.prune-tag,
+.edit-tag,
+.wsl-chip {
+  height: 20px;
+  padding: 0 var(--space-8);
+  font-size: var(--type-xs);
+}
+
+/* Medium: with room before an icon, or after a remove button. */
+.request-state,
+.request-ref,
+.name-chip,
+.head-chip {
+  gap: var(--space-6);
+  height: 25px;
+  padding: 0 var(--space-10);
+  font-size: var(--type-sm);
+}
+
+.request-state,
+.head-chip {
+  padding-left: var(--space-8);
+}
+
+.name-chip {
+  padding: 0 var(--space-4) 0 var(--space-10);
+}
+
+/* States. */
+.about-beta,
+.site-chip,
+.mentioned-issue-status,
+.request-review,
+.recent-chip,
+.wsl-chip,
+.request-state {
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+}
+
+/* Names. */
+.team-branch-chip,
+.request-ref,
+.name-chip,
+.head-chip {
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+.team-branch-chip {
+  border-radius: var(--radius-sm);
+}
+
+.request-ref,
+.name-chip,
+.head-chip {
+  border-radius: var(--radius-md);
+}
+
+/* Ahead and behind, apart. */
+.recent-chip.sync .chip-text span + span {
+  margin-left: var(--space-4);
+}

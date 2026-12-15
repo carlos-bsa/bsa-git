@@ -1,0 +1,164 @@
+/* Something loading: the logo with light running up its lines (components/Loader). */
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-28);
+  height: 100%;
+  min-height: 0;
+  padding: var(--space-24);
+  /* Only after a moment, so a quick load doesn't flash. */
+  animation: loader-in 0.3s ease 0.15s both;
+}
+
+@keyframes loader-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.loader svg {
+  flex: none;
+}
+
+/* The lines, quieter, with the light running up them. */
+.loader-lane {
+  opacity: 0.5;
+}
+
+.loader-flow {
+  stroke-dasharray: 0.22 1.2;
+  stroke-dashoffset: 0.22;
+  animation: loader-flow 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes loader-flow {
+  0% {
+    stroke-dashoffset: 0.22;
+  }
+
+  70%,
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+
+/* The merge glows as the light arrives. */
+.loader-glow {
+  fill: #8f6bff; /* where the logo's branch joins (Icons.tsx) */
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: loader-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes loader-glow {
+  0%,
+  30% {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  55% {
+    opacity: 0.35;
+    transform: scale(1.35);
+  }
+
+  85%,
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+.loader-merge {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: loader-beat 2.4s ease-in-out infinite;
+}
+
+@keyframes loader-beat {
+  0%,
+  35% {
+    transform: scale(1);
+  }
+
+  52% {
+    transform: scale(1.12);
+  }
+
+  70%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+.loader-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-10);
+  max-width: min(560px, 100%);
+  text-align: center;
+}
+
+.loader-title {
+  color: var(--text);
+  font-size: var(--type-lg);
+  font-weight: 600;
+  text-box: trim-both cap alphabetic;
+}
+
+/* Clipped sideways only: trimmed to the capitals, letters like "j" reach below its box. */
+.loader-detail {
+  max-width: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+}
+
+/* In a panel or a dialog: smaller, closer together. */
+.loader.small {
+  gap: var(--space-16);
+  padding: var(--space-20) var(--space-16);
+}
+
+.loader.small .loader-title {
+  font-size: var(--type-base);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* In a line, like a preview's: the logo beside the words. */
+.loader.inline {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: var(--space-10);
+  height: auto;
+  padding: 0;
+}
+
+.loader.inline .loader-title {
+  color: var(--text-muted);
+  font-size: var(--type-base);
+  font-weight: 400;
+}
+
+/* With less motion asked for, the logo stays as it is, in full colour. */
+@media (prefers-reduced-motion: reduce) {
+  .loader-lane {
+    opacity: 1;
+  }
+
+  .loader-flow,
+  .loader-glow {
+    display: none;
+  }
+}

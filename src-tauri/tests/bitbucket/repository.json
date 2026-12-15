@@ -1,0 +1,88 @@
+{
+ "type": "repository",
+ "full_name": "northwind/atlas-ui",
+ "links": {
+  "self": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui"
+  },
+  "html": {
+   "href": "https://bitbucket.org/northwind/atlas-ui"
+  },
+  "avatar": {
+   "href": "https://bytebucket.org/ravatar/{2f0c41aa-1d2e-4b7a-9c55-0a1b2c3d4e5f}?ts=86317"
+  },
+  "pullrequests": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests"
+  },
+  "commits": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/commits"
+  },
+  "forks": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/forks"
+  },
+  "watchers": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/watchers"
+  },
+  "branches": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/refs/branches"
+  },
+  "tags": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/refs/tags"
+  },
+  "downloads": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/downloads"
+  },
+  "source": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/src"
+  },
+  "clone": [
+   {
+    "name": "https",
+    "href": "https://bitbucket.org/northwind/atlas-ui.git"
+   },
+   {
+    "name": "ssh",
+    "href": "git@ssh.bitbucket.org:northwind/atlas-ui.git"
+   }
+  ],
+  "hooks": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/hooks"
+  }
+ },
+ "name": "atlas-ui",
+ "slug": "atlas-ui",
+ "description": "The studio's interface library.",
+ "scm": "git",
+ "website": "http://docs.northwind.com/atlas-ui/latest/",
+ "workspace": {
+  "type": "workspace",
+  "uuid": "{02b941e3-cfaa-40f9-9a58-cec53e20bdc3}",
+  "name": "northwind",
+  "slug": "northwind",
+  "links": {
+   "avatar": {
+    "href": "https://bitbucket.org/workspaces/northwind/avatar/?ts=1760749566"
+   },
+   "html": {
+    "href": "https://bitbucket.org/northwind/"
+   },
+   "self": {
+    "href": "https://api.bitbucket.org/2.0/workspaces/northwind"
+   }
+  }
+ },
+ "is_private": false,
+ "fork_policy": "allow_forks",
+ "created_on": "2011-10-20T03:33:16.840807+00:00",
+ "updated_on": "2026-12-08T19:40:47.050162+00:00",
+ "size": 179174382,
+ "language": "javascript",
+ "uuid": "{2f0c41aa-1d2e-4b7a-9c55-0a1b2c3d4e5f}",
+ "mainbranch": {
+  "name": "master",
+  "type": "branch"
+ },
+ "enforced_signed_commits": false,
+ "has_issues": false,
+ "has_wiki": false
+}

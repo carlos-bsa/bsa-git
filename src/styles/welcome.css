@@ -1,0 +1,459 @@
+/* Welcome screen */
+
+.welcome {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-32);
+  background:
+    radial-gradient(circle at 20% 15%, rgb(var(--pink-rgb) / 0.09), transparent 40%),
+    /* Colours from the logo: pink, amber and blue. */
+    radial-gradient(circle at 80% 20%, rgb(var(--warning-rgb) / 0.07), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgb(var(--accent-rgb) / 0.1), transparent 45%),
+    var(--bg);
+}
+
+.welcome-card {
+  width: min(520px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-14);
+  text-align: center;
+}
+
+.welcome-card h1 {
+  margin: var(--space-4) 0 0;
+  font-size: var(--type-4xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  margin: 0 0 var(--space-12);
+  color: var(--text-muted);
+  font-size: var(--type-md);
+}
+
+.welcome-card .error-banner {
+  width: 100%;
+  text-align: left;
+}
+
+.recent {
+  width: 100%;
+  margin-top: var(--space-20);
+  text-align: left;
+}
+
+.recent h2 {
+  margin: 0 0 var(--space-6);
+  padding: 0 var(--space-10);
+  color: var(--text-faint);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.recent ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  border-radius: var(--radius-lg);
+}
+
+.recent li:hover {
+  background: var(--bg-panel);
+}
+
+.recent-item {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-8) var(--space-10);
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+
+.recent-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.recent-name {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.recent-path {
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The app icon on the start screen, lifted off the page a little. */
+.logo-tile {
+  filter: drop-shadow(0 8px 18px rgb(0 0 0 / 0.28)); /* the logo's own shadow, in both themes */
+}
+
+/* Who you're signed in as on GitHub and GitLab: a chip each. */
+.account-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8);
+}
+
+.dialog .account-chips {
+  justify-content: flex-start;
+}
+
+.account-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  /* Odd, for words at --type-base: see --cap-pixels. */
+  height: 31px;
+  padding: 0 var(--space-12) 0 var(--space-12);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--type-base);
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Centre the letters themselves, not the font's line box (as the avatars do). */
+.account-chip > span:not(.avatar) {
+  text-box: trim-both cap alphabetic;
+  height: var(--cap-pixels);
+  align-content: unsafe end;
+}
+
+.account-chip > svg {
+  flex: none;
+  display: block;
+}
+
+.account-chip > .avatar {
+  flex: none;
+}
+
+/* Your own picture, when the site has one. */
+.account-picture {
+  flex: none;
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--bg-active);
+}
+
+.account-chip.on {
+  padding-left: var(--space-6);
+  border-style: solid;
+  border-color: var(--border);
+  background: var(--bg-raised);
+  color: var(--text);
+}
+
+.account-chip.rejected {
+  border-color: rgb(var(--warning-rgb) / 0.6);
+  color: var(--warning-text);
+}
+
+.account-chip:hover:not(:disabled) {
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+.account-chip:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.account-login {
+  color: var(--text-muted);
+}
+
+/* Your repositories, in the clone dialog: a search field, the matches in a list over the
+   window below it. */
+.your-repos {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.your-repos-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 34px;
+  padding: 0 var(--space-4) 0 var(--space-12);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  color: var(--text-muted);
+}
+
+.your-repos-field:focus-within {
+  border-color: var(--accent);
+}
+
+.your-repos-field input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-base);
+}
+
+.your-repos-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.your-repos-toggle:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.your-repos-field.open .your-repos-toggle svg {
+  transform: rotate(180deg);
+}
+
+.your-repos-menu {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 300px;
+  margin: 0;
+  padding: var(--space-4);
+  overflow-y: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  background: var(--bg-raised);
+  box-shadow: 0 14px 40px var(--shadow-strong);
+  list-style: none;
+  animation: your-repos-open 0.14s ease-out;
+}
+
+@keyframes your-repos-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.your-repos-note {
+  padding: var(--space-14) var(--space-10);
+  color: var(--text-muted);
+  font-size: var(--type-base);
+  font-weight: 400;
+}
+
+.your-repo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-8) var(--space-10);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.your-repo.active {
+  background: var(--bg-hover);
+}
+
+.your-repo.picked {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.your-repo-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.your-repo-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--type-base);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.your-repo-name > svg {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.your-repo-owner {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+
+.your-repo-forge {
+  flex: none;
+  padding: 1px var(--space-6);
+  border-radius: var(--radius-pill);
+  background: var(--bg-active);
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+  font-weight: 500;
+}
+
+/* The account a repository is listed for, with its picture. */
+.your-repo-account {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.your-repo-account img,
+.your-repo-account .avatar {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.your-repo-desc {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.your-repo-when {
+  flex: none;
+  color: var(--text-faint);
+  font-size: var(--type-sm);
+  font-weight: 400;
+}
+
+.clone-sign-in {
+  gap: var(--space-8);
+}
+
+/* When git isn't installed: the first thing on the start screen. */
+.git-needed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: 100%;
+  margin: var(--space-4) 0 var(--space-14);
+  padding: var(--space-20) var(--space-24);
+  border: 1px solid rgb(var(--notice-rgb) / 0.4);
+  border-radius: var(--radius-2xl);
+  background: rgb(var(--notice-rgb) / 0.08);
+  text-align: left;
+}
+
+.git-needed-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  font-size: var(--type-lg);
+}
+
+.git-needed-head svg {
+  flex: none;
+  color: var(--notice);
+}
+
+.git-needed p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.git-needed-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-4);
+}
+
+.git-needed-buttons .secondary-button,
+.git-needed-banner .notice-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* git is there, but old. */
+.git-old {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--type-base);
+}
+
+.git-needed-banner .primary-small-button {
+  flex: none;
+}
+
+/* A folder that isn't a repository yet (opened from Explorer): what it is, and a button to make it one. */
+.welcome-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+/* The language in use, under the start screen's buttons: quiet until it's pointed at, for
+   someone who can't read the language it's in to find the choice without going to Settings. */
+.outline-button.language-button {
+  border-color: transparent;
+  color: var(--text-muted);
+}
+
+.outline-button.language-button:hover,
+.outline-button.language-button[aria-expanded="true"] {
+  border-color: var(--border-strong);
+  color: var(--text);
+}

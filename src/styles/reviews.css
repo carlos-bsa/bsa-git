@@ -1,0 +1,217 @@
+/* Reviewing and commenting in the app */
+.review-box,
+.comment-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-top: var(--space-10);
+}
+
+.review-box textarea,
+.comment-box textarea,
+textarea.request-body.short {
+  width: 100%;
+  min-height: 64px;
+  resize: vertical;
+}
+
+.review-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.review-buttons .spacer {
+  flex: 1;
+}
+
+.review-changes .button-label {
+  color: var(--danger-text);
+}
+
+.review-error {
+  margin: 0;
+  color: var(--danger-text);
+  font-size: var(--type-sm);
+}
+
+/* The conversation: each comment beside its author's picture, replies indented under it. */
+.request-conversation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.request-comment-body {
+  position: relative;
+  padding-left: var(--space-40);
+}
+
+/* Beside the head's line (20px): its middle on the line's. */
+.request-comment-avatar {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  display: inline-flex;
+}
+
+.request-comment.reply {
+  margin: calc(var(--space-8) * -1) 0 0 var(--space-40);
+  padding: var(--space-12) var(--space-14);
+  border-radius: var(--radius-xl);
+  background: var(--sunken);
+}
+
+.request-comment.reply .request-comment-body {
+  padding-left: var(--space-32);
+}
+
+.request-comment.reply .request-comment-avatar {
+  top: -1px;
+}
+
+/* Name, tags and time, each trimmed to its letters and centred on one 20px line. */
+.request-comment-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-6) var(--space-8);
+  min-height: 20px;
+  font-size: var(--type-base);
+}
+
+.request-comment-head strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.request-review {
+  background: rgb(var(--overlay-rgb) / 0.12);
+  color: var(--text-secondary);
+}
+
+.request-review.approved {
+  background: rgb(var(--success-rgb) / 0.16);
+  color: var(--success-text);
+}
+
+.request-review.changesRequested {
+  background: rgb(var(--danger-rgb) / 0.14);
+  color: var(--danger-text);
+}
+
+.request-comment-where {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  max-width: 260px;
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-md);
+  background: rgb(var(--overlay-rgb) / 0.12);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+}
+
+.request-comment-when {
+  color: var(--text-muted);
+}
+
+.request-comment-text {
+  margin-top: var(--space-4);
+}
+
+/* The lines a comment is about. */
+.request-hunk {
+  margin: var(--space-8) 0 var(--space-6);
+  padding: var(--space-8) var(--space-10);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.request-hunk .added {
+  color: var(--added);
+}
+
+.request-hunk .removed {
+  color: var(--removed);
+}
+
+.request-reply {
+  margin: var(--space-6) 0 0 var(--space-40);
+  font-size: var(--type-sm);
+}
+
+.request-comment.reply .request-reply {
+  margin-left: var(--space-32);
+}
+
+.request-section > .comment-box {
+  margin-top: var(--space-24);
+}
+
+/* A pull request's review threads in its files' changes: each a card with a line down its
+   start, its comments and a way to reply. */
+.review-threads {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.review-thread {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-14) var(--space-16);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+}
+
+.review-thread .request-conversation {
+  align-self: stretch;
+}
+
+.review-thread .comment-box {
+  align-self: stretch;
+}
+
+/* The threads on lines the changes don't show, above them. */
+.review-elsewhere {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  max-width: 720px;
+  padding: var(--space-16) var(--space-16) var(--space-8);
+  font-family: var(--font);
+}
+
+.review-elsewhere h3 {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  font-weight: 600;
+}
+
+/* How many comments a file has on its lines, in a pull request's list of files. */
+.file-comments {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex: none;
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+}
+

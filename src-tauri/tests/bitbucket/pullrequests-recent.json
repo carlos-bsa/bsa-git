@@ -1,0 +1,69 @@
+{
+  "values": [
+    {
+      "id": 5624,
+      "title": "[Renovate] Update dependency com.northwind.plugins:jquery to v4.1.0.1 (release/10.2.x)",
+      "state": "OPEN",
+      "draft": false,
+      "merge_commit": null,
+      "author": {
+        "display_name": "studio-renovate-bot",
+        "nickname": "studio-renovate-bot"
+      },
+      "created_on": "2026-11-29T11:48:16.277207+00:00",
+      "updated_on": "2026-12-08T19:41:02.520115+00:00"
+    },
+    {
+      "id": 5620,
+      "title": "[Renovate] Update patches (maven) to v9.0.12 (master)",
+      "state": "OPEN",
+      "draft": false,
+      "merge_commit": null,
+      "author": {
+        "display_name": "studio-renovate-bot",
+        "nickname": "studio-renovate-bot"
+      },
+      "created_on": "2026-11-28T05:48:22.191711+00:00",
+      "updated_on": "2026-12-08T19:40:47.602376+00:00"
+    },
+    {
+      "id": 5493,
+      "title": "[Renovate] Update patches [NO-CODEOWNERS] (release/10.2.x) (patch)",
+      "state": "OPEN",
+      "draft": false,
+      "merge_commit": null,
+      "author": {
+        "display_name": "studio-renovate-bot",
+        "nickname": "studio-renovate-bot"
+      },
+      "created_on": "2026-11-07T01:16:42.039732+00:00",
+      "updated_on": "2026-12-08T19:32:44.065618+00:00"
+    },
+    {
+      "id": 5513,
+      "title": "[Renovate] Update dependency yargs-parser to v22 [NO-CODEOWNERS] (master)",
+      "state": "OPEN",
+      "draft": false,
+      "merge_commit": null,
+      "author": {
+        "display_name": "studio-renovate-bot",
+        "nickname": "studio-renovate-bot"
+      },
+      "created_on": "2026-11-07T20:09:56.070962+00:00",
+      "updated_on": "2026-12-08T19:09:00.535824+00:00"
+    },
+    {
+      "id": 5510,
+      "title": "[Renovate] Update dependency typescript to v7 [NO-CODEOWNERS] (master)",
+      "state": "DECLINED",
+      "draft": false,
+      "merge_commit": null,
+      "author": {
+        "display_name": "studio-renovate-bot",
+        "nickname": "studio-renovate-bot"
+      },
+      "created_on": "2026-11-07T20:09:01.999521+00:00",
+      "updated_on": "2026-12-08T19:08:59.751699+00:00"
+    }
+  ]
+}

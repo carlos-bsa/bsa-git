@@ -1,0 +1,141 @@
+/* How to merge, in the merge dialog. */
+.merge-methods {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: var(--space-12) 0;
+}
+
+.merge-method {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-8);
+  padding: var(--space-8) var(--space-10);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+}
+
+.merge-method.selected {
+  border-color: var(--accent);
+}
+
+.merge-method input {
+  grid-row: span 2;
+  margin: var(--space-2) 0 0;
+  accent-color: var(--accent);
+}
+
+.merge-method-label {
+  font-weight: 600;
+}
+
+.merge-method-hint {
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+/* A branch's remote branch is gone: which of the remote's it goes with instead. */
+.upstream-choices {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.upstream-choice-tag {
+  margin-left: var(--space-8);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-pill);
+  background: rgb(var(--accent-rgb) / 0.14);
+  color: var(--accent-text);
+  font-size: var(--type-xs);
+  font-weight: 600;
+}
+
+.upstream-rename {
+  align-items: flex-start;
+  line-height: 1.45;
+}
+
+.upstream-rename input {
+  margin-top: var(--space-2);
+}
+
+.upstream-rename strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.dialog-note-line.warning {
+  color: var(--warning-text);
+}
+
+/* What a patch holds, in the apply dialog. */
+.patch-commits,
+.patch-files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-10);
+  padding: 0;
+  list-style: none;
+}
+
+.patch-commits li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.patch-commit-summary {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.patch-files {
+  padding: var(--space-8) var(--space-10);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  font-size: var(--type-sm);
+}
+
+.patch-files li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.patch-file {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.patch-files .added {
+  color: var(--added);
+}
+
+.patch-files .removed {
+  color: var(--removed);
+}
+
+.request-owners {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.request-owners-label {
+  font-size: var(--type-sm);
+  color: var(--text-muted);
+}
+
+.request-owner-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-14);
+}

@@ -1,0 +1,669 @@
+/* Sidebar */
+
+.sidebar {
+  container: sidebar / inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-right: 1px solid var(--border);
+  background: var(--bg-panel);
+  flex: none;
+}
+
+/* The filter, and the button for what the sidebar shows. */
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-10) var(--space-6) var(--space-10) var(--space-10);
+  flex: none;
+}
+
+.sidebar-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--space-8);
+  height: 28px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text-faint);
+}
+
+.sidebar-filter:focus-within {
+  border-color: var(--accent);
+}
+
+.sidebar-filter input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-sm);
+}
+
+.sidebar-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 var(--space-6) var(--space-12);
+}
+
+.sidebar-section + .sidebar-section {
+  margin-top: var(--space-6);
+}
+
+.sidebar-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  width: 100%;
+  height: 26px;
+  padding: 0 var(--space-6);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-faint);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sidebar-heading:hover {
+  color: var(--text-secondary);
+}
+
+.sidebar-heading .collapsed,
+.sidebar-folder .collapsed {
+  transform: rotate(-90deg);
+}
+
+/* A section's name, trimmed to its capitals so it sits in the middle (see .button-label). */
+.sidebar-heading > span:not(.sidebar-count) {
+  text-box: trim-both cap alphabetic;
+  height: var(--cap-pixels);
+  align-content: unsafe end;
+}
+
+.sidebar-count {
+  margin-left: auto;
+  color: var(--text-faint);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.sidebar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  width: 100%;
+  /* Odd, for its words: see --cap-pixels. */
+  height: 27px;
+  padding: 0 var(--space-8) 0 var(--space-24);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.sidebar-item:hover {
+  background: var(--bg-raised);
+  color: var(--text);
+}
+
+.sidebar-item.selected {
+  background: var(--bg-selected);
+  color: var(--text);
+}
+
+.sidebar-item.current {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.sidebar-icon {
+  display: inline-flex;
+  color: var(--text-faint);
+  flex: none;
+}
+
+.sidebar-item.current .sidebar-icon {
+  color: var(--accent-ink);
+}
+
+.sidebar-name {
+  min-width: 0;
+  /* Trimmed to its capitals, so it sits in the middle (see .button-label), and clipped sideways
+     only: the tails of letters like "p" reach below the trimmed box. */
+  overflow-x: clip;
+  overflow-y: visible;
+  text-box: trim-both cap alphabetic;
+  height: var(--cap-pixels);
+  align-content: unsafe end;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Pull requests and issues: the number at the end, the checks' colour on the icon. */
+.sidebar-request-number {
+  margin-left: auto;
+  padding-left: var(--space-6);
+  color: var(--text-faint);
+  font-size: var(--type-xs);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.sidebar-request.draft .sidebar-name {
+  color: var(--text-faint);
+}
+
+.sidebar-request-state.success {
+  color: var(--success);
+}
+
+.sidebar-request-state.failure {
+  color: var(--danger);
+}
+
+.sidebar-request-state.pending {
+  color: var(--warning);
+}
+
+.sidebar-empty {
+  padding: var(--space-2) var(--space-8) var(--space-4) var(--space-24);
+  color: var(--text-faint);
+  font-size: var(--type-sm);
+  line-height: 16px;
+}
+
+/* Menus */
+
+.menu-label {
+  flex: 1;
+  min-width: 0;
+  /* Trimmed to its capitals, so it sits in the middle (see .button-label), and clipped sideways
+     only: the tails of letters like "p" reach below the trimmed box. */
+  overflow-x: clip;
+  overflow-y: visible;
+  text-box: trim-both cap alphabetic;
+  height: var(--cap-pixels);
+  align-content: unsafe end;
+  text-overflow: ellipsis;
+}
+
+.menu-shortcut,
+.menu-aside {
+  margin-left: var(--space-16);
+  color: var(--text-faint);
+  font-size: var(--type-sm);
+  white-space: nowrap;
+}
+
+/* Buttons in messages and panels */
+
+/* Its words trimmed to their capitals, in the middle of a height they can be centred in. */
+.toast-button {
+  display: inline-flex;
+  align-items: center;
+  height: 25px;
+  margin-left: var(--space-6);
+  padding: 0 var(--space-10);
+  border: 1px solid rgb(var(--success-rgb) / 0.4);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--success-strong-text);
+  font-weight: 600;
+}
+
+.toast-button:hover {
+  background: rgb(var(--success-rgb) / 0.12);
+}
+
+.error-action {
+  flex: none;
+  margin-left: var(--space-8);
+  padding: var(--space-4) var(--space-10);
+  border: 1px solid rgb(var(--danger-rgb) / 0.5);
+  border-radius: var(--radius-md);
+  background: rgb(var(--danger-rgb) / 0.15);
+  color: var(--danger-bright-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.error-action:hover:not(:disabled) {
+  background: rgb(var(--danger-rgb) / 0.25);
+}
+
+.dialog .error-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.dialog .error-banner span {
+  flex: 1;
+}
+
+.details-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.outline-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  /* Odd, for words at --type-sm: see --cap-pixels. */
+  height: 29px;
+  padding: 0 var(--space-10);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.outline-button:hover {
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+.link-button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--accent-ink);
+  font-size: var(--type-sm);
+  font-weight: 500;
+}
+
+.link-button:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.link-button:disabled {
+  color: var(--text-faint);
+}
+
+.files h3 .spacer {
+  flex: 1;
+}
+
+.file {
+  position: relative;
+}
+
+.file-action {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  flex: none;
+}
+
+.file:hover .file-action,
+.file-action:focus-visible {
+  display: inline-flex;
+}
+
+.file-action:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* A branch built on another unmerged branch: "on feat/api". It gives way before the
+   branch's name does, so the name is never squeezed out. */
+.sidebar-stack {
+  flex: 0 1000 auto;
+  min-width: 0;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-faint);
+  font-size: var(--type-xs);
+}
+
+.sidebar-stack.moved {
+  color: var(--warning-text);
+}
+
+/* Branch rows and folders start with a chevron's width (see rowIndent). */
+.sidebar-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  flex: none;
+  color: var(--text-faint);
+}
+
+.sidebar-group-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+/* A branch only on this computer. */
+.sidebar-local {
+  display: inline-flex;
+  margin-left: auto;
+  color: var(--text-faint);
+  flex: none;
+}
+
+.sidebar-local + .pr-badge,
+.sidebar-local + .sidebar-counts {
+  margin-left: var(--space-4);
+}
+
+.sidebar-local + .sidebar-eye {
+  margin-left: 0;
+}
+
+.sidebar-item:hover .sidebar-local + .sidebar-eye,
+.sidebar-item:focus-within .sidebar-local + .sidebar-eye {
+  margin-left: var(--space-4);
+}
+
+.sidebar-divider {
+  height: 1px;
+  margin: var(--space-4) var(--space-8);
+  background: var(--border);
+}
+
+/* The checked-out branch is always marked, not only when it's selected. */
+.sidebar-item.current {
+  background: rgb(var(--accent-rgb) / 0.1);
+}
+
+/* On the checked-out branch's tint, the faintest grey is too faint. */
+.sidebar-item.current .sidebar-counts {
+  color: var(--text-muted);
+}
+
+.sidebar-item.current.selected {
+  background: rgb(var(--accent-rgb) / 0.16);
+}
+
+/* "on feat/…" needs room beside a name: in a narrow sidebar it's left to the hover. */
+@container sidebar (width < 300px) {
+  .sidebar-stack {
+    display: none;
+  }
+}
+
+/* In a narrow window, the sidebar is a strip of icons (SidebarStrip), one for each of its
+   sections, and opens over the commit list from them. */
+.sidebar-strip {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  width: 48px;
+  padding-top: var(--space-10);
+  border-right: 1px solid var(--border);
+  background: var(--bg-panel);
+}
+
+.sidebar-strip-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.sidebar-strip-button:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.sidebar-strip-button.open {
+  background: var(--bg-selected);
+  color: var(--text);
+}
+
+/* Each icon's name, for screen readers (and the tooltip shows it). */
+.sidebar-strip-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* How many there are, where it's worth noticing (stashes kept, files locked): on the icon's
+   corner, made as the toolbar's counts are (repository.css), so the digits sit in its middle. */
+.sidebar-strip-count {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--accent-fill);
+  color: var(--on-accent-fill);
+  font-size: var(--type-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.sidebar-strip-count > span {
+  display: block;
+  text-box: trim-both cap alphabetic;
+  height: var(--cap-pixels);
+  align-content: unsafe end;
+}
+
+/* The whole sidebar, over the commit list beside the strip, until a click outside or Esc. */
+.sidebar-over {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 48px;
+  z-index: 8;
+  display: flex;
+  border-right: 1px solid var(--border-strong);
+  box-shadow: 18px 0 40px var(--shadow-strong);
+  animation: sidebar-over-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes sidebar-over-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-over {
+    animation: none;
+  }
+}
+
+/* What a search of everything found, by kind, in the sidebar's place (SearchResults). */
+.search-results-frame {
+  border-right: 1px solid var(--border);
+}
+
+.search-results {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  background: var(--bg-panel);
+}
+
+.search-results-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-8) var(--space-6) var(--space-14);
+  border-bottom: 1px solid var(--border);
+}
+
+.search-results-total {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-results-groups {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: var(--space-12);
+}
+
+.search-results-group {
+  padding: var(--space-6) 0;
+}
+
+.search-results-group + .search-results-group {
+  border-top: 1px solid var(--border);
+}
+
+.search-results-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: 26px;
+  margin: 0;
+  padding: 0 var(--space-8) 0 var(--space-14);
+  color: var(--text-faint);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.search-results-count {
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.search-results-all {
+  display: inline-flex;
+  align-items: center;
+  /* Odd, for words at --type-sm (see --cap-pixels). */
+  height: 21px;
+  margin-left: auto;
+  padding: 0 var(--space-6);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--accent-text);
+  font: inherit;
+  font-size: var(--type-sm);
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.search-results-all:hover {
+  background: var(--bg-hover);
+}
+
+.search-result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  /* Odd, for words at --type-sm (see --cap-pixels). */
+  height: 29px;
+  padding: 0 var(--space-12) 0 var(--space-14);
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-result:hover {
+  background: var(--bg-hover);
+}
+
+.search-result-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--text-muted);
+}
+
+/* Trimmed to its capitals (.button-label), and clipped sideways only: "p" and "g" reach below. */
+.search-result-text {
+  flex: 1;
+  min-width: 0;
+  overflow-x: clip;
+  overflow-y: visible;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-result-meta {
+  flex: none;
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+  white-space: nowrap;
+}
+
+.search-result-text .search-result-meta {
+  margin-left: var(--space-4);
+}
+
+.search-result mark {
+  border-radius: var(--radius-xs);
+  background: rgb(var(--accent-rgb) / 0.28);
+  color: inherit;
+}
+
+.search-results-none {
+  margin: 0;
+  padding: var(--space-10) var(--space-14);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}

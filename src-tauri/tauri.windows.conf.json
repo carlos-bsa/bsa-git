@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "windows": [
+      {
+        "title": "BSA Git",
+        "visible": false,
+        "width": 1280,
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 560,
+        "theme": "Dark",
+        "backgroundColor": "#14161b",
+        "decorations": false,
+        "shadow": true
+      }
+    ]
+  },
+  "bundle": {
+    "targets": [
+      "nsis"
+    ],
+    "windows": {
+      "nsis": {
+        "installerHooks": "windows/hooks.nsh"
+      }
+    },
+    "resources": {
+      "../agent/target/x86_64-unknown-linux-musl/release/bsa-git-agent": "bsa-git-agent"
+    }
+  }
+}

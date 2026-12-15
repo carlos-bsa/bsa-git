@@ -1,0 +1,171 @@
+/* Why a file is ignored: an introduction in three steps, then the rule that leaves it out. */
+/* Roomy: the explanation, the steps and the buttons each get space of their own. */
+.dialog.ignore-window {
+  width: min(640px, 100%);
+  padding: var(--space-28) var(--space-28) var(--space-24);
+}
+
+.ignore-window h2 {
+  margin-bottom: var(--space-14);
+  font-size: var(--type-xl);
+}
+
+.dialog .ignore-lead {
+  margin: 0 0 var(--space-28);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.ignore-lead strong {
+  color: var(--text);
+}
+
+.ignore-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-14);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ignore-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-20) var(--space-20) var(--space-20);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--bg);
+  font-size: var(--type-base);
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.ignore-steps strong {
+  color: var(--text);
+  font-size: var(--type-base);
+}
+
+.ignore-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-bottom: var(--space-6);
+  border-radius: 50%;
+  font-size: var(--type-sm);
+  font-weight: 700;
+}
+
+/* Blue, pink and green, as in the logo; tints that suit either theme. */
+.ignore-steps li:nth-child(1) .ignore-step-number {
+  background: rgb(var(--accent-rgb) / 0.18);
+  color: var(--accent-text);
+}
+
+.ignore-steps li:nth-child(2) .ignore-step-number {
+  background: rgb(var(--pink-rgb) / 0.18);
+  color: rgb(var(--pink-rgb));
+}
+
+.ignore-steps li:nth-child(3) .ignore-step-number {
+  background: rgb(var(--success-rgb) / 0.18);
+  color: var(--success-text);
+}
+
+.ignore-skip {
+  font-size: var(--type-base);
+  color: var(--text-secondary);
+}
+
+.ignore-window .dialog-buttons {
+  margin-top: var(--space-32);
+}
+
+.ignore-answer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+
+.dialog .ignore-file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--type-base);
+  overflow-wrap: anywhere;
+}
+
+.ignore-file svg {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.ignore-rule-card {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--bg);
+}
+
+.ignore-rule-card figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-10);
+  padding: var(--space-10) var(--space-14);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+}
+
+.ignore-rule-line {
+  color: var(--text-muted);
+}
+
+.ignore-rule-card pre {
+  display: flex;
+  margin: 0;
+  padding: var(--space-16) var(--space-14) var(--space-16) 0;
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+  font-size: var(--type-md);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ignore-gutter {
+  flex: none;
+  min-width: 34px;
+  padding-right: var(--space-12);
+  color: var(--text-faint);
+  text-align: right;
+  user-select: none;
+}
+
+.dialog .ignore-note {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.ignore-clear {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-20);
+  border: 1px solid rgb(var(--success-rgb) / 0.35);
+  border-radius: var(--radius-xl);
+  background: rgb(var(--success-rgb) / 0.08);
+  line-height: 1.5;
+}
+
+.ignore-clear svg {
+  flex: none;
+  margin-top: var(--space-2);
+  color: var(--success);
+}

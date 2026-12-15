@@ -1,0 +1,265 @@
+{
+ "page": 1,
+ "values": [
+  {
+   "uuid": "{e9c00de3-4936-4396-ab30-6bb1e43c14cb}",
+   "pipeline_request_uuid": "{e9c00de3-4936-4396-ab30-6bb1e43c14cb}",
+   "repository": {
+    "type": "repository",
+    "full_name": "northwind/atlas-deploy",
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-deploy"
+     },
+     "html": {
+      "href": "https://bitbucket.org/northwind/atlas-deploy"
+     },
+     "avatar": {
+      "href": "https://bytebucket.org/ravatar/%7B5da0b893-c3d2-4350-abdf-c9e48aee8acc%7D?ts=2088572"
+     }
+    },
+    "name": "atlas-deploy",
+    "uuid": "{5da0b893-c3d2-4350-abdf-c9e48aee8acc}"
+   },
+   "state": {
+    "name": "COMPLETED",
+    "type": "pipeline_state_completed",
+    "result": {
+     "name": "SUCCESSFUL",
+     "type": "pipeline_state_completed_successful"
+    }
+   },
+   "build_number": 189,
+   "creator": {
+    "display_name": "Theo Park",
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/users/%7B7177c565-3bb4-44d3-b17b-e791dfb8fed8%7D"
+     },
+     "avatar": {
+      "href": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/initials/AS-6.png"
+     },
+     "html": {
+      "href": "https://bitbucket.org/%7B7177c565-3bb4-44d3-b17b-e791dfb8fed8%7D/"
+     }
+    },
+    "type": "user",
+    "uuid": "{7177c565-3bb4-44d3-b17b-e791dfb8fed8}",
+    "account_id": "712020:4c1b0e3d9f2a",
+    "nickname": "Theo Park"
+   },
+   "created_on": "2025-06-16T23:40:48.188487518Z",
+   "completed_on": "2025-06-16T23:45:47.87339354Z",
+   "target": {
+    "selector": {
+     "type": "branches",
+     "pattern": "master"
+    },
+    "commit": {
+     "hash": "fdd0efb820730333c541a6828dcf06a944d9ae6f",
+     "links": {
+      "self": {
+       "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-deploy/commit/fdd0efb820730333c541a6828dcf06a944d9ae6f"
+      },
+      "html": {
+       "href": "https://bitbucket.org/northwind/atlas-deploy/commits/fdd0efb820730333c541a6828dcf06a944d9ae6f"
+      }
+     },
+     "type": "commit"
+    },
+    "ref_type": "branch",
+    "ref_name": "master",
+    "type": "pipeline_ref_target"
+   },
+   "trigger": {
+    "name": "PUSH",
+    "type": "pipeline_trigger_push"
+   },
+   "run_number": 1,
+   "run_creation_date": "2025-06-16T23:40:48.193290084Z",
+   "duration_in_seconds": 260,
+   "build_seconds_used": 276,
+   "first_successful": false,
+   "expired": false,
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/%7B02b941e3-cfaa-40f9-9a58-cec53e20bdc3%7D/%7B5da0b893-c3d2-4350-abdf-c9e48aee8acc%7D/pipelines/%7Be9c00de3-4936-4396-ab30-6bb1e43c14cb%7D"
+    },
+    "steps": {
+     "href": "https://api.bitbucket.org/2.0/repositories/%7B02b941e3-cfaa-40f9-9a58-cec53e20bdc3%7D/%7B5da0b893-c3d2-4350-abdf-c9e48aee8acc%7D/pipelines/%7Be9c00de3-4936-4396-ab30-6bb1e43c14cb%7D/steps"
+    }
+   },
+   "has_variables": false,
+   "labels": {},
+   "type": "pipeline"
+  },
+  {
+   "uuid": "{4a5416e4-0f3a-4730-9d6c-aa4b31829be8}",
+   "pipeline_request_uuid": "{4a5416e4-0f3a-4730-9d6c-aa4b31829be8}",
+   "repository": {
+    "type": "repository",
+    "full_name": "northwind/atlas-deploy",
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-deploy"
+     },
+     "html": {
+      "href": "https://bitbucket.org/northwind/atlas-deploy"
+     },
+     "avatar": {
+      "href": "https://bytebucket.org/ravatar/%7B5da0b893-c3d2-4350-abdf-c9e48aee8acc%7D?ts=2088572"
+     }
+    },
+    "name": "atlas-deploy",
+    "uuid": "{5da0b893-c3d2-4350-abdf-c9e48aee8acc}"
+   },
+   "state": {
+    "name": "IN_PROGRESS",
+    "type": "pipeline_state_in_progress",
+    "stage": {
+     "name": "PAUSED",
+     "type": "pipeline_state_in_progress_paused"
+    }
+   },
+   "build_number": 188,
+   "creator": {
+    "type": "app_user",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:4c1b0e3d9f2a/a7caf02f-bf62-48b1-9056-09d322769d8a/128"
+     }
+    },
+    "uuid": "{1cf5ca40-689b-4681-9ccd-f5317a8499c9}",
+    "account_id": "712020:4c1b0e3d9f2a",
+    "kind": "project_access_token",
+    "created_on": "2025-06-15T22:21:59.741893+00:00",
+    "display_name": "bump-toolkit",
+    "account_status": "active",
+    "nickname": "bump-toolkit"
+   },
+   "created_on": "2025-06-16T06:20:58.94450345Z",
+   "target": {
+    "selector": {
+     "type": "default"
+    },
+    "commit": {
+     "hash": "113ce9372ea0e7558fc7134f1588d440e0a4b645",
+     "links": {
+      "self": {
+       "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-deploy/commit/113ce9372ea0e7558fc7134f1588d440e0a4b645"
+      },
+      "html": {
+       "href": "https://bitbucket.org/northwind/atlas-deploy/commits/113ce9372ea0e7558fc7134f1588d440e0a4b645"
+      }
+     },
+     "type": "commit"
+    },
+    "ref_type": "branch",
+    "ref_name": "feature/BCAT-5931",
+    "type": "pipeline_ref_target"
+   },
+   "trigger": {
+    "name": "PUSH",
+    "type": "pipeline_trigger_push"
+   },
+   "run_number": 1,
+   "run_creation_date": "2025-06-16T06:20:58.950330043Z",
+   "duration_in_seconds": 202,
+   "build_seconds_used": 374,
+   "first_successful": false,
+   "expired": false,
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/%7B02b941e3-cfaa-40f9-9a58-cec53e20bdc3%7D/%7B5da0b893-c3d2-4350-abdf-c9e48aee8acc%7D/pipelines/%7B4a5416e4-0f3a-4730-9d6c-aa4b31829be8%7D"
+    },
+    "steps": {
+     "href": "https://api.bitbucket.org/2.0/repositories/%7B02b941e3-cfaa-40f9-9a58-cec53e20bdc3%7D/%7B5da0b893-c3d2-4350-abdf-c9e48aee8acc%7D/pipelines/%7B4a5416e4-0f3a-4730-9d6c-aa4b31829be8%7D/steps"
+    }
+   },
+   "has_variables": false,
+   "labels": {},
+   "type": "pipeline"
+  },
+  {
+   "uuid": "{5bdff105-0424-4c15-8572-58f2fa08a3c8}",
+   "pipeline_request_uuid": "{5bdff105-0424-4c15-8572-58f2fa08a3c8}",
+   "repository": {
+    "type": "repository",
+    "full_name": "northwind/atlas-deploy",
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-deploy"
+     },
+     "html": {
+      "href": "https://bitbucket.org/northwind/atlas-deploy"
+     },
+     "avatar": {
+      "href": "https://bytebucket.org/ravatar/%7B5da0b893-c3d2-4350-abdf-c9e48aee8acc%7D?ts=2088572"
+     }
+    },
+    "name": "atlas-deploy",
+    "uuid": "{5da0b893-c3d2-4350-abdf-c9e48aee8acc}"
+   },
+   "state": {
+    "name": "COMPLETED",
+    "type": "pipeline_state_completed",
+    "result": {
+     "name": "SUCCESSFUL",
+     "type": "pipeline_state_completed_successful"
+    }
+   },
+   "build_number": 187,
+   "creator": {
+    "type": "user",
+    "uuid": "{5d6d69c0-bfad-4ee1-9e60-6af86e640907}"
+   },
+   "created_on": "2025-03-06T08:21:03.162096322Z",
+   "completed_on": "2025-03-06T08:25:27.199028295Z",
+   "target": {
+    "selector": {
+     "type": "branches",
+     "pattern": "master"
+    },
+    "commit": {
+     "hash": "a0d4b0f3a0bc72a1f6e5d49179021bac04bd9212",
+     "links": {
+      "self": {
+       "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-deploy/commit/a0d4b0f3a0bc72a1f6e5d49179021bac04bd9212"
+      },
+      "html": {
+       "href": "https://bitbucket.org/northwind/atlas-deploy/commits/a0d4b0f3a0bc72a1f6e5d49179021bac04bd9212"
+      }
+     },
+     "type": "commit"
+    },
+    "ref_type": "branch",
+    "ref_name": "master",
+    "type": "pipeline_ref_target"
+   },
+   "trigger": {
+    "name": "PUSH",
+    "type": "pipeline_trigger_push"
+   },
+   "run_number": 1,
+   "run_creation_date": "2025-03-06T08:21:03.167283664Z",
+   "duration_in_seconds": 214,
+   "build_seconds_used": 227,
+   "first_successful": false,
+   "expired": false,
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/%7B02b941e3-cfaa-40f9-9a58-cec53e20bdc3%7D/%7B5da0b893-c3d2-4350-abdf-c9e48aee8acc%7D/pipelines/%7B5bdff105-0424-4c15-8572-58f2fa08a3c8%7D"
+    },
+    "steps": {
+     "href": "https://api.bitbucket.org/2.0/repositories/%7B02b941e3-cfaa-40f9-9a58-cec53e20bdc3%7D/%7B5da0b893-c3d2-4350-abdf-c9e48aee8acc%7D/pipelines/%7B5bdff105-0424-4c15-8572-58f2fa08a3c8%7D/steps"
+    }
+   },
+   "has_variables": false,
+   "labels": {},
+   "type": "pipeline"
+  }
+ ],
+ "size": 189,
+ "next": "https://api.bitbucket.org/2.0/repositories/%7B02b941e3-cfaa-40f9-9a58-cec53e20bdc3%7D/%7B5da0b893-c3d2-4350-abdf-c9e48aee8acc%7D/pipelines/?page=2&pagelen=3&sort=-created_on",
+ "pagelen": 3
+}

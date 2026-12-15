@@ -1,0 +1,585 @@
+/* Round 4 --------------------------------------------------------------------------- */
+
+/* Multiple selected commits: all highlighted, the last one clicked marked by its lane colour. */
+.commit-row.selected:not(.primary) {
+  background: rgb(var(--bg-selected-rgb) / 0.85);
+}
+
+/* Day separators: a row with the period's name, which the graph's lanes pass through. */
+.day-separator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: var(--list-columns);
+  align-items: center;
+  pointer-events: none;
+}
+
+.day-label {
+  grid-column: 3 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: 0 var(--space-14) 0 var(--space-10);
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.day-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Marks for branch tips, search matches and the selection, drawn under the scrollbar. */
+.list-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.list-body .list-scroller {
+  position: relative;
+  z-index: 1;
+}
+
+.list-markers {
+  position: absolute;
+  top: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+/* Sidebar: folders, pins and hidden branches. */
+.sidebar-item {
+  cursor: default;
+  user-select: none;
+}
+
+.sidebar-folder {
+  gap: var(--space-6);
+  color: var(--text-muted);
+}
+
+.sidebar-folder .sidebar-count {
+  margin-left: auto;
+}
+
+/* Hide or show a branch: there, but folded to nothing, until the pointer is on its row
+   (or it's hidden or shown alone). It unfolds, so a badge beside it slides over to make
+   room instead of jumping. */
+.sidebar-eye {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 20px;
+  margin-left: auto;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    width 0.16s ease,
+    margin 0.16s ease,
+    opacity 0.16s ease;
+}
+
+/* After a badge or the ahead/behind counts, which already take the free space. */
+.sidebar-item .pr-badge + .sidebar-eye,
+.sidebar-counts + .sidebar-eye {
+  margin-left: 0;
+}
+
+.sidebar-item:hover .sidebar-eye,
+.sidebar-item:focus-within .sidebar-eye,
+.sidebar-eye.off,
+.sidebar-eye.solo {
+  width: 20px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar-item:hover .pr-badge + .sidebar-eye,
+.sidebar-item:focus-within .pr-badge + .sidebar-eye,
+.pr-badge + .sidebar-eye.off,
+.pr-badge + .sidebar-eye.solo,
+.sidebar-item:hover .sidebar-counts + .sidebar-eye,
+.sidebar-item:focus-within .sidebar-counts + .sidebar-eye,
+.sidebar-counts + .sidebar-eye.off,
+.sidebar-counts + .sidebar-eye.solo {
+  margin-left: var(--space-4);
+}
+
+.sidebar-eye:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.sidebar-eye.solo {
+  color: var(--accent-ink);
+}
+
+/* Hidden from the graph: struck through, its name in the faintest grey that still reads. */
+.sidebar-item.hidden-ref .sidebar-name {
+  color: var(--text-faint);
+  text-decoration: line-through;
+  text-decoration-color: rgb(var(--overlay-rgb) / 0.25);
+}
+
+.sidebar-item.hidden-ref .sidebar-icon {
+  opacity: 0.45;
+}
+
+.sidebar-visibility {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin: 0 var(--space-10) var(--space-6);
+  padding: var(--space-6) var(--space-8);
+  border-radius: var(--radius-md);
+  background: rgb(var(--accent-rgb) / 0.08);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+}
+
+.sidebar-visibility .link-button {
+  margin-left: auto;
+}
+
+/* Status bar */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 26px;
+  padding: 0 var(--space-8);
+  border-top: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  flex: none;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  /* Odd, for words at --type-sm: see --cap-pixels. */
+  height: 21px;
+  padding: 0 var(--space-6);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  flex: none;
+}
+
+.status-item.strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.status-item.muted,
+.status-item .muted {
+  color: var(--text-muted);
+}
+
+.status-item.running {
+  color: var(--accent-ink);
+}
+
+.status-item.warning {
+  color: var(--warning-soft-text);
+}
+
+.status-button:hover {
+  background: var(--bg-raised);
+  color: var(--text);
+}
+
+.status-button.active {
+  background: var(--bg-selected);
+  color: var(--text);
+}
+
+.status-count {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.status-fill {
+  flex: 1;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+.status-item.path {
+  flex: 0 1 auto;
+  min-width: 60px;
+  max-width: 340px;
+}
+
+.status-path {
+  /* Trimmed to its capitals, so it sits in the middle (see .button-label), and clipped sideways
+     only: the tails of letters like "p" reach below the trimmed box. */
+  overflow-x: clip;
+  overflow-y: visible;
+  text-box: trim-both cap alphabetic;
+  height: var(--cap-pixels);
+  align-content: unsafe end;
+  text-overflow: ellipsis;
+  direction: ltr;
+}
+
+/* The WSL distribution whose git runs for this repository, beside its folder (its size and
+   shape are in chips.css): in the accent's colours, or quiet when Windows' git runs instead. */
+.wsl-chip {
+  flex: none;
+  border: 1px solid rgb(var(--accent-rgb) / 0.45);
+  background: rgb(var(--accent-rgb) / 0.1);
+  color: var(--accent-ink);
+}
+
+.wsl-chip.fallback {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+}
+
+/* Activity log */
+.activity-panel {
+  display: flex;
+  flex-direction: column;
+  height: 230px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  flex: none;
+}
+
+.activity-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  height: 34px;
+  padding: 0 var(--space-10) 0 var(--space-14);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  font-size: var(--type-sm);
+  flex: none;
+}
+
+.activity-header .spacer {
+  flex: 1;
+}
+
+.checkbox.small {
+  gap: var(--space-6);
+  font-size: var(--type-sm);
+  color: var(--text-secondary);
+}
+
+.activity-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-4) 0;
+}
+
+.activity-empty {
+  padding: var(--space-16) var(--space-14);
+  color: var(--text-muted);
+}
+
+.activity-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  width: 100%;
+  height: 24px;
+  padding: 0 var(--space-14);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  text-align: left;
+}
+
+.activity-line:hover {
+  background: var(--bg-hover);
+}
+
+.activity-time {
+  color: var(--text-faint);
+  font-family: var(--mono);
+  flex: none;
+}
+
+.activity-status {
+  display: inline-flex;
+  color: var(--danger);
+  flex: none;
+}
+
+.activity-status.ok {
+  color: var(--success);
+}
+
+.activity-command {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+}
+
+.activity-entry.failed .activity-command {
+  color: var(--danger-text);
+}
+
+.activity-badge,
+.activity-folder {
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+  flex: none;
+}
+
+.activity-duration {
+  width: 56px;
+  color: var(--text-faint);
+  text-align: right;
+  flex: none;
+}
+
+.activity-output {
+  position: relative;
+  margin: var(--space-2) var(--space-14) var(--space-6) var(--space-96);
+  padding: var(--space-8) var(--space-40) var(--space-8) var(--space-10);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+}
+
+.activity-output pre {
+  margin: 0;
+  max-height: 160px;
+  overflow: auto;
+  color: var(--text-secondary);
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.activity-output .icon-button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+/* In-window menu bar (Windows and Linux) */
+.menu-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-right: var(--space-10);
+  padding-right: var(--space-10);
+}
+
+/* A short line between the menus and the tabs. */
+.menu-bar::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 1px;
+  height: 18px;
+  margin-top: calc(var(--space-10) * -1);
+  background: var(--border-strong);
+}
+
+/* Its name is trimmed to its letters (.button-label), so they sit in the middle of the
+   highlight, not the font's line, which has more room below the letters than above. */
+.menu-bar-item {
+  display: inline-flex;
+  align-items: center;
+  /* Odd, for words at --type-base: see --cap-pixels. */
+  height: 27px;
+  padding: 0 var(--space-10);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--type-base);
+}
+
+.menu-bar-item:hover {
+  background: var(--bg-raised);
+  color: var(--text);
+}
+
+/* A folder dragged over the window */
+.drop-overlay {
+  position: fixed;
+  inset: 10px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-10);
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius-3xl);
+  background: rgb(var(--bg-rgb) / 0.82);
+  color: var(--text);
+  font-size: var(--type-lg);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Your actions: what you did here, each with Undo while it's still safe. */
+.history-entry {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  min-height: 30px;
+  padding: var(--space-2) var(--space-14);
+  font-size: var(--type-base);
+}
+
+.history-entry:hover {
+  background: var(--bg-hover);
+}
+
+.history-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-entry.undone .history-text {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.history-undo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  flex: none;
+}
+
+.history-why {
+  flex: none;
+  max-width: 40%;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-undone,
+.history-none {
+  flex: none;
+  min-width: 64px;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  text-align: center;
+}
+
+.history-entry .activity-time {
+  min-width: 100px;
+  font-family: inherit;
+  font-size: var(--type-sm);
+}
+
+/* While a link is pointed at, the status bar says where it goes instead of the rest. */
+.status-bar.showing-link > :not(.status-link) {
+  display: none;
+}
+
+.status-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+  padding: 0 var(--space-4);
+  color: var(--text-secondary);
+}
+
+.status-link svg {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.status-link > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* With no status bar to say it in (the start screen): at the bottom left, as browsers do. */
+.link-preview {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  max-width: min(640px, 60vw);
+  padding: var(--space-4) var(--space-10);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-bottom: none;
+  border-left: none;
+  border-top-right-radius: var(--radius-md);
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* The account the repository signs in as, with its picture; the identity it commits as. */
+.status-account,
+.status-identity {
+  gap: var(--space-6);
+}
+
+.status-account-picture {
+  flex: none;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+}

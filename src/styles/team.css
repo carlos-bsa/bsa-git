@@ -1,0 +1,848 @@
+/* Team activity: who committed lately and where, the branches being worked on, and who
+   holds which locks, as cards. */
+
+.team-title {
+  font-weight: 600;
+}
+
+.team-body {
+  position: relative;
+  padding: var(--space-20) var(--space-24) var(--space-40);
+}
+
+.team-heading {
+  margin: var(--space-24) 0 var(--space-10);
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.team-you {
+  display: inline-flex;
+  align-items: center;
+  /* Even, for its word at --type-xs: see --cap-pixels. */
+  height: 16px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-sm);
+  background: rgb(var(--accent-rgb) / 0.15);
+  color: var(--accent-ink);
+  font-size: var(--type-xs);
+  font-weight: 500;
+}
+
+.team-overlap {
+  flex: none;
+  padding: 1px var(--space-8);
+  border-radius: var(--radius-pill);
+  background: rgb(var(--notice-rgb) / 0.14);
+  color: var(--notice-text);
+  font-size: var(--type-sm);
+}
+
+.team-branch-chip {
+  max-width: 100%;
+  overflow: hidden;
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A person's avatar in a ring of their colour, set apart from it by the background. */
+.team-ring {
+  display: inline-flex;
+  flex: none;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--bg-panel),
+    0 0 0 4px var(--ring);
+}
+
+.team-swatch {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.team-avatars {
+  display: flex;
+  flex: none;
+}
+
+.team-avatars > * + * {
+  margin-left: calc(var(--space-6) * -1);
+}
+
+/* Avatars in a graph colour: initials in the colour that reads on lanes. */
+.team-view .avatar.lane {
+  color: var(--on-lane);
+}
+
+.team-avatars .avatar {
+  box-shadow: 0 0 0 2px var(--bg-panel);
+}
+
+/* Behind the main branch grows left of the line, ahead grows right. */
+.team-diverge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  width: 120px;
+}
+
+.team-diverge-side {
+  display: flex;
+  flex: 1;
+  height: 6px;
+}
+
+.team-diverge-side.behind {
+  justify-content: flex-end;
+}
+
+.team-diverge-side > span {
+  height: 100%;
+}
+
+.team-diverge-side.behind > span {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  background: var(--text-faint);
+}
+
+.team-diverge-side.ahead > span {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--accent);
+}
+
+.team-diverge-mid {
+  flex: none;
+  width: 1px;
+  height: 12px;
+  margin: 0 var(--space-2);
+  background: var(--border-strong);
+}
+
+.team-diverge.labelled {
+  gap: var(--space-8);
+  width: 100%;
+}
+
+.team-diverge.labelled .team-diverge-side {
+  height: 8px;
+}
+
+.team-diverge.labelled .team-diverge-side.behind > span {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.team-diverge.labelled .team-diverge-side.ahead > span {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.team-diverge.labelled .team-diverge-mid {
+  margin: 0 calc(var(--space-6) * -1);
+  height: 14px;
+}
+
+.team-diverge-label {
+  flex: none;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.team-tip {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-10);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  box-shadow: 0 8px 24px var(--shadow);
+  font-size: var(--type-sm);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 8px));
+}
+
+.team-tip.left {
+  transform: translate(-14px, calc(-100% - 8px));
+}
+
+.team-tip.right {
+  transform: translate(calc(-100% + 14px), calc(-100% - 8px));
+}
+
+.team-tip.beside.after {
+  transform: translate(14px, -50%);
+}
+
+.team-tip.beside.before {
+  transform: translate(calc(-100% - 14px), -50%);
+}
+
+.team-tip strong {
+  font-weight: 600;
+}
+
+.team-tip-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--text-secondary);
+}
+
+.team-tip-value {
+  margin-left: auto;
+  padding-left: var(--space-16);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+
+.team-cards {
+  max-width: 1300px;
+}
+
+.team-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-20) var(--space-40);
+  padding: var(--space-24) var(--space-24) var(--space-16);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgb(var(--accent-rgb) / 0.1), transparent 55%),
+    var(--bg-panel);
+}
+
+.team-hero-summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-20);
+  padding-bottom: var(--space-6);
+}
+
+.team-hero-figure {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.team-hero-number {
+  font-size: var(--type-hero);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.team-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: var(--text-secondary);
+  font-size: var(--type-md);
+}
+
+.team-hero-text .muted {
+  font-size: var(--type-base);
+}
+
+.team-hero-people {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+  padding-left: var(--space-4);
+}
+
+.team-hero-more {
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+.team-hero-chart {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.team-hero-chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-12);
+  font-size: var(--type-base);
+  font-weight: 600;
+}
+
+.team-hero-chart-head .muted {
+  font-size: var(--type-sm);
+  font-weight: 400;
+}
+
+/* A gradient graph (AreaTrend): the line, its wash fading down, and a dot on the day shown. */
+.team-area {
+  position: relative;
+  width: 100%;
+}
+
+.team-area svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.team-area-line {
+  fill: none;
+  stroke: var(--area);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.team-area-cross {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--border-strong);
+}
+
+.team-area-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--area);
+  box-shadow: 0 0 0 2px var(--bg-panel);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.team-area-hits {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.team-area-hits span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.team-area-axis {
+  position: relative;
+  height: 16px;
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+}
+
+.team-area-axis span {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.team-area-axis span:first-child {
+  transform: none;
+}
+
+.team-area-axis span:last-child {
+  transform: translateX(-100%);
+}
+
+.team-area-axis .today {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.team-section-title {
+  margin: var(--space-24) 0 var(--space-10);
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.team-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team-person-card,
+.team-branch-card,
+.team-lock-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-14) var(--space-16);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  background: var(--bg-panel);
+  color: var(--text);
+  text-align: left;
+  transition: border-color 0.15s;
+}
+
+.team-person-card:hover,
+.team-branch-card:hover {
+  border-color: var(--border-hover);
+}
+
+.team-person-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.team-person-card-name {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  font-weight: 600;
+}
+
+.team-person-card-name > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.team-person-card-name .muted {
+  font-size: var(--type-sm);
+  font-weight: 400;
+}
+
+.team-person-card-count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: auto;
+  font-size: var(--type-2xl);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.team-person-card-count .muted {
+  font-size: var(--type-xs);
+  font-weight: 400;
+}
+
+.team-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: var(--type-xs);
+}
+
+.team-branch-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.team-branch-card-head > svg {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.team-branch-card-head .muted {
+  flex: none;
+  font-size: var(--type-sm);
+}
+
+.team-branch-card-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--type-base);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-branch-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-10);
+  font-size: var(--type-sm);
+}
+
+.team-lock-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-weight: 600;
+}
+
+.team-lock-card-head .muted {
+  margin-left: auto;
+  font-size: var(--type-sm);
+  font-weight: 400;
+}
+
+.team-lock-card-files {
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* Comparing with the period before. */
+.team-change {
+  margin-left: var(--space-10);
+  padding: 1px var(--space-8);
+  border-radius: var(--radius-pill);
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  white-space: nowrap;
+}
+
+.team-area-ghost {
+  fill: none;
+  stroke: var(--text-faint);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.team-ghost-key {
+  width: 10px;
+  height: 0;
+  border-top: 2px solid var(--text-faint);
+}
+
+.team-area.flipped {
+  transform: scaleY(-1);
+}
+
+/* The statistics' panels, two or three to a row. */
+/* Flowing into columns, so panels of different heights leave no gaps. */
+.team-panels {
+  margin-top: var(--space-14);
+  column-gap: var(--space-12);
+  column-width: 340px;
+}
+
+.team-panels > .team-panel {
+  margin-bottom: var(--space-12);
+  break-inside: avoid;
+}
+
+.team-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+  padding: var(--space-14) var(--space-16) var(--space-16);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  background: var(--bg-panel);
+}
+
+.team-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.team-panel-head h3 {
+  margin: 0;
+  font-size: var(--type-base);
+  font-weight: 600;
+}
+
+.team-panel-head .muted {
+  font-size: var(--type-sm);
+}
+
+/* Kinds of work: one whole in parts. */
+.team-kinds {
+  display: flex;
+  gap: var(--space-2);
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.team-kinds.tall {
+  height: 28px;
+  border-radius: var(--radius-md);
+}
+
+.team-kind {
+  display: flex;
+  flex-basis: 0;
+  align-items: center;
+  min-width: 3px;
+}
+
+.team-kind-share {
+  padding-left: var(--space-8);
+  color: var(--on-bright);
+  font-size: var(--type-sm);
+  font-weight: 600;
+}
+
+/* On the grey of "other", in either theme, the theme's own text reads best. */
+.team-kind.kind-other .team-kind-share {
+  color: var(--text);
+}
+
+.team-kind-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6) var(--space-16);
+  margin: 0;
+  padding: 0;
+  font-size: var(--type-sm);
+  list-style: none;
+}
+
+.team-kind-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* Lines of code: added above the line, removed below. */
+.team-lines-totals {
+  display: flex;
+  gap: var(--space-10);
+  font-size: var(--type-base);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.added {
+  color: var(--added-number);
+}
+
+.removed {
+  color: var(--removed-number);
+}
+
+.team-mirror {
+  display: flex;
+  flex-direction: column;
+}
+
+.team-mirror-axis {
+  border-top: 1px solid var(--border-strong);
+}
+
+/* Hotspots. */
+.team-hotspots,
+.team-request-authors {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team-hotspots li,
+.team-request-authors li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  min-width: 0;
+  font-size: var(--type-base);
+}
+
+.team-hotspot-name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.team-hotspot-file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.team-hotspot-file .mono {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--type-sm);
+  text-overflow: ellipsis;
+}
+
+.team-hotspot-name > .muted {
+  overflow: hidden;
+  font-size: var(--type-xs);
+  text-overflow: ellipsis;
+}
+
+.team-hotspot-risk {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 16px;
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-pill);
+  background: rgb(var(--notice-rgb) / 0.14);
+  color: var(--notice-text);
+  font-size: var(--type-xs);
+}
+
+.team-hotspot-bar {
+  flex: 0 0 64px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+}
+
+.team-hotspot-bar span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(to right, rgb(var(--accent-rgb) / 0.45), var(--accent));
+}
+
+.team-hotspot-count {
+  flex: none;
+  min-width: 22px;
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.team-request-author {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-request-authors .team-hotspot-count {
+  min-width: 64px;
+}
+
+/* When the team works: weekdays by hours. */
+.team-punch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.team-punch-row {
+  display: flex;
+  align-items: center;
+}
+
+.team-punch-day {
+  flex: 0 0 34px;
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+}
+
+.team-punch-cell {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  min-width: 0;
+}
+
+.team-punch-row:not(.team-punch-hours) .team-punch-cell::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.team-punch-dot {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.team-punch-hours .team-punch-cell {
+  justify-content: flex-start;
+  overflow: visible;
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+  white-space: nowrap;
+}
+
+/* Pull requests. */
+.team-figures {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: var(--space-4) var(--space-28);
+}
+
+.team-figures > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.team-figures .muted {
+  font-size: var(--type-sm);
+}
+
+.team-figure {
+  font-size: var(--type-2xl);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+/* Each person's rhythm. */
+.team-rhythm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-14);
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+.team-rhythm strong {
+  color: var(--text);
+  font-weight: 600;
+}

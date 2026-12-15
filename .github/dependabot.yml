@@ -1,0 +1,68 @@
+# Dependabot keeps the app's dependencies up to date, as pull requests into develop (the
+# default branch). No `target-branch`, even set to develop: with one, Dependabot ignores the
+# rest of these settings for security updates, which then come one per package and without
+# the "fix" label.
+#
+# - Security updates come as soon as a fix for a vulnerable dependency is out, one pull
+#   request per kind of package with every fix in it.
+# - Version updates come once a week: the minor and patch updates of each kind of package
+#   together in one pull request, and each major update (which can need changes) on its own.
+#
+# They're labelled "fix", which the Labels check needs (it decides the next version:
+# docs/development.md), and "dependencies". Merge them like any other pull request.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    labels: [fix, dependencies]
+    open-pull-requests-limit: 5
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      npm:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      # TypeScript 7 (the native port) until typescript-eslint, which the lint step uses,
+      # supports it: its 8.x supports TypeScript below 6.1. Remove this to get it again.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+
+  # The app and its setup (src-tauri/setup) share one Cargo.lock.
+  - package-ecosystem: cargo
+    directory: /src-tauri
+    schedule:
+      interval: weekly
+      day: monday
+    labels: [fix, dependencies]
+    open-pull-requests-limit: 5
+    groups:
+      cargo-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      cargo:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      # The windows crate stays on the version Tauri uses: a window's handle comes from Tauri
+      # (app_icon.rs), and a handle from another version doesn't fit. Tauri 2.13 uses 0.62.
+      # Remove this once Tauri moves to a newer one.
+      - dependency-name: windows
+        update-types: ["version-update:semver-major"]
+
+  # The actions the workflows use (actions/checkout and the like).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    labels: [fix, dependencies]
+    groups:
+      actions:
+        patterns: ["*"]

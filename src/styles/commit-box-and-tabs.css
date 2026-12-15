@@ -1,0 +1,531 @@
+/* Commit box */
+
+.details-scroll.worktree {
+  padding-top: var(--space-4);
+}
+
+.commit-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-16) var(--space-14);
+  border-top: 1px solid var(--border);
+  flex: none;
+}
+
+.commit-box .text-input {
+  font-family: var(--font);
+}
+
+.commit-box textarea.text-input {
+  height: auto;
+  padding: var(--space-8) var(--space-10);
+  resize: vertical;
+  min-height: 56px;
+}
+
+/* Amend, then the Commit button on a row of its own, as wide as the panel: it says which
+   branch the commit goes to, and the long names of some branches need the room. */
+.commit-row-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-8);
+}
+
+.commit-row-controls .checkbox {
+  align-self: flex-start;
+  font-size: var(--type-sm);
+}
+
+/* Commit, and beside it the menu of where to commit, a pixel apart. */
+.commit-split {
+  display: flex;
+  gap: 1px;
+}
+
+.commit-split > .primary-small-button:first-child {
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Saving an edited commit: one button, as wide as the panel. */
+.commit-row-controls > .save-edited {
+  justify-content: center;
+}
+
+.commit-split > .commit-more {
+  flex: none;
+  padding: 0 var(--space-8);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.commit-branch {
+  font-family: var(--mono);
+}
+
+/* The folders a shortened name leaves out ("…/welcome-tour"). */
+.commit-branch-folder {
+  opacity: 0.6;
+}
+
+/* Committing to a new branch: its name, from the summary. */
+.commit-new-branch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-10) var(--space-12);
+  border: 1px solid rgb(var(--accent-rgb) / 0.35);
+  border-radius: var(--radius-md);
+  background: rgb(var(--accent-rgb) / 0.06);
+}
+
+.commit-new-branch-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  font-weight: 600;
+}
+
+.commit-new-branch-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.commit-new-branch-row .text-input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--mono);
+}
+
+.commit-new-branch-hint {
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+  line-height: 1.45;
+}
+
+/* On a protected branch: a new one is a click away. */
+.commit-protected {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--warning-soft-text);
+  font-size: var(--type-sm);
+}
+
+.commit-protected svg {
+  flex: none;
+}
+
+/* Writing the message with AI: a sparkle at the end of the summary field, with the menu of
+   how it writes beside it, and under the message, who wrote it (Try again, Undo). */
+.summary-field.with-ai .text-input {
+  padding-right: 92px; /* room for the count and the sparkle's two buttons */
+}
+
+.summary-field.with-ai .summary-count {
+  right: 60px;
+}
+
+.ai-write {
+  position: absolute;
+  top: 50%;
+  right: var(--space-6);
+  display: inline-flex;
+  align-items: stretch;
+  height: 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  transform: translateY(-50%);
+}
+
+.ai-write > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-6);
+  border: none;
+  background: transparent;
+}
+
+.ai-write-go {
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  color: var(--accent-text);
+}
+
+.ai-write-more {
+  border-left: 1px solid var(--border) !important;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--text-muted);
+}
+
+.ai-write > button:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.ai-write > button:disabled {
+  opacity: 0.4;
+}
+
+/* Busy, not off: the spinner shows in full. */
+.ai-write-go[aria-busy="true"] {
+  opacity: 1 !important;
+}
+
+.ai-write .spinning {
+  animation: spin 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-write .spinning {
+    animation: none;
+  }
+}
+
+.ai-mark {
+  flex: none;
+  color: var(--accent-text);
+}
+
+.ai-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  margin-top: calc(var(--space-2) * -1);
+  color: var(--text-muted);
+  font-size: var(--type-xs);
+}
+
+.ai-note .link-button {
+  font-size: var(--type-xs);
+}
+
+.ai-note.failed {
+  color: var(--danger-text);
+}
+
+.ai-note-text {
+  min-width: 0;
+}
+
+.ai-note-dot {
+  color: var(--text-faint);
+}
+
+/* The first time something's staged: an offer to set it up. */
+.ai-offer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-12);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+}
+
+.ai-offer-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--text);
+  font-size: var(--type-sm);
+  font-weight: 600;
+}
+
+.ai-offer-text {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  line-height: 1.45;
+}
+
+/* Set up and Not now well apart, so neither is pressed for the other. */
+.ai-offer-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin-top: var(--space-6);
+}
+
+.details-scroll.worktree .files:first-child {
+  margin-top: 0;
+  padding-top: var(--space-8);
+  border-top: none;
+}
+
+/* Tabs. On macOS the window has no title bar, so the tab bar leaves room for its buttons. */
+
+.tab-bar {
+  display: flex;
+  align-items: stretch;
+  height: 36px;
+  padding: 0 var(--space-8);
+  background: var(--chrome);
+  border-bottom: 1px solid var(--border);
+  flex: none;
+  user-select: none;
+}
+
+.mac .tab-bar,
+.mac .window-drag-strip {
+  padding-left: 80px; /* room for the window buttons */
+}
+
+.window-drag-strip {
+  height: 28px;
+  flex: none;
+  background: var(--bg);
+}
+
+.tab-logo {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-8) 0 var(--space-4);
+}
+
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* As wide as its name, as in a browser: the close button isn't given room of its own, but
+   shows over the name's end when the pointer is on the tab (see .tab::after). */
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 64px;
+  max-width: 220px;
+  height: 30px;
+  /* 1px below, to balance the border above (it has none below, where it joins the window): its
+     name is in the middle of the whole tab. */
+  padding: 0 var(--space-12) 1px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  color: var(--text-muted);
+  cursor: default;
+  /* What's behind it: the fade at its end is drawn in this. */
+  --tab-bg: var(--chrome);
+}
+
+/* The end of the name fades into the tab: when it's too long to show whole, and, further in,
+   under the close button while the pointer is on the tab. */
+.tab::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 32px;
+  /* Its corner, inside the tab's (and its border), doesn't round past it. */
+  border-top-right-radius: var(--radius-lg);
+  background: linear-gradient(to right, transparent, var(--tab-bg) 20px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tab[data-clipped]::after {
+  opacity: 1;
+}
+
+.tab:not(.active):hover::after {
+  width: 46px;
+  opacity: 1;
+}
+
+/* The open tab keeps its close button showing, with room for it after its name (the button,
+   and the gap before it): its name is never under it. Cut short, its name fades out before it. */
+.tab.active {
+  padding-right: calc(var(--space-6) + 20px + var(--space-6)); /* the close button's room */
+}
+
+.tab.active::after {
+  width: 52px;
+}
+
+/* A tab dragged along the bar (useTabDrag): above the others, which slide aside to make
+   room for it. */
+.tab.dragging {
+  position: relative;
+  z-index: 1;
+}
+
+.tabs.reordering > .tab:not(.dragging) {
+  transition: transform 0.18s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs.reordering > .tab:not(.dragging) {
+    transition: none;
+  }
+}
+
+/* A closed tab on its way out: only there to shrink away. */
+.tab.tab-ghost {
+  pointer-events: none;
+}
+
+.tab:hover {
+  background: var(--chrome-hover);
+  color: var(--text-secondary);
+  --tab-bg: var(--chrome-hover);
+}
+
+.tab.active {
+  border-color: var(--border);
+  background: var(--bg-panel);
+  color: var(--text);
+  font-weight: 600;
+  --tab-bg: var(--bg-panel);
+}
+
+/* A tab is as wide as its name in bold, whether or not it's the active one (in bold), so
+   switching tabs doesn't nudge them: an invisible bold copy of the name holds the space. */
+.tab-name {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tab-name > span,
+.tab-name::after {
+  grid-area: 1 / 1;
+  /* Trimmed to its capitals, so it sits in the middle (see .button-label), and clipped sideways
+     only: the tails of letters like "p" reach below the trimmed box. */
+  overflow-x: clip;
+  overflow-y: visible;
+  text-box: trim-both cap alphabetic;
+  height: var(--cap-pixels);
+  align-content: unsafe end;
+  white-space: nowrap;
+}
+
+.tab-name::after {
+  content: attr(data-text);
+  /* Not read out twice by screen readers, where the browser understands this. */
+  content: attr(data-text) / "";
+  font-weight: 600;
+  visibility: hidden;
+}
+
+/* At the tab's end, over the end of the name in a tab that isn't open. Its X is level with the
+   middle of the name as it reads, between its small letters' middle and its tall letters'
+   (a name like "bsa-git"), and with the + beside the tabs: 2px from the top, with the 1px
+   below. 4px, on the small letters' middle alone, looked low beside the name. */
+.tab-close {
+  position: absolute;
+  top: 2px;
+  right: var(--space-6);
+  bottom: 1px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin: auto 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-faint);
+  opacity: 0;
+}
+
+.tab:hover .tab-close,
+.tab.active .tab-close {
+  opacity: 1;
+}
+
+.tab-close:hover {
+  background: var(--bg-raised);
+  color: var(--text);
+}
+
+/* The + is a small tab at the end of the row, on the same bottom edge as the tabs. (It's
+   after their list, so the list's gap isn't before it: its margin is the gap and its own.) */
+.tab-new {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+  width: 34px;
+  height: 30px;
+  margin-left: var(--space-4);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--chrome-raised);
+  color: var(--text-secondary);
+  flex: none;
+}
+
+.tab-new:hover {
+  background: var(--bg-raised);
+  color: var(--text);
+}
+
+.tab-bar-fill {
+  flex: 1;
+}
+
+/* BSA Git on GitHub, at the bar's end: the app's own link, in every tab. */
+.tab-bar-github {
+  align-self: center;
+  margin: 0 var(--space-4);
+  color: var(--text-muted);
+}
+
+.tab-bar-github:hover {
+  color: var(--text);
+}
+
+.app > .welcome {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+
+/* A pull, fetch, push or checkout running in a tab that isn't shown. */
+.tab-ring {
+  flex: none;
+}
+
+.tab-ring-track {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 2;
+}
+
+.tab-ring-fill {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-width: 2;
+  transition: stroke-dashoffset 0.3s ease;
+}
+
+.tab-ring.spinning {
+  animation: tab-ring-spin 1s linear infinite;
+}
+
+@keyframes tab-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

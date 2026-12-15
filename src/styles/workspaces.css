@@ -1,0 +1,470 @@
+/* Workspaces: the switcher at the start of the tab bar, and every workspace at a glance
+   under it (WorkspaceSwitcher). */
+.workspace-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  /* On a whole pixel: its height is odd, and centred in the 36px bar it would start half a
+     pixel down, its border and what's in it drawn between two rows of pixels. */
+  align-self: flex-start;
+  gap: var(--space-6);
+  flex: none;
+  /* Odd, for words at --type-sm: see --cap-pixels. */
+  height: 25px;
+  margin-top: var(--space-6);
+  margin-right: var(--space-6);
+  padding: 0 var(--space-8);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--chrome-raised);
+  color: var(--text);
+  font-size: var(--type-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Even, for its 14px icon: 4px either side of it inside the border, and 6px above and below
+   the button in the bar. */
+.workspace-switch.single {
+  width: 24px;
+  height: 24px;
+  justify-content: center;
+  padding: 0;
+  color: var(--text-muted);
+}
+
+.workspace-switch:hover {
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+.workspace-switch svg:last-of-type:not(:first-child) {
+  color: var(--text-muted);
+}
+
+/* Odd in the switcher, as the room inside it is: on whole pixels, not half. */
+.workspace-switch .workspace-swatch {
+  width: 11px;
+  height: 11px;
+}
+
+.workspace-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-xs);
+  flex: none;
+}
+
+/* News in another workspace: a dot on the switcher's corner. */
+.workspace-news {
+  position: absolute;
+  top: calc(var(--space-2) * -1);
+  right: calc(var(--space-2) * -1);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px rgb(var(--accent-rgb) / 0.7);
+}
+
+.workspace-panel {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-12) var(--space-6) var(--space-8);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-2xl);
+  background: var(--bg-panel);
+  box-shadow: 0 16px 44px var(--shadow-strong);
+  color: var(--text);
+}
+
+.workspace-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin: 0 var(--space-4) var(--space-6);
+  padding: 0 var(--space-10);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text-faint);
+}
+
+.workspace-search:focus-within {
+  border-color: var(--accent);
+}
+
+.workspace-search input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-sm);
+}
+
+/* The open workspace: lifted a little from the rest. */
+/* The workspaces on the left, the one picked on the right (with one workspace, just that).
+   The panes fill the panel to its edges, its corners rounding them. */
+.workspace-panel:has(> .workspace-panes) {
+  padding: 0;
+}
+
+.workspace-panes {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  min-height: 248px;
+}
+
+.workspace-panes.single {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+
+.workspace-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-12) var(--space-8) var(--space-10);
+  border-right: 1px solid var(--border);
+  background: rgb(var(--overlay-rgb) / 0.03);
+}
+
+.workspace-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.workspace-nav h2 {
+  margin: 0 var(--space-8) var(--space-8);
+  color: var(--text-faint);
+  font-size: var(--type-xs);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* A workspace: picked by its background alone; the open one ticked. */
+.workspace-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 31px; /* odd, so its 9px capitals have as many pixels above them as below */
+  padding: 0 var(--space-8);
+  border: none;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.workspace-nav-item:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.workspace-nav-item.picked {
+  background: var(--bg-selected);
+  color: var(--text);
+}
+
+.workspace-nav-name {
+  flex: 1;
+}
+
+.workspace-nav-count {
+  color: var(--text-faint);
+  font-size: var(--type-sm);
+  font-weight: 400;
+}
+
+.workspace-nav-here {
+  flex: none;
+  color: var(--accent-text);
+}
+
+.workspace-nav-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  margin-top: auto;
+  padding: var(--space-12) var(--space-8) 0;
+}
+
+.workspace-nav-foot .link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.workspace-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-12) var(--space-6) var(--space-8);
+}
+
+/* The picked workspace: its name over its repositories, with what can be done with them. */
+.workspace-details header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  min-height: 44px;
+  padding: 0 var(--space-10);
+}
+
+.workspace-details header .workspace-swatch {
+  width: 12px;
+  height: 12px;
+}
+
+.workspace-details h3 {
+  margin: 0;
+  font-size: var(--type-lg);
+  font-weight: 650;
+}
+
+.workspace-keys-hint {
+  margin: var(--space-8) var(--space-10) 0;
+  color: var(--text-faint);
+  font-size: var(--type-xs);
+}
+
+.workspace-count {
+  color: var(--text-faint);
+  font-size: var(--type-sm);
+}
+
+.workspace-keys {
+  color: var(--text-faint);
+  font-family: var(--mono);
+  font-size: var(--type-xs);
+}
+
+.workspace-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-left: auto;
+  color: var(--text-muted);
+}
+
+.workspace-rows,
+.workspace-edit {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workspace-row {
+  display: grid;
+  /* The same shares in every row, so the columns line up from one to the next. */
+  grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: var(--space-10);
+  width: 100%;
+  min-height: 32px;
+  padding: 0 var(--space-10);
+  border: none;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* In search results, each row says which workspace it's in with its colour first. */
+.workspace-row:has(> .workspace-swatch) {
+  grid-template-columns: 10px minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.workspace-row:hover {
+  background: var(--bg-hover);
+}
+
+.workspace-row.open {
+  background: var(--bg-selected);
+}
+
+.workspace-row-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-row-branch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-family: var(--mono);
+  font-size: var(--type-xs);
+  white-space: nowrap;
+}
+
+.workspace-row-branch span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workspace-row-state {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.workspace-row-when {
+  color: var(--text-faint);
+  font-size: var(--type-xs);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.recent-chip.request {
+  background: rgb(var(--purple-rgb) / 0.14);
+  color: var(--purple);
+}
+
+.workspace-empty {
+  margin: 0;
+  padding: var(--space-4) var(--space-10) var(--space-8);
+  color: var(--text-faint);
+  font-size: var(--type-sm);
+}
+
+.workspace-offer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin: var(--space-4) var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+}
+
+.workspace-offer > span {
+  flex: 1;
+}
+
+.workspace-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  margin: var(--space-4) var(--space-8) 0;
+  padding-top: var(--space-10);
+  border-top: 1px solid var(--border);
+}
+
+.workspace-foot .link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.workspace-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-4) var(--space-10);
+}
+
+.workspace-form .hint {
+  margin: 0;
+}
+
+.workspace-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+}
+
+.workspace-field input,
+.workspace-edit input {
+  height: 30px;
+  padding: 0 var(--space-10);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.workspace-field input:focus,
+.workspace-edit input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.workspace-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.workspace-swatches button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: var(--on-lane);
+  cursor: pointer;
+}
+
+.workspace-swatches button.on {
+  box-shadow:
+    0 0 0 2px var(--bg-panel),
+    0 0 0 4px var(--text-muted);
+}
+
+.workspace-edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.workspace-edit li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.workspace-edit input {
+  width: 180px;
+}
+
+.workspace-form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}

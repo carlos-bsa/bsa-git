@@ -1,0 +1,901 @@
+/* Details panel */
+
+/* The side panels: a frame that opens and closes (animating its width) around a panel of
+   fixed width, so the commit list moves over smoothly and the panel's own layout doesn't
+   squeeze along the way. */
+.details-frame,
+.sidebar-frame {
+  display: flex;
+  min-width: 0;
+  flex: none;
+  overflow: hidden;
+  animation: panel-open 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* The details panel comes in from the right, the sidebar from the left. */
+.details-frame {
+  justify-content: flex-start;
+}
+
+.details-frame > * {
+  flex: none;
+  width: var(--panel-width);
+}
+
+.sidebar-frame {
+  justify-content: flex-end;
+}
+
+.details-frame.closing,
+.sidebar-frame.closing {
+  animation: panel-close 0.16s cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes panel-open {
+  from {
+    width: 0;
+    opacity: 0.6;
+  }
+}
+
+@keyframes panel-close {
+  to {
+    width: 0;
+    opacity: 0.6;
+  }
+}
+
+/* Windows, menus and popovers fade in, moving a few pixels into place. */
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes lift-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.dialog-backdrop,
+.palette-backdrop {
+  animation: backdrop-in 0.14s ease-out;
+}
+
+.dialog,
+.palette {
+  animation: rise-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.context-menu {
+  animation: drop-in 0.12s ease-out;
+}
+
+.elsewhere-panel {
+  animation: lift-in 0.14s ease-out;
+}
+
+.diff-view {
+  animation: backdrop-in 0.14s ease-out;
+}
+
+.details {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border);
+  background: var(--bg-panel);
+}
+
+.details-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 44px;
+  padding: 0 var(--space-8) 0 var(--space-16);
+  border-bottom: 1px solid var(--border);
+  flex: none;
+}
+
+.details-header .spacer {
+  flex: 1;
+}
+
+.details-label {
+  color: var(--text-faint);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  /* Odd, for its words: see --cap-pixels. */
+  height: 25px;
+  padding: 0 var(--space-8);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+}
+
+.copy-button:hover {
+  color: var(--text);
+}
+
+.details-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-20) var(--space-20) var(--space-28);
+}
+
+/* The parts after the message, each under a small heading, set apart by room, not boxes. */
+.details-section {
+  margin-top: var(--space-32);
+}
+
+.details-section-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 24px;
+  margin-bottom: var(--space-12);
+}
+
+.details .details-section-head h3 {
+  display: block;
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--type-xs);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* A part's heading folds it (DetailsSection): the heading's words, with a chevron that turns
+   down while it's open. */
+.details-fold {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  /* As tall as leaves the same room above and below its capitals. */
+  height: 20px;
+  margin-left: calc(-1 * var(--space-2));
+  padding: 0 var(--space-4) 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.details-fold:hover,
+.details-fold:focus-visible {
+  color: var(--text-secondary);
+}
+
+.details-fold > svg {
+  flex: none;
+  transform: rotate(90deg);
+  transition: transform 0.12s ease-out;
+}
+
+.folded .details-fold > svg {
+  transform: none;
+}
+
+/* Folded: the heading and one line saying what's in it, and folded parts one after another
+   close together. */
+.details-section.folded .details-section-head {
+  margin-bottom: 0;
+}
+
+.details-section.folded + .details-section.folded {
+  margin-top: var(--space-8);
+}
+
+.details-fold-summary {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  white-space: nowrap;
+}
+
+.details-fold-summary > svg {
+  flex: none;
+  margin-right: calc(var(--space-6) - var(--space-12));
+}
+
+.details-fold-summary .mono {
+  font-size: var(--type-xs);
+}
+
+.details-fold-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A pull request in the folded line: its mark in the colour of where it stands, its number and that. */
+.details-fold-request {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.details-fold-request .site-item-icon {
+  display: inline-grid;
+}
+
+.details-section-note {
+  color: var(--text-faint);
+  font-size: var(--type-sm);
+}
+
+.details-summary {
+  margin: 0;
+  font-size: var(--type-lg);
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* A commit's message written again, in place of it: the commit box's fields. */
+.message-edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.message-edit .text-input {
+  font-family: var(--font);
+}
+
+.message-edit textarea.text-input {
+  height: auto;
+  min-height: 56px;
+  padding: var(--space-8) var(--space-10);
+  resize: vertical;
+}
+
+.message-edit-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  line-height: 1.5;
+}
+
+.message-edit-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+
+/* The message's body, reflowed into paragraphs, list items and code (see lib/message.ts). */
+.details-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: var(--space-12) 0 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.body-paragraph {
+  margin: 0;
+}
+
+.body-item {
+  display: flex;
+  gap: var(--space-8);
+}
+
+/* List items follow each other closely. */
+.body-item + .body-item {
+  margin-top: calc(var(--space-4) * -1);
+}
+
+.body-marker {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.body-code {
+  margin: 0;
+  padding: var(--space-8) var(--space-10);
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  font: inherit;
+  font-size: var(--type-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.details-refs {
+  margin-bottom: var(--space-12);
+}
+
+.details-refs .ref-pills {
+  flex-wrap: wrap;
+  max-width: none;
+}
+
+/* As wide as the panel lets them (in the history they stop at 200px): a branch's whole name,
+   shortened only when even that isn't enough. */
+.details-refs .ref-pill {
+  max-width: 100%;
+}
+
+.people {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.person-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Name and email on one line; long ones are cut short with "…" (hover shows them in full). */
+.person-name {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-6);
+  min-width: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.person-full-name {
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: none;
+}
+
+.person-email {
+  min-width: 0;
+  color: var(--text-muted);
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.person-when {
+  margin-top: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: var(--space-12) var(--space-20);
+  margin: 0;
+}
+
+.meta dt {
+  color: var(--text-muted);
+}
+
+.meta dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The full SHA copies itself when clicked, as its icon says. */
+.meta .full-sha {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+  max-width: 100%;
+  margin: calc(var(--space-2) * -1) calc(var(--space-6) * -1);
+  padding: var(--space-2) var(--space-6);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--type-xs);
+  text-align: left;
+  cursor: pointer;
+}
+
+.meta .full-sha > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.meta .full-sha > svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--text-faint);
+  transition: color 120ms;
+}
+
+.meta .full-sha:hover {
+  background: var(--bg-hover);
+}
+
+.meta .full-sha:hover > svg,
+.meta .full-sha:focus-visible > svg {
+  color: var(--text-secondary);
+}
+
+.meta .full-sha.copied > svg {
+  color: var(--success-text);
+}
+
+.parents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+/* A commit's short SHA as a link: its letters trimmed (.button-label) and in its middle. */
+.sha-link {
+  display: inline-flex;
+  align-items: center;
+  /* Odd, for words at --type-sm: see --cap-pixels. */
+  height: 21px;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  color: var(--accent-text);
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+}
+
+.sha-link:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.sha-link:disabled {
+  color: var(--text-muted);
+}
+
+.files + .files {
+  border-top: none;
+  padding-top: var(--space-4);
+}
+
+.files {
+  margin-top: var(--space-16);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--border);
+}
+
+.details .details-section.files {
+  margin-top: var(--space-32);
+  padding-top: 0;
+  border-top: none;
+}
+
+.details-section .details-actions {
+  margin-top: var(--space-20);
+}
+
+.files h3 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  margin: 0 0 var(--space-8);
+  font-size: var(--type-base);
+  font-weight: 600;
+}
+
+.files .hint {
+  color: var(--text-faint);
+  font-size: var(--type-sm);
+  font-weight: 400;
+}
+
+.file-list {
+  margin: 0 calc(var(--space-8) * -1);
+  padding: 0;
+  list-style: none;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 26px;
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+
+.file:hover {
+  background: var(--bg-raised);
+}
+
+.file-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: var(--type-xs);
+  font-weight: 700;
+  flex: none;
+}
+
+.file-name {
+  flex: none;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-dir {
+  min-width: 0;
+  color: var(--text-faint);
+  font-size: var(--type-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* A long folder is cut at its start ("…Generated/Level03"): its last folders say the most. */
+  direction: rtl;
+  text-align: left;
+}
+
+/* The changed files as a tree: indented by how many folders in, with a faint line down each
+   folder's insides. */
+.file.in-tree {
+  padding-left: calc(var(--space-8) + var(--depth, 0) * var(--space-16));
+  background-image: repeating-linear-gradient(90deg, var(--border) 0 1px, transparent 1px var(--space-16));
+  background-position: calc(var(--space-8) + var(--space-6)) 0;
+  background-size: calc(var(--depth, 0) * var(--space-16)) 100%;
+  background-repeat: no-repeat;
+}
+
+.file-folder-toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.file-folder-toggle:hover {
+  color: var(--text);
+}
+
+.file-folder-name {
+  min-width: 0;
+  /* Trimmed to its capitals, so it sits in the middle (see .button-label), and clipped sideways
+     only: the tails of letters like "p" reach below the trimmed box. */
+  overflow-x: clip;
+  overflow-y: visible;
+  text-box: trim-both cap alphabetic;
+  height: var(--cap-pixels);
+  align-content: unsafe end;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  /* Like a file's folder, a long one is cut at its start: its last folders tell it apart. */
+  direction: rtl;
+  text-align: left;
+}
+
+.file-folder-chevron {
+  flex: none;
+  color: var(--text-muted);
+  transition: transform 120ms ease;
+}
+
+.file-folder-chevron.open {
+  transform: rotate(90deg);
+}
+
+.file-folder-icon {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.file-folder-counts {
+  display: inline-flex;
+  gap: var(--space-6);
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: var(--type-xs);
+}
+
+.file-folder-counts .added {
+  color: var(--added-ink);
+}
+
+.file-folder-counts .changed {
+  color: var(--modified-ink);
+}
+
+.file-folder-counts .deleted {
+  color: var(--deleted-ink);
+}
+
+/* An Unreal actor's class and level: cut at the end instead. */
+.file-dir.actor {
+  direction: ltr;
+}
+
+.more-files {
+  padding: var(--space-6) var(--space-8);
+}
+
+.details-error {
+  color: var(--danger-text);
+  overflow-wrap: anywhere;
+}
+
+/* The issues a commit mentions, with their titles and states. */
+.mentioned-issues {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: var(--space-14) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mentioned-issue {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  min-width: 0;
+  font-size: var(--type-base);
+}
+
+.mentioned-issue-key {
+  flex: none;
+  font-size: var(--type-sm);
+}
+
+.mentioned-issue-title {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Its state and the button that shows it here, together at the end of the row, their middles
+   on one line. (The row lines its text up by the letters' baseline; boxes of different
+   heights lined up that way don't line up with each other.) */
+.mentioned-issue-end {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-6);
+  margin-left: auto;
+}
+
+/* A state chip (chips.css), coloured as the pull request screen's: merged, open, or other. */
+.mentioned-issue-status.other {
+  background: var(--bg-raised);
+  color: var(--text-muted);
+}
+
+.mentioned-issue-status.merged {
+  background: rgb(var(--purple-rgb) / 0.18);
+  color: var(--purple);
+}
+
+.mentioned-issue-status.open {
+  background: rgb(var(--success-rgb) / 0.16);
+  color: var(--success-text);
+}
+
+.mentioned-issue.done .mentioned-issue-title {
+  color: var(--text-muted);
+}
+
+.field-note {
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+/* A commit's failed and running checks, in its checks' card (CommitChecks). */
+.commit-checks-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-12) calc(var(--space-8) * -1) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.commit-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-10);
+  width: 100%;
+  min-height: 32px;
+  padding: var(--space-6) var(--space-8);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+
+button.commit-check-row {
+  cursor: pointer;
+}
+
+button.commit-check-row:hover {
+  background: var(--bg-hover);
+}
+
+/* The dot, time and icon line up with the check's name, above what it said. */
+.commit-check-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: var(--space-6);
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.commit-check.success .commit-check-dot {
+  background: var(--check-success);
+}
+
+.commit-check.failure .commit-check-dot {
+  background: var(--check-failure);
+}
+
+.commit-check.pending .commit-check-dot {
+  background: var(--check-pending);
+  animation: request-pending 1.4s ease-in-out infinite;
+}
+
+.commit-check-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.commit-check-name {
+  line-height: 20px;
+}
+
+.commit-check-name,
+.commit-check-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.commit-check-detail {
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+.commit-check.failure .commit-check-detail {
+  color: var(--danger-text);
+}
+
+.commit-check-time {
+  flex: none;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.commit-check-row svg {
+  flex: none;
+  margin-top: var(--space-4);
+  color: var(--text-faint);
+}
+
+button.commit-check-row:hover svg {
+  color: var(--text-secondary);
+}
+
+
+/* List or Tree, at the end of the Changed files heading, or in the Working tree panel's header. */
+.details-section-head .files-layout {
+  margin-left: auto;
+}
+
+/* In the Working tree panel's header, before its buttons. */
+.details-header .files-layout {
+  margin-right: var(--space-4);
+}
+
+.files-layout button {
+  height: 20px;
+  padding: 0 var(--space-8);
+  font-size: var(--type-xs);
+}
+
+/* The commit whose contents are being edited, above its staged changes. */
+.editing-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-10);
+  margin: var(--space-4) 0 var(--space-10);
+  padding: var(--space-10) var(--space-12);
+  border: 1px solid rgb(var(--info-rgb) / 0.4);
+  border-radius: var(--radius-md);
+  background: rgb(var(--info-rgb) / 0.08);
+  line-height: 1.45;
+}
+
+.editing-card > svg {
+  flex: none;
+  margin-top: var(--space-2);
+  color: var(--info-text);
+}
+
+.editing-card-summary {
+  color: var(--text);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.editing-card-meta {
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+.editing-card-note {
+  margin: var(--space-6) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+}

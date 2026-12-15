@@ -1,0 +1,536 @@
+/* Commit list */
+
+.commit-list {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.list-header {
+  position: relative;
+  display: grid;
+  align-items: center;
+  /* 30px inside its border: even, for words at --type-xs (see --cap-pixels). */
+  height: 31px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text-faint);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  flex: none;
+}
+
+.list-header > div {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding: 0 var(--space-10);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* A heading's name, trimmed to its capitals so it's in the middle of the row (see .button-label). */
+.list-heading-text {
+  min-width: 0;
+  overflow-x: clip;
+  overflow-y: visible;
+  text-overflow: ellipsis;
+  text-box: trim-both cap alphabetic;
+  height: var(--cap-pixels);
+  align-content: unsafe end;
+}
+
+/* The last heading's name stops short of the View button at the end of the row. */
+.list-header > div:last-of-type {
+  padding-right: var(--space-32);
+}
+
+/* The View panel's button, at the end of the headings: what it changes is under it. */
+.list-header-view {
+  position: absolute;
+  top: 50%;
+  margin-right: var(--space-4);
+  translate: 0 -50%;
+}
+
+.list-header .refs-heading {
+  padding-left: var(--space-14);
+}
+
+.list-scroller {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.list-scroller:focus-visible {
+  outline: none;
+}
+
+.list-spacer {
+  position: relative;
+}
+
+/* The graph's lines, in a layer with the rows' columns, over the rows. */
+.graph-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: var(--list-columns);
+  pointer-events: none;
+}
+
+.graph-canvas {
+  grid-column: 2;
+  display: block;
+  pointer-events: none;
+}
+
+.commit-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: var(--list-columns);
+  align-items: center;
+}
+
+/* Each cell in its own column, also when the ones before it are hidden. */
+.commit-row > .refs-cell,
+.list-header > .refs-heading {
+  grid-column: 1;
+}
+
+.commit-row > .graph-cell,
+.list-header > .graph-heading {
+  grid-column: 2;
+}
+
+.commit-row > .description,
+.list-header > .message-heading {
+  grid-column: 3;
+}
+
+.commit-row > .author,
+.list-header > .author-heading {
+  grid-column: 4;
+}
+
+.commit-row > .date,
+.list-header > .date-heading {
+  grid-column: 5;
+}
+
+.commit-row > .sha,
+.list-header > .sha-heading {
+  grid-column: 6;
+}
+
+/* The graph column follows the lanes in view; ease the other columns along with it (but
+   not while a column is being dragged, or the list's width is changing: then they follow
+   the width frame by frame). */
+body:not(.resizing):not(.list-resizing) .commit-list:not(.graph-growing) .commit-row,
+body:not(.resizing):not(.list-resizing) .commit-list:not(.graph-growing) .list-header,
+body:not(.resizing):not(.list-resizing) .commit-list:not(.graph-growing) .graph-layer {
+  transition: grid-template-columns 160ms ease;
+}
+
+.commit-row:hover {
+  background: var(--bg-hover);
+}
+
+.commit-row.selected {
+  background: var(--bg-selected);
+}
+
+.cell {
+  min-width: 0;
+  padding: 0 var(--space-10);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.description {
+  display: flex;
+  align-items: center;
+}
+
+/* Branch and tag column: the label sits at the right edge, joined to the node by a line. */
+.refs-cell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: var(--space-8);
+}
+
+.refs-cell .ref-pills {
+  max-width: 100%;
+}
+
+.refs-cell .ref-pill:not(.more) {
+  flex: 0 1 auto;
+  max-width: none;
+}
+
+/* 21px, for its words (see --cap-pixels), in a 36px row (24px when dense): centred, it starts
+   half a pixel down. Its name's baseline is drawn on a whole CSS pixel and its edges on the
+   nearest screen pixel, so the name came out a screen pixel low at 200% ("main", 11 pixels
+   above and 9 below). A pixel of margin below moves it up onto a whole pixel. */
+:is(.refs-cell, .message-labels) .ref-pill {
+  margin-bottom: 1px;
+}
+
+/* The checked-out branch glows; the other labels stay in the background until their row is
+   hovered or selected. The labels shrink to fit, so only the glow reaches past the cell. */
+.refs-cell {
+  overflow: visible;
+}
+
+:is(.refs-cell, .message-labels) .ref-pill.current {
+  box-shadow: 0 3px 12px var(--pill-glow);
+}
+
+:is(.refs-cell, .message-labels) .ref-pill:not(.current) {
+  opacity: 0.5;
+  transition: opacity 120ms;
+}
+
+.commit-row:hover :is(.refs-cell, .message-labels) .ref-pill,
+.commit-row.selected :is(.refs-cell, .message-labels) .ref-pill {
+  opacity: 1;
+}
+
+/* Beside the message (View → Branch labels), before it: joined to the node by a line across
+   the graph's column, as in their own column. A label keeps its width, up to half the
+   message's cell, and the message gives way; a long name loses its folders first, as in the
+   column. The message's cell lets the glow show past it. */
+.commit-row > .description:has(.message-labels) {
+  overflow: visible;
+}
+
+.message-labels {
+  max-width: 50%;
+  margin-right: var(--space-8);
+}
+
+.message-labels .ref-pill:not(.more) {
+  flex: 0 1 auto;
+  max-width: 240px;
+}
+
+/* Faint by default; full strength on the hovered or selected row. */
+/* Placed in the graph's column, so it moves with it (an absolutely positioned grid item's
+   box is its column). */
+.ref-connector {
+  position: absolute;
+  grid-column: 2;
+  grid-row: 1;
+  top: 50%;
+  height: 1px;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.commit-row:hover .ref-connector,
+.commit-row.selected .ref-connector {
+  opacity: 0.9;
+}
+
+.summary {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.summary.merge {
+  color: var(--text-muted);
+}
+
+.summary.stash,
+.summary.wip {
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.change-counts {
+  display: inline-flex;
+  gap: var(--space-4);
+  margin-left: var(--space-10);
+  flex: none;
+}
+
+.change-count {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: var(--type-xs);
+  font-weight: 700;
+}
+
+.change-count.added {
+  color: var(--added-ink);
+  background: rgb(var(--added-rgb) / 0.13);
+}
+
+.change-count.modified {
+  color: var(--modified-ink);
+  background: rgb(var(--warning-rgb) / 0.13);
+}
+
+.change-count.deleted,
+.change-count.conflicted {
+  color: var(--deleted-ink);
+  background: rgb(var(--danger-rgb) / 0.13);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--text-secondary);
+}
+
+.author-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.date {
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+}
+
+.sha {
+  font-family: var(--mono);
+  font-size: var(--type-sm);
+  color: var(--text-faint);
+}
+
+.commit-row.selected .sha,
+.commit-row.selected .date {
+  color: var(--text-secondary);
+}
+
+.list-empty {
+  padding: var(--space-48) var(--space-24);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.list-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--on-bright);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  flex: none;
+}
+
+/* Centre the capitals themselves, not the font's line box: fonts put their capitals at
+   different heights in it (higher in Google Sans, lower in Segoe UI). */
+.avatar-initials {
+  text-box: trim-both cap alphabetic;
+  height: var(--cap-pixels);
+  align-content: unsafe end;
+}
+
+/* Branch and tag labels */
+
+.ref-pills {
+  display: inline-flex;
+  gap: var(--space-4);
+  min-width: 0;
+  flex: none;
+  max-width: 60%;
+}
+
+.ref-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  max-width: 200px;
+  /* Odd, for words at --type-sm: see --cap-pixels. */
+  height: 21px;
+  padding: 0 var(--space-8);
+  border: 1px solid;
+  border-radius: var(--radius-md);
+  color: var(--text);
+  font-size: var(--type-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ref-pill.current {
+  font-weight: 700;
+}
+
+.ref-pill.tag {
+  border-style: dashed;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.ref-pill.more {
+  flex: none;
+  border-color: var(--border-strong);
+  background: var(--bg-raised);
+  color: var(--text-muted);
+}
+
+.ref-pill.more.openable {
+  cursor: pointer;
+}
+
+.ref-pill.more.openable:hover {
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+.ref-name {
+  min-width: 0;
+  /* Trimmed to its capitals, so it sits in the middle (see .button-label), and clipped sideways
+     only: the tails of letters like "p" reach below the trimmed box. */
+  overflow-x: clip;
+  overflow-y: visible;
+  text-box: trim-both cap alphabetic;
+  height: var(--cap-pixels);
+  align-content: unsafe end;
+  text-overflow: ellipsis;
+}
+
+/* The folders a shortened name leaves out ("…/barbershop"). */
+.ref-name-folder {
+  opacity: 0.6;
+}
+
+.ref-where {
+  display: inline-flex;
+  gap: var(--space-2);
+  opacity: 0.75;
+}
+
+/* ↑2 ↓1: how far a local branch is from the one it tracks. */
+.ref-sync {
+  display: inline-flex;
+  flex: none;
+  gap: var(--space-4);
+  margin-left: 1px;
+  font-size: var(--type-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* In place of ↑ ↓: its upstream was rebased elsewhere with its commits. */
+.ref-sync.rebased {
+  align-items: center;
+}
+
+.ref-pill svg {
+  flex: none;
+}
+
+/* A commit's CI: passed, failed or running (in its details). */
+.ci-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.ci-dot.success {
+  background: var(--check-success);
+}
+
+.ci-dot.failure {
+  background: var(--check-failure);
+}
+
+/* Cancelled (replaced by a newer run, say): neither passed nor failed. */
+.ci-dot.cancelled {
+  background: var(--text-faint);
+}
+
+.ci-dot.pending {
+  background: var(--check-pending);
+  animation: request-pending 1.4s ease-in-out infinite;
+}
+
+/* A commit you jumped to (from the sidebar, a search, a link in the details…; CommitList,
+   ListRow): the row's edge lights up in its lane's colour (--lane), with a little glow, and
+   fades. The row's grid places it over the whole row. Nothing moves, so it's the same with
+   reduced motion. */
+.arrival {
+  position: absolute;
+  z-index: 2;
+  inset: 1px 2px;
+  grid-row: 1;
+  grid-column: 1 / -1;
+  border-radius: var(--radius-md);
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--lane) 85%, transparent),
+    0 0 8px color-mix(in srgb, var(--lane) 35%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  animation: arrival 1.2s ease-out both;
+}
+
+/* In quickly, out slowly. */
+@keyframes arrival {
+  0% {
+    opacity: 0;
+  }
+  12%,
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Editing a commit's contents: the uncommitted changes are its, it's shown as it was, and the
+   commits after it are made again when it's saved. */
+/* Its size is a small chip's (chips.css). */
+.edit-tag {
+  flex: none;
+  margin-left: var(--space-8);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+}
+
+.edit-tag.editing {
+  border-color: rgb(var(--info-rgb) / 0.6);
+  background: rgb(var(--info-rgb) / 0.12);
+  color: var(--info-text);
+}
+
+.commit-row.as-it-was .summary {
+  color: var(--text-faint);
+}

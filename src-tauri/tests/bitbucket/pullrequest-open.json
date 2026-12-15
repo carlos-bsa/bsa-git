@@ -1,0 +1,287 @@
+{
+ "comment_count": 4,
+ "task_count": 6,
+ "type": "pullrequest",
+ "id": 5647,
+ "title": "ATLAS-212: Let the review bot count as an owner",
+ "description": "Lets the review bot's approval count for the owners of `src/`.\n\nIt's named by its account ID now.",
+ "rendered": {
+  "title": {
+   "type": "rendered",
+   "raw": "ATLAS-212: Let the review bot count as an owner",
+   "markup": "markdown",
+   "html": "<p>ATLAS-212: Let the review bot count as an owner</p>"
+  },
+  "description": {
+   "type": "rendered",
+   "raw": "Lets the review bot's approval count for the owners of `src/`.\n\nIt's named by its account ID now.",
+   "markup": "markdown",
+   "html": "<p>Lets the review bot's approval count for the owners of `src/`.\n\nIt's named by its account ID now.</p>"
+  }
+ },
+ "state": "OPEN",
+ "draft": false,
+ "merge_commit": null,
+ "close_source_branch": false,
+ "closed_by": null,
+ "author": {
+  "display_name": "Theo Park",
+  "type": "user",
+  "uuid": "{0c8d85f7-783f-4852-89ed-0a2cd951be9c}",
+  "account_id": "712020:15f2fb20d728",
+  "nickname": "Theo Park",
+  "links": {
+   "avatar": {
+    "href": "https://avatar-management.example/initials/TP-1.png"
+   }
+  }
+ },
+ "reason": "",
+ "created_on": "2026-12-07T16:12:54.489741+00:00",
+ "updated_on": "2026-12-07T20:56:32.759132+00:00",
+ "destination": {
+  "branch": {
+   "name": "master"
+  },
+  "commit": {
+   "hash": "d3d92ee74d85",
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/commit/d3d92ee74d85"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui/commits/d3d92ee74d85"
+    }
+   },
+   "type": "commit"
+  },
+  "repository": {
+   "type": "repository",
+   "full_name": "northwind/atlas-ui",
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui"
+    },
+    "avatar": {
+     "href": "https://bytebucket.org/ravatar/{2f0c41aa-1d2e-4b7a-9c55-0a1b2c3d4e5f}?ts=86317"
+    }
+   },
+   "name": "atlas-ui",
+   "uuid": "{2f0c41aa-1d2e-4b7a-9c55-0a1b2c3d4e5f}"
+  }
+ },
+ "source": {
+  "branch": {
+   "name": "issue/ATLAS-212-reviewers",
+   "links": {},
+   "sync_strategies": [
+    "merge_commit",
+    "rebase"
+   ]
+  },
+  "commit": {
+   "hash": "019117301360",
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/commit/019117301360"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui/commits/019117301360"
+    }
+   },
+   "type": "commit"
+  },
+  "repository": {
+   "type": "repository",
+   "full_name": "northwind/atlas-ui",
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui"
+    },
+    "avatar": {
+     "href": "https://bytebucket.org/ravatar/{2f0c41aa-1d2e-4b7a-9c55-0a1b2c3d4e5f}?ts=86317"
+    }
+   },
+   "name": "atlas-ui",
+   "uuid": "{2f0c41aa-1d2e-4b7a-9c55-0a1b2c3d4e5f}"
+  }
+ },
+ "reviewers": [
+  {
+   "display_name": "Lena Ortiz",
+   "type": "user",
+   "uuid": "{e6ef846a-33e6-41a7-80ba-d6ee61adfc05}",
+   "account_id": "712020:9e9f15817740",
+   "nickname": "lena-ortiz",
+   "links": {
+    "avatar": {
+     "href": "https://avatar-management.example/initials/LO-1.png"
+    }
+   }
+  },
+  {
+   "display_name": "Sam Okafor",
+   "type": "user",
+   "uuid": "{3473e284-bfae-4bde-8647-e745fe7c53fe}",
+   "account_id": "712020:ecd294683765",
+   "nickname": "Sam Okafor",
+   "links": {
+    "avatar": {
+     "href": "https://avatar-management.example/initials/SO-1.png"
+    }
+   }
+  }
+ ],
+ "participants": [
+  {
+   "type": "participant",
+   "user": {
+    "display_name": "Maya Chen",
+    "type": "user",
+    "uuid": "{a249531f-f080-4260-8a01-6be368a7ad86}",
+    "account_id": "712020:ed35c4bf5a1a",
+    "nickname": "Maya Chen",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/MC-1.png"
+     }
+    }
+   },
+   "role": "PARTICIPANT",
+   "approved": true,
+   "state": "approved",
+   "participated_on": "2026-12-07T16:30:16.883465+00:00"
+  },
+  {
+   "type": "participant",
+   "user": {
+    "display_name": "studio-core-bot",
+    "type": "app_user",
+    "uuid": "{cd6bd128-b600-442f-8383-792e0ca3bb27}",
+    "account_id": "712020:eaff698a928e",
+    "nickname": "studio-core-bot",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/s-1.png"
+     }
+    },
+    "kind": "project_access_token"
+   },
+   "role": "PARTICIPANT",
+   "approved": false,
+   "state": null,
+   "participated_on": "2026-12-07T16:37:40.361782+00:00"
+  },
+  {
+   "type": "participant",
+   "user": {
+    "display_name": "Lena Ortiz",
+    "type": "user",
+    "uuid": "{e6ef846a-33e6-41a7-80ba-d6ee61adfc05}",
+    "account_id": "712020:9e9f15817740",
+    "nickname": "lena-ortiz",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/LO-1.png"
+     }
+    }
+   },
+   "role": "REVIEWER",
+   "approved": false,
+   "state": null,
+   "participated_on": "2026-12-07T20:56:32.759132+00:00"
+  },
+  {
+   "type": "participant",
+   "user": {
+    "display_name": "Sam Okafor",
+    "type": "user",
+    "uuid": "{3473e284-bfae-4bde-8647-e745fe7c53fe}",
+    "account_id": "712020:ecd294683765",
+    "nickname": "Sam Okafor",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/SO-1.png"
+     }
+    }
+   },
+   "role": "REVIEWER",
+   "approved": false,
+   "state": null,
+   "participated_on": null
+  },
+  {
+   "type": "participant",
+   "user": {
+    "display_name": "Theo Park",
+    "type": "user",
+    "uuid": "{0c8d85f7-783f-4852-89ed-0a2cd951be9c}",
+    "account_id": "712020:15f2fb20d728",
+    "nickname": "Theo Park",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/TP-1.png"
+     }
+    }
+   },
+   "role": "PARTICIPANT",
+   "approved": false,
+   "state": null,
+   "participated_on": "2026-12-07T16:25:41.873294+00:00"
+  }
+ ],
+ "links": {
+  "self": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5647"
+  },
+  "html": {
+   "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5647"
+  },
+  "commits": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5647/commits"
+  },
+  "approve": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5647/approve"
+  },
+  "request-changes": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5647/request-changes"
+  },
+  "diff": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/diff/northwind/atlas-ui:019117301360%0Dd3d92ee74d85?from_pullrequest_id=5647&topic=true&exclude_files=8d74170f-e08f-41d8-8d65-ce063fa86348"
+  },
+  "diffstat": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/diffstat/northwind/atlas-ui:019117301360%0Dd3d92ee74d85?from_pullrequest_id=5647&topic=true&exclude_files=8d74170f-e08f-41d8-8d65-ce063fa86348"
+  },
+  "comments": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5647/comments"
+  },
+  "activity": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5647/activity"
+  },
+  "merge": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5647/merge"
+  },
+  "decline": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5647/decline"
+  },
+  "statuses": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5647/statuses"
+  },
+  "mergeability_checks": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5647/mergeability/checks"
+  }
+ },
+ "summary": {
+  "type": "rendered",
+  "raw": "Lets the review bot's approval count for the owners of `src/`.\n\nIt's named by its account ID now.",
+  "markup": "markdown",
+  "html": "<p>Lets the review bot's approval count for the owners of `src/`.\n\nIt's named by its account ID now.</p>"
+ },
+ "queued": false
+}

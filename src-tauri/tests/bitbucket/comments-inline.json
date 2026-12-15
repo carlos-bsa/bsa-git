@@ -1,0 +1,135 @@
+{
+ "values": [
+  {
+   "id": 2012490935,
+   "created_on": "2026-11-11T20:04:45.331199+00:00",
+   "updated_on": "2026-11-11T20:04:45.336243+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "**Suggestion:** declare the dependency on the core styles.",
+    "markup": "markdown",
+    "html": "<p>**Suggestion:** declare the dependency on the core styles.</p>"
+   },
+   "user": {
+    "display_name": "Review Helper",
+    "type": "user",
+    "uuid": "{e8ea9f6d-9ff4-41b2-8f66-9e11fbc5a799}",
+    "account_id": "712020:c161d3869551",
+    "nickname": "Review Helper",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/RH-1.png"
+     }
+    }
+   },
+   "deleted": false,
+   "inline": {
+    "from": null,
+    "to": 234,
+    "path": "atlasplugin/src/main/resources/northwind-plugin.xml",
+    "start_from": null,
+    "start_to": null
+   },
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2012490936,
+   "created_on": "2026-11-11T20:04:46.002398+00:00",
+   "updated_on": "2026-11-11T20:04:46.008859+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "**Suggestion:** declare the dependency on the core styles.",
+    "markup": "markdown",
+    "html": "<p>**Suggestion:** declare the dependency on the core styles.</p>"
+   },
+   "user": {
+    "display_name": "Review Helper",
+    "type": "user",
+    "uuid": "{e8ea9f6d-9ff4-41b2-8f66-9e11fbc5a799}",
+    "account_id": "712020:c161d3869551",
+    "nickname": "Review Helper",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/RH-1.png"
+     }
+    }
+   },
+   "deleted": false,
+   "inline": {
+    "from": 12,
+    "to": null,
+    "path": "atlasplugin/src/main/resources/experimental/css/northwind/atlas-ui-page-typography.css",
+    "start_from": null,
+    "start_to": null
+   },
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2012490937,
+   "created_on": "2026-11-11T20:04:46.673478+00:00",
+   "updated_on": "2026-11-11T20:04:46.678733+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "**Suggestion:** declare the dependency on the core styles.",
+    "markup": "markdown",
+    "html": "<p>**Suggestion:** declare the dependency on the core styles.</p>"
+   },
+   "user": {
+    "display_name": "Review Helper",
+    "type": "user",
+    "uuid": "{e8ea9f6d-9ff4-41b2-8f66-9e11fbc5a799}",
+    "account_id": "712020:c161d3869551",
+    "nickname": "Review Helper",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/RH-1.png"
+     }
+    }
+   },
+   "deleted": false,
+   "inline": {
+    "from": null,
+    "to": 9,
+    "path": "atlasplugin/src/main/resources/experimental/css/northwind/atlas-ui-page-typography.css",
+    "start_from": null,
+    "start_to": 6
+   },
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2012491435,
+   "created_on": "2026-11-12T09:15:02.120934+00:00",
+   "updated_on": "2026-11-12T09:15:02.120934+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "Done, thanks.",
+    "markup": "markdown",
+    "html": "<p>Done, thanks.</p>"
+   },
+   "user": {
+    "display_name": "Theo Park",
+    "type": "user",
+    "uuid": "{0c8d85f7-783f-4852-89ed-0a2cd951be9c}",
+    "account_id": "712020:15f2fb20d728",
+    "nickname": "Theo Park",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/TP-1.png"
+     }
+    }
+   },
+   "deleted": false,
+   "parent": {
+    "id": 2012490935
+   },
+   "pending": false,
+   "type": "pullrequest_comment"
+  }
+ ],
+ "pagelen": 100,
+ "size": 4,
+ "page": 1
+}

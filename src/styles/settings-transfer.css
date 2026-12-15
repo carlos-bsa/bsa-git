@@ -1,0 +1,18 @@
+/* Settings in a git repository: the link, with room around it. */
+.dialog.settings-repository-window {
+  width: min(560px, 100%);
+  padding: var(--space-28) var(--space-28) var(--space-24);
+}
+
+.dialog .settings-repository-lead {
+  margin: 0 0 var(--space-24);
+  line-height: 1.55;
+}
+
+.settings-repository-window .hint {
+  margin-top: var(--space-14);
+}
+
+.settings-repository-window .dialog-buttons {
+  margin-top: var(--space-28);
+}

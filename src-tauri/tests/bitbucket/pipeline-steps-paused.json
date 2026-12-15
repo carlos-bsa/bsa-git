@@ -1,0 +1,690 @@
+{
+ "page": 1,
+ "values": [
+  {
+   "uuid": "{e95a153a-f6de-4361-ad2c-d3ee12157eb5}",
+   "name": "Setup testing resources",
+   "trigger": {
+    "type": "pipeline_step_trigger_automatic"
+   },
+   "state": {
+    "name": "COMPLETED",
+    "type": "pipeline_step_state_completed",
+    "result": {
+     "name": "SUCCESSFUL",
+     "type": "pipeline_step_state_completed_successful"
+    }
+   },
+   "started_on": "2025-06-16T06:21:14.971686284Z",
+   "completed_on": "2025-06-16T06:22:02.548273765Z",
+   "duration_in_seconds": 48,
+   "run_number": 1,
+   "image": {
+    "name": "python:3.11"
+   },
+   "maxTime": 120,
+   "build_seconds_used": 47,
+   "pipeline": {
+    "type": "pipeline",
+    "uuid": "{4a5416e4-0f3a-4730-9d6c-aa4b31829be8}"
+   },
+   "setup_commands": [
+    {
+     "commandType": "user",
+     "name": "umask 000",
+     "command": "umask 000"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"New clone commands enabled! Please refer to https://hello.atlassian.net/wiki/spaces/BB/blog/2023/12/14/3189248618/Action+Required+Bitbucket+Pipelines+git+clone+changes+and+optimisations for more details.\"",
+     "command": "echo \"New clone commands enabled! Please refer to https://hello.atlassian.net/wiki/spaces/BB/blog/2023/12/14/3189248618/Action+Required+Bitbucket+Pipelines+git+clone+changes+and+optimisations for more details.\""
+    },
+    {
+     "commandType": "user",
+     "name": "export CHECKOUT_SCRIPT='/tmp/checkout.sh'; echo '#!/bin/bash -e' > $CHECKOUT_SCRIPT; echo 'git init --quiet' >> $CHECKOUT_SCRIPT; chmod +x $CHECKOUT_SCRIPT",
+     "command": "export CHECKOUT_SCRIPT='/tmp/checkout.sh'; echo '#!/bin/bash -e' > $CHECKOUT_SCRIPT; echo 'git init --quiet' >> $CHECKOUT_SCRIPT; chmod +x $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"git remote add origin https://x-token-auth:{access_token}@bbc-scm-git-backend.us-east-1.prod.atl-paas.net/$BITBUCKET_REPO_FULL_NAME.git\" >> $CHECKOUT_SCRIPT",
+     "command": "echo \"git remote add origin https://x-token-auth:{access_token}@bbc-scm-git-backend.us-east-1.prod.atl-paas.net/$BITBUCKET_REPO_FULL_NAME.git\" >> $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"GIT_LFS_SKIP_SMUDGE=1 git fetch origin \\\"113ce9372ea0e7558fc7134f1588d440e0a4b645:refs/remotes/origin/feature/BCAT-5931\\\" --no-tags --depth 1 \" >> $CHECKOUT_SCRIPT",
+     "command": "echo \"GIT_LFS_SKIP_SMUDGE=1 git fetch origin \\\"113ce9372ea0e7558fc7134f1588d440e0a4b645:refs/remotes/origin/feature/BCAT-5931\\\" --no-tags --depth 1 \" >> $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"GIT_LFS_SKIP_SMUDGE=1 git checkout -B \\\"feature/BCAT-5931\\\" \\\"refs/remotes/origin/feature/BCAT-5931\\\"\" >> $CHECKOUT_SCRIPT",
+     "command": "echo \"GIT_LFS_SKIP_SMUDGE=1 git checkout -B \\\"feature/BCAT-5931\\\" \\\"refs/remotes/origin/feature/BCAT-5931\\\"\" >> $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "retry 6 $CHECKOUT_SCRIPT",
+     "command": "retry 6 $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "git config user.name bitbucket-pipelines",
+     "command": "git config user.name bitbucket-pipelines"
+    },
+    {
+     "commandType": "user",
+     "name": "git config user.email commits-noreply@bitbucket.org",
+     "command": "git config user.email commits-noreply@bitbucket.org"
+    },
+    {
+     "commandType": "user",
+     "name": "git config push.default current",
+     "command": "git config push.default current"
+    },
+    {
+     "commandType": "user",
+     "name": "git config http.${BITBUCKET_GIT_HTTP_ORIGIN}.proxy http://localhost:29418/",
+     "command": "git config http.${BITBUCKET_GIT_HTTP_ORIGIN}.proxy http://localhost:29418/"
+    },
+    {
+     "commandType": "user",
+     "name": "git remote set-url origin http://bitbucket.org/$BITBUCKET_REPO_FULL_NAME",
+     "command": "git remote set-url origin http://bitbucket.org/$BITBUCKET_REPO_FULL_NAME"
+    },
+    {
+     "commandType": "user",
+     "name": "git reflog expire --expire=all --all",
+     "command": "git reflog expire --expire=all --all"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \".bitbucket/pipelines/generated\" >> .git/info/exclude",
+     "command": "echo \".bitbucket/pipelines/generated\" >> .git/info/exclude"
+    },
+    {
+     "commandType": "user",
+     "name": "chmod 777 $BUILD_DIR",
+     "command": "chmod 777 $BUILD_DIR"
+    }
+   ],
+   "script_commands": [
+    {
+     "commandType": "user",
+     "name": "STACK_NAME=\"bbci-pipes-test-infrastructure-s3-${BITBUCKET_BUILD_NUMBER}\"",
+     "command": "STACK_NAME=\"bbci-pipes-test-infrastructure-s3-${BITBUCKET_BUILD_NUMBER}\""
+    },
+    {
+     "commandType": "user",
+     "name": "S3_BUCKET=\"bbci-pipes-test-s3-${BITBUCKET_BUILD_NUMBER}\"",
+     "command": "S3_BUCKET=\"bbci-pipes-test-s3-${BITBUCKET_BUILD_NUMBER}\""
+    },
+    {
+     "commandType": "user",
+     "name": "pipe: atlassian/aws-cloudformation-deploy:0.20.1",
+     "command": "pipe: atlassian/aws-cloudformation-deploy:0.20.1"
+    }
+   ],
+   "teardown_commands": [
+    {
+     "commandType": "system",
+     "name": "Upload Artifacts",
+     "command": "echo \"Uploading artifacts\"",
+     "action": "UPLOAD_ARTIFACTS"
+    },
+    {
+     "commandType": "system",
+     "name": "Upload Metrics",
+     "command": "echo \"Uploading metrics\"",
+     "action": "UPLOAD_METRICS"
+    },
+    {
+     "commandType": "system",
+     "name": "Process Test Reports",
+     "command": "echo \"Processing test reports\"",
+     "action": "PROCESS_TEST_REPORTS"
+    }
+   ],
+   "type": "pipeline_step"
+  },
+  {
+   "uuid": "{96f2aeb5-b787-4e19-9568-1f1360e451b9}",
+   "name": "Test",
+   "trigger": {
+    "type": "pipeline_step_trigger_automatic"
+   },
+   "state": {
+    "name": "COMPLETED",
+    "type": "pipeline_step_state_completed",
+    "result": {
+     "name": "SUCCESSFUL",
+     "type": "pipeline_step_state_completed_successful"
+    }
+   },
+   "started_on": "2025-06-16T06:23:28.172406244Z",
+   "completed_on": "2025-06-16T06:26:03.038965361Z",
+   "duration_in_seconds": 155,
+   "run_number": 1,
+   "image": {
+    "name": "python:3.11"
+   },
+   "maxTime": 120,
+   "build_seconds_used": 154,
+   "pipeline": {
+    "type": "pipeline",
+    "uuid": "{4a5416e4-0f3a-4730-9d6c-aa4b31829be8}"
+   },
+   "setup_commands": [
+    {
+     "commandType": "user",
+     "name": "umask 000",
+     "command": "umask 000"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"New clone commands enabled! Please refer to https://hello.atlassian.net/wiki/spaces/BB/blog/2023/12/14/3189248618/Action+Required+Bitbucket+Pipelines+git+clone+changes+and+optimisations for more details.\"",
+     "command": "echo \"New clone commands enabled! Please refer to https://hello.atlassian.net/wiki/spaces/BB/blog/2023/12/14/3189248618/Action+Required+Bitbucket+Pipelines+git+clone+changes+and+optimisations for more details.\""
+    },
+    {
+     "commandType": "user",
+     "name": "export CHECKOUT_SCRIPT='/tmp/checkout.sh'; echo '#!/bin/bash -e' > $CHECKOUT_SCRIPT; echo 'git init --quiet' >> $CHECKOUT_SCRIPT; chmod +x $CHECKOUT_SCRIPT",
+     "command": "export CHECKOUT_SCRIPT='/tmp/checkout.sh'; echo '#!/bin/bash -e' > $CHECKOUT_SCRIPT; echo 'git init --quiet' >> $CHECKOUT_SCRIPT; chmod +x $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"git remote add origin https://x-token-auth:{access_token}@bbc-scm-git-backend.us-east-1.prod.atl-paas.net/$BITBUCKET_REPO_FULL_NAME.git\" >> $CHECKOUT_SCRIPT",
+     "command": "echo \"git remote add origin https://x-token-auth:{access_token}@bbc-scm-git-backend.us-east-1.prod.atl-paas.net/$BITBUCKET_REPO_FULL_NAME.git\" >> $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"GIT_LFS_SKIP_SMUDGE=1 git fetch origin \\\"113ce9372ea0e7558fc7134f1588d440e0a4b645:refs/remotes/origin/feature/BCAT-5931\\\" --no-tags --depth 1 \" >> $CHECKOUT_SCRIPT",
+     "command": "echo \"GIT_LFS_SKIP_SMUDGE=1 git fetch origin \\\"113ce9372ea0e7558fc7134f1588d440e0a4b645:refs/remotes/origin/feature/BCAT-5931\\\" --no-tags --depth 1 \" >> $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"GIT_LFS_SKIP_SMUDGE=1 git checkout -B \\\"feature/BCAT-5931\\\" \\\"refs/remotes/origin/feature/BCAT-5931\\\"\" >> $CHECKOUT_SCRIPT",
+     "command": "echo \"GIT_LFS_SKIP_SMUDGE=1 git checkout -B \\\"feature/BCAT-5931\\\" \\\"refs/remotes/origin/feature/BCAT-5931\\\"\" >> $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "retry 6 $CHECKOUT_SCRIPT",
+     "command": "retry 6 $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "git config user.name bitbucket-pipelines",
+     "command": "git config user.name bitbucket-pipelines"
+    },
+    {
+     "commandType": "user",
+     "name": "git config user.email commits-noreply@bitbucket.org",
+     "command": "git config user.email commits-noreply@bitbucket.org"
+    },
+    {
+     "commandType": "user",
+     "name": "git config push.default current",
+     "command": "git config push.default current"
+    },
+    {
+     "commandType": "user",
+     "name": "git config http.${BITBUCKET_GIT_HTTP_ORIGIN}.proxy http://localhost:29418/",
+     "command": "git config http.${BITBUCKET_GIT_HTTP_ORIGIN}.proxy http://localhost:29418/"
+    },
+    {
+     "commandType": "user",
+     "name": "git remote set-url origin http://bitbucket.org/$BITBUCKET_REPO_FULL_NAME",
+     "command": "git remote set-url origin http://bitbucket.org/$BITBUCKET_REPO_FULL_NAME"
+    },
+    {
+     "commandType": "user",
+     "name": "git reflog expire --expire=all --all",
+     "command": "git reflog expire --expire=all --all"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \".bitbucket/pipelines/generated\" >> .git/info/exclude",
+     "command": "echo \".bitbucket/pipelines/generated\" >> .git/info/exclude"
+    },
+    {
+     "commandType": "user",
+     "name": "chmod 777 $BUILD_DIR",
+     "command": "chmod 777 $BUILD_DIR"
+    }
+   ],
+   "script_commands": [
+    {
+     "commandType": "user",
+     "name": "pip install -r test/requirements.txt",
+     "command": "pip install -r test/requirements.txt"
+    },
+    {
+     "commandType": "user",
+     "name": "flake8 --ignore E501,E125",
+     "command": "flake8 --ignore E501,E125"
+    },
+    {
+     "commandType": "user",
+     "name": "pytest test/test.py --verbose --capture=no",
+     "command": "pytest test/test.py --verbose --capture=no"
+    }
+   ],
+   "teardown_commands": [
+    {
+     "commandType": "system",
+     "name": "Upload Metrics",
+     "command": "echo \"Uploading metrics\"",
+     "action": "UPLOAD_METRICS"
+    },
+    {
+     "commandType": "system",
+     "name": "Process Test Reports",
+     "command": "echo \"Processing test reports\"",
+     "action": "PROCESS_TEST_REPORTS"
+    }
+   ],
+   "type": "pipeline_step"
+  },
+  {
+   "uuid": "{23b35dda-3012-4e2e-a668-4b319d8601df}",
+   "name": "Lint the Dockerfile",
+   "trigger": {
+    "type": "pipeline_step_trigger_automatic"
+   },
+   "state": {
+    "name": "COMPLETED",
+    "type": "pipeline_step_state_completed",
+    "result": {
+     "name": "SUCCESSFUL",
+     "type": "pipeline_step_state_completed_successful"
+    }
+   },
+   "started_on": "2025-06-16T06:23:12.032316403Z",
+   "completed_on": "2025-06-16T06:24:27.763072382Z",
+   "duration_in_seconds": 76,
+   "run_number": 1,
+   "image": {
+    "name": "hadolint/hadolint:latest-debian"
+   },
+   "maxTime": 120,
+   "build_seconds_used": 75,
+   "pipeline": {
+    "type": "pipeline",
+    "uuid": "{4a5416e4-0f3a-4730-9d6c-aa4b31829be8}"
+   },
+   "setup_commands": [
+    {
+     "commandType": "user",
+     "name": "umask 000",
+     "command": "umask 000"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"New clone commands enabled! Please refer to https://hello.atlassian.net/wiki/spaces/BB/blog/2023/12/14/3189248618/Action+Required+Bitbucket+Pipelines+git+clone+changes+and+optimisations for more details.\"",
+     "command": "echo \"New clone commands enabled! Please refer to https://hello.atlassian.net/wiki/spaces/BB/blog/2023/12/14/3189248618/Action+Required+Bitbucket+Pipelines+git+clone+changes+and+optimisations for more details.\""
+    },
+    {
+     "commandType": "user",
+     "name": "export CHECKOUT_SCRIPT='/tmp/checkout.sh'; echo '#!/bin/bash -e' > $CHECKOUT_SCRIPT; echo 'git init --quiet' >> $CHECKOUT_SCRIPT; chmod +x $CHECKOUT_SCRIPT",
+     "command": "export CHECKOUT_SCRIPT='/tmp/checkout.sh'; echo '#!/bin/bash -e' > $CHECKOUT_SCRIPT; echo 'git init --quiet' >> $CHECKOUT_SCRIPT; chmod +x $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"git remote add origin https://x-token-auth:{access_token}@bbc-scm-git-backend.us-east-1.prod.atl-paas.net/$BITBUCKET_REPO_FULL_NAME.git\" >> $CHECKOUT_SCRIPT",
+     "command": "echo \"git remote add origin https://x-token-auth:{access_token}@bbc-scm-git-backend.us-east-1.prod.atl-paas.net/$BITBUCKET_REPO_FULL_NAME.git\" >> $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"GIT_LFS_SKIP_SMUDGE=1 git fetch origin \\\"113ce9372ea0e7558fc7134f1588d440e0a4b645:refs/remotes/origin/feature/BCAT-5931\\\" --no-tags --depth 1 \" >> $CHECKOUT_SCRIPT",
+     "command": "echo \"GIT_LFS_SKIP_SMUDGE=1 git fetch origin \\\"113ce9372ea0e7558fc7134f1588d440e0a4b645:refs/remotes/origin/feature/BCAT-5931\\\" --no-tags --depth 1 \" >> $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"GIT_LFS_SKIP_SMUDGE=1 git checkout -B \\\"feature/BCAT-5931\\\" \\\"refs/remotes/origin/feature/BCAT-5931\\\"\" >> $CHECKOUT_SCRIPT",
+     "command": "echo \"GIT_LFS_SKIP_SMUDGE=1 git checkout -B \\\"feature/BCAT-5931\\\" \\\"refs/remotes/origin/feature/BCAT-5931\\\"\" >> $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "retry 6 $CHECKOUT_SCRIPT",
+     "command": "retry 6 $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "git config user.name bitbucket-pipelines",
+     "command": "git config user.name bitbucket-pipelines"
+    },
+    {
+     "commandType": "user",
+     "name": "git config user.email commits-noreply@bitbucket.org",
+     "command": "git config user.email commits-noreply@bitbucket.org"
+    },
+    {
+     "commandType": "user",
+     "name": "git config push.default current",
+     "command": "git config push.default current"
+    },
+    {
+     "commandType": "user",
+     "name": "git config http.${BITBUCKET_GIT_HTTP_ORIGIN}.proxy http://localhost:29418/",
+     "command": "git config http.${BITBUCKET_GIT_HTTP_ORIGIN}.proxy http://localhost:29418/"
+    },
+    {
+     "commandType": "user",
+     "name": "git remote set-url origin http://bitbucket.org/$BITBUCKET_REPO_FULL_NAME",
+     "command": "git remote set-url origin http://bitbucket.org/$BITBUCKET_REPO_FULL_NAME"
+    },
+    {
+     "commandType": "user",
+     "name": "git reflog expire --expire=all --all",
+     "command": "git reflog expire --expire=all --all"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \".bitbucket/pipelines/generated\" >> .git/info/exclude",
+     "command": "echo \".bitbucket/pipelines/generated\" >> .git/info/exclude"
+    },
+    {
+     "commandType": "user",
+     "name": "chmod 777 $BUILD_DIR",
+     "command": "chmod 777 $BUILD_DIR"
+    }
+   ],
+   "script_commands": [
+    {
+     "commandType": "user",
+     "name": "hadolint Dockerfile",
+     "command": "hadolint Dockerfile"
+    }
+   ],
+   "teardown_commands": [
+    {
+     "commandType": "system",
+     "name": "Upload Metrics",
+     "command": "echo \"Uploading metrics\"",
+     "action": "UPLOAD_METRICS"
+    },
+    {
+     "commandType": "system",
+     "name": "Process Test Reports",
+     "command": "echo \"Processing test reports\"",
+     "action": "PROCESS_TEST_REPORTS"
+    }
+   ],
+   "type": "pipeline_step"
+  },
+  {
+   "uuid": "{b2874668-2c63-423a-b655-337295b0dac5}",
+   "name": "Security Scan",
+   "trigger": {
+    "type": "pipeline_step_trigger_automatic"
+   },
+   "state": {
+    "name": "COMPLETED",
+    "type": "pipeline_step_state_completed",
+    "result": {
+     "name": "SUCCESSFUL",
+     "type": "pipeline_step_state_completed_successful"
+    }
+   },
+   "started_on": "2025-06-16T06:23:08.501768747Z",
+   "completed_on": "2025-06-16T06:24:46.749286865Z",
+   "duration_in_seconds": 98,
+   "run_number": 1,
+   "image": {
+    "name": "python:3.11"
+   },
+   "maxTime": 120,
+   "build_seconds_used": 98,
+   "pipeline": {
+    "type": "pipeline",
+    "uuid": "{4a5416e4-0f3a-4730-9d6c-aa4b31829be8}"
+   },
+   "setup_commands": [
+    {
+     "commandType": "user",
+     "name": "umask 000",
+     "command": "umask 000"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"New clone commands enabled! Please refer to https://hello.atlassian.net/wiki/spaces/BB/blog/2023/12/14/3189248618/Action+Required+Bitbucket+Pipelines+git+clone+changes+and+optimisations for more details.\"",
+     "command": "echo \"New clone commands enabled! Please refer to https://hello.atlassian.net/wiki/spaces/BB/blog/2023/12/14/3189248618/Action+Required+Bitbucket+Pipelines+git+clone+changes+and+optimisations for more details.\""
+    },
+    {
+     "commandType": "user",
+     "name": "export CHECKOUT_SCRIPT='/tmp/checkout.sh'; echo '#!/bin/bash -e' > $CHECKOUT_SCRIPT; echo 'git init --quiet' >> $CHECKOUT_SCRIPT; chmod +x $CHECKOUT_SCRIPT",
+     "command": "export CHECKOUT_SCRIPT='/tmp/checkout.sh'; echo '#!/bin/bash -e' > $CHECKOUT_SCRIPT; echo 'git init --quiet' >> $CHECKOUT_SCRIPT; chmod +x $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"git remote add origin https://x-token-auth:{access_token}@bbc-scm-git-backend.us-east-1.prod.atl-paas.net/$BITBUCKET_REPO_FULL_NAME.git\" >> $CHECKOUT_SCRIPT",
+     "command": "echo \"git remote add origin https://x-token-auth:{access_token}@bbc-scm-git-backend.us-east-1.prod.atl-paas.net/$BITBUCKET_REPO_FULL_NAME.git\" >> $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"GIT_LFS_SKIP_SMUDGE=1 git fetch origin \\\"113ce9372ea0e7558fc7134f1588d440e0a4b645:refs/remotes/origin/feature/BCAT-5931\\\" --no-tags --depth 1 \" >> $CHECKOUT_SCRIPT",
+     "command": "echo \"GIT_LFS_SKIP_SMUDGE=1 git fetch origin \\\"113ce9372ea0e7558fc7134f1588d440e0a4b645:refs/remotes/origin/feature/BCAT-5931\\\" --no-tags --depth 1 \" >> $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"GIT_LFS_SKIP_SMUDGE=1 git checkout -B \\\"feature/BCAT-5931\\\" \\\"refs/remotes/origin/feature/BCAT-5931\\\"\" >> $CHECKOUT_SCRIPT",
+     "command": "echo \"GIT_LFS_SKIP_SMUDGE=1 git checkout -B \\\"feature/BCAT-5931\\\" \\\"refs/remotes/origin/feature/BCAT-5931\\\"\" >> $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "retry 6 $CHECKOUT_SCRIPT",
+     "command": "retry 6 $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "git config user.name bitbucket-pipelines",
+     "command": "git config user.name bitbucket-pipelines"
+    },
+    {
+     "commandType": "user",
+     "name": "git config user.email commits-noreply@bitbucket.org",
+     "command": "git config user.email commits-noreply@bitbucket.org"
+    },
+    {
+     "commandType": "user",
+     "name": "git config push.default current",
+     "command": "git config push.default current"
+    },
+    {
+     "commandType": "user",
+     "name": "git config http.${BITBUCKET_GIT_HTTP_ORIGIN}.proxy http://localhost:29418/",
+     "command": "git config http.${BITBUCKET_GIT_HTTP_ORIGIN}.proxy http://localhost:29418/"
+    },
+    {
+     "commandType": "user",
+     "name": "git remote set-url origin http://bitbucket.org/$BITBUCKET_REPO_FULL_NAME",
+     "command": "git remote set-url origin http://bitbucket.org/$BITBUCKET_REPO_FULL_NAME"
+    },
+    {
+     "commandType": "user",
+     "name": "git reflog expire --expire=all --all",
+     "command": "git reflog expire --expire=all --all"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \".bitbucket/pipelines/generated\" >> .git/info/exclude",
+     "command": "echo \".bitbucket/pipelines/generated\" >> .git/info/exclude"
+    },
+    {
+     "commandType": "user",
+     "name": "chmod 777 $BUILD_DIR",
+     "command": "chmod 777 $BUILD_DIR"
+    }
+   ],
+   "script_commands": [
+    {
+     "commandType": "user",
+     "name": "pipe: atlassian/git-secrets-scan:3.1.0",
+     "command": "pipe: atlassian/git-secrets-scan:3.1.0"
+    }
+   ],
+   "teardown_commands": [
+    {
+     "commandType": "system",
+     "name": "Upload Artifacts",
+     "command": "echo \"Uploading artifacts\"",
+     "action": "UPLOAD_ARTIFACTS"
+    },
+    {
+     "commandType": "system",
+     "name": "Upload Metrics",
+     "command": "echo \"Uploading metrics\"",
+     "action": "UPLOAD_METRICS"
+    },
+    {
+     "commandType": "system",
+     "name": "Process Test Reports",
+     "command": "echo \"Processing test reports\"",
+     "action": "PROCESS_TEST_REPORTS"
+    }
+   ],
+   "type": "pipeline_step"
+  },
+  {
+   "uuid": "{89d719e8-d1e4-48bc-904b-eeab98e38e69}",
+   "name": "Release development version",
+   "trigger": {
+    "type": "pipeline_step_trigger_manual",
+    "triggerer": {
+     "type": "user"
+    }
+   },
+   "state": {
+    "name": "PENDING",
+    "type": "pipeline_step_state_pending",
+    "stage": {
+     "name": "PAUSED",
+     "type": "pipeline_step_state_pending_paused"
+    }
+   },
+   "run_number": 1,
+   "image": {
+    "name": "python:3.10"
+   },
+   "maxTime": 120,
+   "build_seconds_used": 0,
+   "pipeline": {
+    "type": "pipeline",
+    "uuid": "{4a5416e4-0f3a-4730-9d6c-aa4b31829be8}"
+   },
+   "setup_commands": [
+    {
+     "commandType": "user",
+     "name": "umask 000",
+     "command": "umask 000"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"New clone commands enabled! Please refer to https://hello.atlassian.net/wiki/spaces/BB/blog/2023/12/14/3189248618/Action+Required+Bitbucket+Pipelines+git+clone+changes+and+optimisations for more details.\"",
+     "command": "echo \"New clone commands enabled! Please refer to https://hello.atlassian.net/wiki/spaces/BB/blog/2023/12/14/3189248618/Action+Required+Bitbucket+Pipelines+git+clone+changes+and+optimisations for more details.\""
+    },
+    {
+     "commandType": "user",
+     "name": "export CHECKOUT_SCRIPT='/tmp/checkout.sh'; echo '#!/bin/bash -e' > $CHECKOUT_SCRIPT; echo 'git init --quiet' >> $CHECKOUT_SCRIPT; chmod +x $CHECKOUT_SCRIPT",
+     "command": "export CHECKOUT_SCRIPT='/tmp/checkout.sh'; echo '#!/bin/bash -e' > $CHECKOUT_SCRIPT; echo 'git init --quiet' >> $CHECKOUT_SCRIPT; chmod +x $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"git remote add origin https://x-token-auth:{access_token}@bbc-scm-git-backend.us-east-1.prod.atl-paas.net/$BITBUCKET_REPO_FULL_NAME.git\" >> $CHECKOUT_SCRIPT",
+     "command": "echo \"git remote add origin https://x-token-auth:{access_token}@bbc-scm-git-backend.us-east-1.prod.atl-paas.net/$BITBUCKET_REPO_FULL_NAME.git\" >> $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"GIT_LFS_SKIP_SMUDGE=1 git fetch origin \\\"113ce9372ea0e7558fc7134f1588d440e0a4b645:refs/remotes/origin/feature/BCAT-5931\\\" --no-tags --depth 1 \" >> $CHECKOUT_SCRIPT",
+     "command": "echo \"GIT_LFS_SKIP_SMUDGE=1 git fetch origin \\\"113ce9372ea0e7558fc7134f1588d440e0a4b645:refs/remotes/origin/feature/BCAT-5931\\\" --no-tags --depth 1 \" >> $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \"GIT_LFS_SKIP_SMUDGE=1 git checkout -B \\\"feature/BCAT-5931\\\" \\\"refs/remotes/origin/feature/BCAT-5931\\\"\" >> $CHECKOUT_SCRIPT",
+     "command": "echo \"GIT_LFS_SKIP_SMUDGE=1 git checkout -B \\\"feature/BCAT-5931\\\" \\\"refs/remotes/origin/feature/BCAT-5931\\\"\" >> $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "retry 6 $CHECKOUT_SCRIPT",
+     "command": "retry 6 $CHECKOUT_SCRIPT"
+    },
+    {
+     "commandType": "user",
+     "name": "git config user.name bitbucket-pipelines",
+     "command": "git config user.name bitbucket-pipelines"
+    },
+    {
+     "commandType": "user",
+     "name": "git config user.email commits-noreply@bitbucket.org",
+     "command": "git config user.email commits-noreply@bitbucket.org"
+    },
+    {
+     "commandType": "user",
+     "name": "git config push.default current",
+     "command": "git config push.default current"
+    },
+    {
+     "commandType": "user",
+     "name": "git config http.${BITBUCKET_GIT_HTTP_ORIGIN}.proxy http://localhost:29418/",
+     "command": "git config http.${BITBUCKET_GIT_HTTP_ORIGIN}.proxy http://localhost:29418/"
+    },
+    {
+     "commandType": "user",
+     "name": "git remote set-url origin http://bitbucket.org/$BITBUCKET_REPO_FULL_NAME",
+     "command": "git remote set-url origin http://bitbucket.org/$BITBUCKET_REPO_FULL_NAME"
+    },
+    {
+     "commandType": "user",
+     "name": "git reflog expire --expire=all --all",
+     "command": "git reflog expire --expire=all --all"
+    },
+    {
+     "commandType": "user",
+     "name": "echo \".bitbucket/pipelines/generated\" >> .git/info/exclude",
+     "command": "echo \".bitbucket/pipelines/generated\" >> .git/info/exclude"
+    },
+    {
+     "commandType": "user",
+     "name": "chmod 777 $BUILD_DIR",
+     "command": "chmod 777 $BUILD_DIR"
+    }
+   ],
+   "script_commands": [
+    {
+     "commandType": "user",
+     "name": "pip install semversioner",
+     "command": "pip install semversioner"
+    },
+    {
+     "commandType": "user",
+     "name": "VERSION=$(semversioner current-version).${BITBUCKET_BUILD_NUMBER}-dev",
+     "command": "VERSION=$(semversioner current-version).${BITBUCKET_BUILD_NUMBER}-dev"
+    },
+    {
+     "commandType": "user",
+     "name": "pipe: atlassian/bitbucket-pipe-release:5.8.0",
+     "command": "pipe: atlassian/bitbucket-pipe-release:5.8.0"
+    }
+   ],
+   "teardown_commands": [
+    {
+     "commandType": "system",
+     "name": "Upload Artifacts",
+     "command": "echo \"Uploading artifacts\"",
+     "action": "UPLOAD_ARTIFACTS"
+    },
+    {
+     "commandType": "system",
+     "name": "Upload Metrics",
+     "command": "echo \"Uploading metrics\"",
+     "action": "UPLOAD_METRICS"
+    },
+    {
+     "commandType": "system",
+     "name": "Process Test Reports",
+     "command": "echo \"Processing test reports\"",
+     "action": "PROCESS_TEST_REPORTS"
+    }
+   ],
+   "type": "pipeline_step"
+  }
+ ],
+ "size": 5,
+ "pagelen": 5
+}

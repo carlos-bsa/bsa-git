@@ -1,0 +1,49 @@
+{
+  "values": [
+    {
+      "id": 5634,
+      "title": "Upmerge release/9.12.x into release/10.2.x",
+      "state": "MERGED",
+      "draft": false,
+      "merge_commit": {
+        "hash": "b07927aa66893278cc2a3cdefca8859e70245945",
+        "date": "2026-12-07T11:28:13+00:00"
+      },
+      "author": {
+        "nickname": "studio-review-bot"
+      },
+      "created_on": "2026-12-04T11:53:55.981794+00:00",
+      "updated_on": "2026-12-07T11:28:19.446790+00:00"
+    },
+    {
+      "id": 5633,
+      "title": "DOCS-4348: bump DOMPurify to 3.5.1 on Atlas 10.2.x",
+      "state": "MERGED",
+      "draft": false,
+      "merge_commit": {
+        "hash": "9140b220129b616325949648cdd4392ceaff105b",
+        "date": "2026-12-07T09:01:09+00:00"
+      },
+      "author": {
+        "nickname": "Rosa Bell"
+      },
+      "created_on": "2026-12-04T11:53:08.368800+00:00",
+      "updated_on": "2026-12-07T09:01:12.694039+00:00"
+    },
+    {
+      "id": 5628,
+      "title": "ATLAS-5524 | fix(select): keep options that arrive after upgrade",
+      "state": "MERGED",
+      "draft": false,
+      "merge_commit": {
+        "hash": "8209363276a520cadb2f5dc691477d909bd68605",
+        "date": "2026-12-04T14:27:44+00:00"
+      },
+      "author": {
+        "nickname": "Kai Okafor"
+      },
+      "created_on": "2026-12-02T14:52:10.227343+00:00",
+      "updated_on": "2026-12-05T07:57:32.979567+00:00"
+    }
+  ]
+}

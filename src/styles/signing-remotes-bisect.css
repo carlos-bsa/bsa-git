@@ -1,0 +1,250 @@
+/* A signed commit's mark, in its details. */
+.signature-line {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+  cursor: help;
+}
+
+.signature-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex: none;
+  padding: 1px var(--space-8) 1px var(--space-6);
+  border: 1px solid;
+  border-radius: var(--radius-pill);
+  font-size: var(--type-sm);
+  font-weight: 600;
+}
+
+.signature-mark.good {
+  border-color: rgb(var(--success-rgb) / 0.45);
+  background: rgb(var(--success-rgb) / 0.1);
+  color: var(--success-text);
+}
+
+.signature-mark.neutral {
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.signature-mark.warning {
+  border-color: rgb(var(--warning-rgb) / 0.45);
+  background: rgb(var(--warning-rgb) / 0.1);
+  color: var(--warning-text);
+}
+
+.signature-mark.bad {
+  border-color: rgb(var(--danger-rgb) / 0.45);
+  background: rgb(var(--danger-rgb) / 0.1);
+  color: var(--danger-text);
+}
+
+.signature-signer {
+  min-width: 0;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.signing-key {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Remotes, in a repository's settings. */
+.remote-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: min(360px, 100%);
+}
+
+.remote-form-buttons,
+.remote-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-6);
+}
+
+.remote-confirm {
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+/* Bisecting: the bar, its buttons, and the commits marked in the list. */
+.bisect-bar > svg {
+  flex: none;
+  color: var(--accent-ink);
+}
+
+.bisect-bar.found {
+  border-color: rgb(var(--danger-rgb) / 0.35);
+}
+
+.bisect-left {
+  color: var(--text-muted);
+}
+
+.bisect-button {
+  height: 32px;
+  padding: 0 var(--space-16);
+  border: 1px solid;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+.bisect-button.good {
+  border-color: rgb(var(--success-rgb) / 0.5);
+  background: rgb(var(--success-rgb) / 0.12);
+  color: var(--success-text);
+}
+
+.bisect-button.bad {
+  border-color: rgb(var(--danger-rgb) / 0.5);
+  background: rgb(var(--danger-rgb) / 0.12);
+  color: var(--danger-text);
+}
+
+.bisect-button:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.bisect-tag {
+  flex: none;
+  margin-right: var(--space-8);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-sm);
+  font-size: var(--type-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.bisect-tag.good {
+  background: rgb(var(--success-rgb) / 0.16);
+  color: var(--success-text);
+}
+
+.bisect-tag.bad,
+.bisect-tag.found {
+  background: rgb(var(--danger-rgb) / 0.16);
+  color: var(--danger-text);
+}
+
+.bisect-tag.found {
+  box-shadow: inset 0 0 0 1px rgb(var(--danger-rgb) / 0.6);
+}
+
+.bisect-tag.skipped {
+  background: var(--bg-raised);
+  color: var(--text-muted);
+}
+
+.bisect-ends {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-6) var(--space-12);
+  margin: 0 0 var(--space-12);
+}
+
+.bisect-ends dt {
+  font-weight: 600;
+}
+
+.bisect-ends dt.good {
+  color: var(--success-text);
+}
+
+.bisect-ends dt.bad {
+  color: var(--danger-text);
+}
+
+.bisect-ends dd {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The commit that worked, chosen from tags and recent commits (from the menu bar). */
+.bisect-ends dd:has(.bisect-good) {
+  overflow: visible;
+}
+
+.bisect-good {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Recent repositories: where each stands now. */
+.recent-state {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  flex: none;
+  margin-left: auto;
+}
+
+.recent-chip {
+  white-space: nowrap;
+}
+
+.recent-chip.changes {
+  background: rgb(var(--warning-rgb) / 0.14);
+  color: var(--warning-text);
+}
+
+.recent-chip.conflicts,
+.recent-chip.missing {
+  background: rgb(var(--danger-rgb) / 0.14);
+  color: var(--danger-text);
+}
+
+.recent-chip.sync {
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  font-family: var(--mono);
+  font-size: var(--type-xs);
+}
+
+.recent li.missing .recent-name,
+.recent li.missing .recent-path {
+  opacity: 0.6;
+}
+
+/* Unity's Smart Merge program, in a Unity project's settings. */
+.unity-tool {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.unity-tool .settings-select {
+  min-width: 0;
+  flex: 1;
+}
+
+/* Folders to check out, in a repository's settings. */
+.sparse-folders {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 240px;
+  min-width: 240px;
+  padding: var(--space-6) var(--space-10);
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.sparse-folder.nested {
+  padding-left: var(--space-20);
+}

@@ -1,0 +1,176 @@
+{
+ "values": [
+  {
+   "id": 2003311353,
+   "state": "UNRESOLVED",
+   "content": {
+    "type": "rendered",
+    "raw": "Verify if the visual changes are intended\nTo allow this task to be deleted, do not reply to it, only reply to the parent comment.",
+    "markup": "markdown",
+    "html": "<p>Verify if the visual changes are intended\nTo allow this task to be deleted, do not reply to it, only reply to the parent comment.</p>"
+   },
+   "created_on": "2026-12-07T16:37:40.864362+00:00",
+   "updated_on": "2026-12-07T16:37:40.867458+00:00",
+   "resolved_on": null,
+   "resolved_by": null,
+   "pending": false,
+   "creator": {
+    "type": "app_user",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:4c1b0e3d9f2a/8cbcfda7-4444-46fe-a8ef-029d1c43267b/128"
+     }
+    },
+    "uuid": "{ab0b7204-a3d4-4280-bbc2-2ee0d9131892}",
+    "account_id": "712020:4c1b0e3d9f2a",
+    "kind": "project_access_token",
+    "created_on": "2026-07-09T10:59:06.844903+00:00",
+    "display_name": "studio-review-bot",
+    "account_status": "active",
+    "nickname": "studio-review-bot"
+   },
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5647/tasks/2003311353"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5647/_/diff#task-2003311353"
+    }
+   },
+   "comment": {
+    "id": 2013938448,
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5647/comments/2013938448"
+     },
+     "html": {
+      "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5647/_/diff#comment-2013938448"
+     }
+    }
+   }
+  },
+  {
+   "id": 2003311188,
+   "state": "UNRESOLVED",
+   "content": {
+    "type": "rendered",
+    "raw": "Update the CHANGELOG (if fixing a bug, or introducing a feature, or a breaking change) [allow-automerge]",
+    "markup": "markdown",
+    "html": "<p>Update the CHANGELOG (if fixing a bug, or introducing a feature, or a breaking change) [allow-automerge]</p>"
+   },
+   "created_on": "2026-12-07T16:12:55.774857+00:00",
+   "updated_on": "2026-12-07T16:12:55.780731+00:00",
+   "resolved_on": null,
+   "resolved_by": null,
+   "pending": false,
+   "creator": null,
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5647/tasks/2003311188"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5647/_/diff#task-2003311188"
+    }
+   }
+  },
+  {
+   "id": 2003311187,
+   "state": "UNRESOLVED",
+   "content": {
+    "type": "rendered",
+    "raw": "Add a step-by-step upgrade guide for product teams and for vendors if they have to do any work at all [allow-automerge]",
+    "markup": "markdown",
+    "html": "<p>Add a step-by-step upgrade guide for product teams and for vendors if they have to do any work at all [allow-automerge]</p>"
+   },
+   "created_on": "2026-12-07T16:12:55.706310+00:00",
+   "updated_on": "2026-12-07T16:12:55.711167+00:00",
+   "resolved_on": null,
+   "resolved_by": null,
+   "pending": false,
+   "creator": null,
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5647/tasks/2003311187"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5647/_/diff#task-2003311187"
+    }
+   }
+  },
+  {
+   "id": 2003311186,
+   "state": "UNRESOLVED",
+   "content": {
+    "type": "rendered",
+    "raw": "Check visreg tests result [allow-automerge]",
+    "markup": "markdown",
+    "html": "<p>Check visreg tests result [allow-automerge]</p>"
+   },
+   "created_on": "2026-12-07T16:12:55.641700+00:00",
+   "updated_on": "2026-12-07T16:12:55.646677+00:00",
+   "resolved_on": null,
+   "resolved_by": null,
+   "pending": false,
+   "creator": null,
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5647/tasks/2003311186"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5647/_/diff#task-2003311186"
+    }
+   }
+  },
+  {
+   "id": 2003311185,
+   "state": "UNRESOLVED",
+   "content": {
+    "type": "rendered",
+    "raw": "Add tests (if needed) [allow-automerge]",
+    "markup": "markdown",
+    "html": "<p>Add tests (if needed) [allow-automerge]</p>"
+   },
+   "created_on": "2026-12-07T16:12:55.571665+00:00",
+   "updated_on": "2026-12-07T16:12:55.575798+00:00",
+   "resolved_on": null,
+   "resolved_by": null,
+   "pending": false,
+   "creator": null,
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5647/tasks/2003311185"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5647/_/diff#task-2003311185"
+    }
+   }
+  },
+  {
+   "id": 2003311184,
+   "state": "UNRESOLVED",
+   "content": {
+    "type": "rendered",
+    "raw": "Update docs (if any functionality changed) [allow-automerge]",
+    "markup": "markdown",
+    "html": "<p>Update docs (if any functionality changed) [allow-automerge]</p>"
+   },
+   "created_on": "2026-12-07T16:12:55.454722+00:00",
+   "updated_on": "2026-12-07T16:12:55.459635+00:00",
+   "resolved_on": null,
+   "resolved_by": null,
+   "pending": false,
+   "creator": null,
+   "links": {
+    "self": {
+     "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5647/tasks/2003311184"
+    },
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5647/_/diff#task-2003311184"
+    }
+   }
+  }
+ ],
+ "pagelen": 100,
+ "size": 6,
+ "page": 1
+}

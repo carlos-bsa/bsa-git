@@ -1,0 +1,22 @@
+[package]
+name = "bsa-git-agent"
+version = "0.1.0"
+description = "BSA Git's helper inside WSL: watches repositories with inotify and runs git there, for the Windows app"
+authors = ["Blacksmith Agency"]
+license = "MIT"
+edition = "2024"
+publish = false
+
+[dependencies]
+notify = "9"
+ignore = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"

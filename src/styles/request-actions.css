@@ -1,0 +1,51 @@
+/* What else can be done with it, as one row of quieter buttons. */
+.request-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.request-toolbar .outline-button {
+  gap: var(--space-8);
+  /* Odd, for its words: see --cap-pixels. */
+  height: 33px;
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-lg);
+  color: var(--text);
+}
+
+.request-toolbar .outline-button svg {
+  color: var(--text-muted);
+}
+
+.request-toolbar .outline-button.active {
+  border-color: var(--accent);
+}
+
+.request-toolbar .outline-button.quiet {
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+.request-toolbar .outline-button.quiet:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.request-ask {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.request-ask .text-input {
+  flex: 1;
+}
+
+.request-card {
+  padding: var(--space-20) var(--space-24);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl);
+  background: rgb(var(--overlay-rgb) / 0.06);
+}

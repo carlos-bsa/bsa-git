@@ -1,0 +1,133 @@
+{
+ "values": [
+  {
+   "id": 5624,
+   "title": "[Renovate] Update dependency com.northwind.plugins:jquery to v4.1.0.1 (release/10.2.x)",
+   "draft": false,
+   "author": {
+    "display_name": "studio-renovate-bot",
+    "nickname": "studio-renovate-bot"
+   },
+   "source": {
+    "branch": {
+     "name": "issue/renovate-release/10.2.x-jquery.version-maven"
+    },
+    "commit": {
+     "hash": "290b2591dec9"
+    },
+    "repository": {
+     "full_name": "northwind/atlas-ui"
+    }
+   },
+   "links": {
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5624"
+    }
+   }
+  },
+  {
+   "id": 5620,
+   "title": "[Renovate] Update patches (maven) to v9.0.12 (master)",
+   "draft": false,
+   "author": {
+    "display_name": "studio-renovate-bot",
+    "nickname": "studio-renovate-bot"
+   },
+   "source": {
+    "branch": {
+     "name": "issue/renovate-master-patch-patches-maven"
+    },
+    "commit": {
+     "hash": "ca01c6c1c15c"
+    },
+    "repository": {
+     "full_name": "northwind/atlas-ui"
+    }
+   },
+   "links": {
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5620"
+    }
+   }
+  },
+  {
+   "id": 5648,
+   "title": "AIBW-0001: Keep streamed options inside ATLAS select",
+   "draft": true,
+   "author": {
+    "display_name": "Maya Chen",
+    "nickname": "Maya Chen"
+   },
+   "source": {
+    "branch": {
+     "name": "issue/master/AIBW-0001-stabilize-select-field"
+    },
+    "commit": {
+     "hash": "03771a6a3046"
+    },
+    "repository": {
+     "full_name": "northwind/atlas-ui"
+    }
+   },
+   "links": {
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5648"
+    }
+   }
+  },
+  {
+   "id": 5647,
+   "title": "DCA11Y-4344: Let the automerger bot satisfy CODEOWNERS by account ID",
+   "draft": false,
+   "author": {
+    "display_name": "Theo Park",
+    "nickname": "Theo Park"
+   },
+   "source": {
+    "branch": {
+     "name": "issue/ATLAS-212-reviewers"
+    },
+    "commit": {
+     "hash": "019117301360"
+    },
+    "repository": {
+     "full_name": "northwind/atlas-ui"
+    }
+   },
+   "links": {
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5647"
+    }
+   }
+  },
+  {
+   "id": 5999,
+   "title": "Fix the tooltip's arrow",
+   "draft": false,
+   "author": {
+    "display_name": "Rosa Bell",
+    "nickname": "rosa-bell"
+   },
+   "source": {
+    "branch": {
+     "name": "main"
+    },
+    "commit": {
+     "hash": "290b2591dec9"
+    },
+    "repository": {
+     "full_name": "rosa-bell/atlas-ui"
+    }
+   },
+   "links": {
+    "html": {
+     "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5999"
+    }
+   }
+  }
+ ],
+ "pagelen": 50,
+ "size": 97,
+ "page": 1,
+ "next": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests?state=OPEN&pagelen=50&page=2"
+}

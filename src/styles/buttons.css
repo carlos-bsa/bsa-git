@@ -1,0 +1,295 @@
+/* Buttons */
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-muted);
+  flex: none;
+}
+
+.icon-button:hover {
+  background: var(--bg-raised);
+  color: var(--text);
+}
+
+.tool-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  /* Odd, for words at --type-sm: see --cap-pixels. */
+  height: 29px;
+  padding: 0 var(--space-10);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Its words, trimmed to their capitals so they sit in the middle (see .button-label). */
+.tool-button .label {
+  text-box: trim-both cap alphabetic;
+  height: var(--cap-pixels);
+  align-content: unsafe end;
+}
+
+/* An icon beside words on a control, on whole screen pixels as the words are (see
+   --cap-pixels). A control is as tall as suits its words, so an icon an odd number of pixels
+   taller or shorter than their capitals sits half a pixel off the control's middle, and was
+   drawn a pixel high or low depending on where the control was. Moved down by that half
+   pixel (by position, as a translate would blur it), it's always on the same pixel. Every
+   icon beside the words moves, in a wrapper of its own or not (a branch pill's tick, laptop
+   and cloud), so they stay in line with each other. Icons without their size in
+   --icon-size (see Icons.tsx) stay where they are. */
+:where(
+  :is(.button-label, .chip-text, .label, .ref-name, .sidebar-name, .status-path, .file-folder-name, .request-check-name, .menu-label) ~ svg,
+  :is(.button-label, .chip-text, .label, .ref-name, .sidebar-name, .status-path, .file-folder-name, .request-check-name, .menu-label) ~ * svg,
+  svg:has(~ :is(.button-label, .chip-text, .label, .ref-name, .sidebar-name, .status-path, .file-folder-name, .request-check-name, .menu-label)),
+  :has(~ :is(.button-label, .chip-text, .label, .ref-name, .sidebar-name, .status-path, .file-folder-name, .request-check-name, .menu-label)) svg
+) {
+  position: relative;
+  top: calc(mod(var(--cap-pixels) + var(--icon-size, var(--cap-pixels)), 2 * var(--device-pixel, 1px)) / 2);
+}
+
+.tool-button:hover:not(:disabled) {
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+.tool-button:disabled {
+  opacity: 0.6;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 40px;
+  padding: 0 var(--space-20);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--accent-fill), var(--accent-fill-2));
+  color: var(--on-accent-fill);
+  font-size: var(--type-md);
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgb(var(--accent-rgb) / 0.25);
+}
+
+.primary-button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.primary-button:disabled {
+  opacity: 0.6;
+}
+
+.primary-button kbd {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  margin-left: var(--space-6);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--on-accent-fill) 18%, transparent);
+  font-family: var(--mono);
+  font-size: var(--type-xs);
+  font-weight: 500;
+}
+
+.error-banner {
+  padding: var(--space-10) var(--space-12);
+  border: 1px solid rgb(var(--danger-rgb) / 0.4);
+  border-radius: var(--radius-lg);
+  background: rgb(var(--danger-rgb) / 0.1);
+  color: var(--danger-text);
+  user-select: text;
+  -webkit-user-select: text;
+  overflow-wrap: anywhere;
+}
+
+.error-banner.inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: var(--space-8) var(--space-12) 0;
+}
+
+.error-banner.inline span {
+  flex: 1;
+  /* git's messages span several lines. */
+  white-space: pre-wrap;
+}
+
+/*
+ * An error in plain words: what happened, why, then each thing that can be done with what it
+ * does, and git's own message under a toggle.
+ */
+.error-banner.error-explained {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-10);
+  margin: var(--space-8) var(--space-12) 0;
+}
+
+.error-explained .error-icon {
+  flex: none;
+  margin-top: var(--space-2);
+  color: var(--danger-strong-text);
+}
+
+.error-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.error-headline {
+  color: var(--danger-bright-text);
+  font-size: var(--type-base);
+  font-weight: 650;
+}
+
+.error-detail {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.error-choices {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-8) var(--space-14);
+  align-items: center;
+  margin-top: var(--space-8);
+}
+
+.error-choices-title {
+  grid-column: 1 / -1;
+  color: var(--text-faint);
+  font-size: var(--type-xs);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.error-choices .error-action {
+  justify-self: stretch;
+  margin-left: 0;
+}
+
+.error-says {
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.error-says b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* The commits a force push stopped for. */
+.error-commits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.error-commits li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  min-width: 0;
+  color: var(--text-muted);
+}
+
+.error-commits code {
+  flex: none;
+  font-size: var(--type-xs);
+}
+
+.error-commits strong {
+  overflow: hidden;
+  color: var(--text);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.error-commits span {
+  flex: none;
+}
+
+.error-raw {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.error-raw-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.error-raw .link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--danger-strong-text);
+  font-weight: 600;
+}
+
+.error-raw .error-raw-copy {
+  color: var(--text-muted);
+}
+
+.error-raw-toggle svg {
+  transition: transform 0.12s ease-out;
+}
+
+.error-raw-toggle svg.open {
+  transform: rotate(90deg);
+}
+
+.error-git {
+  font-size: var(--type-xs);
+}
+
+/* A hook stopped a commit or push: what it printed, readably. */
+.error-banner.hook-failure {
+  align-items: flex-start;
+}
+
+.hook-failure-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.hook-output {
+  max-height: 180px;
+  margin: 0;
+  padding: var(--space-8) var(--space-10);
+  overflow: auto;
+  border-radius: var(--radius-md);
+  background: rgb(0 0 0 / 0.2); /* a well, darker than around it in both themes */
+  color: var(--text);
+  font-size: var(--type-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}

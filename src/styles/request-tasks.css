@@ -1,0 +1,31 @@
+/* A pull request's tasks (Bitbucket's): under its description, as its own checklists are drawn, the boxes ticked by a click. */
+.request-tasks-described {
+  margin-top: var(--space-16);
+  padding-top: var(--space-14);
+  border-top: 1px solid var(--border);
+}
+
+.request-tasks-described-head {
+  margin: 0 0 var(--space-8);
+}
+
+.request-task-tick {
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.request-task-tick:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.request-task-tick:disabled {
+  cursor: default;
+}
+
+/* What a task says after its first line, quieter. */
+.request-task-more {
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  white-space: pre-line;
+}

@@ -1,0 +1,444 @@
+/* Welcome screen */
+.welcome-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.secondary-button.large {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 40px;
+  padding: 0 var(--space-16);
+  font-size: var(--type-md);
+}
+
+.welcome-hint {
+  margin: calc(var(--space-4) * -1) 0 0;
+  color: var(--text-faint);
+  font-size: var(--type-sm);
+}
+
+.recent-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.recent-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-left: auto;
+  padding: 0 var(--space-8);
+  height: 26px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+}
+
+.recent-filter input {
+  width: 160px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-sm);
+}
+
+.recent-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.recent-text .recent-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.recent-branch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  font-weight: 400;
+}
+
+.recent-when {
+  color: var(--text-faint);
+  font-size: var(--type-sm);
+  white-space: nowrap;
+  flex: none;
+}
+
+.recent-pin {
+  opacity: 0;
+}
+
+.recent li:hover .recent-pin,
+.recent-pin.pinned {
+  opacity: 1;
+}
+
+.recent-pin.pinned {
+  color: var(--accent-ink);
+}
+
+.recent-divider {
+  height: 1px;
+  margin: var(--space-4) 0;
+  background: var(--border);
+}
+
+.recent li.recent-divider:hover {
+  background: var(--border);
+}
+
+.recent-none {
+  padding: var(--space-8) var(--space-10);
+  text-align: left;
+}
+
+/* Dialogs */
+.dialog.wide {
+  width: min(680px, 100%);
+}
+
+.field-row {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.field-row .text-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.dialog .hint,
+.details .hint {
+  margin: var(--space-10) 0 0;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+.dialog-note {
+  margin-right: auto;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+.dialog-warning {
+  margin-top: var(--space-10);
+  padding: var(--space-8) var(--space-10);
+  border-radius: var(--radius-md);
+  background: rgb(var(--warning-rgb) / 0.1);
+  color: var(--warning-soft-text);
+  font-size: var(--type-sm);
+}
+
+/* First in the dialog: the space is below it. */
+.force-push-reason {
+  margin: 0 0 var(--space-10);
+}
+
+/*
+ * Remove commits someone else pushed too: a box to tick, with what it does in plain words
+ * under it. Ticked, it takes the danger colour, as the Force push button has.
+ */
+.force-push-anyway {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-10);
+  margin-top: var(--space-14);
+  padding: var(--space-12) var(--space-14);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.force-push-anyway.on {
+  border-color: rgb(var(--danger-rgb) / 0.5);
+  background: rgb(var(--danger-rgb) / 0.08);
+}
+
+.force-push-anyway input {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: var(--space-2) 0 0;
+  accent-color: var(--danger);
+}
+
+.force-push-anyway-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  line-height: 1.45;
+}
+
+.force-push-anyway-text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.force-push-anyway.on .force-push-anyway-text strong {
+  color: var(--danger-bright-text);
+}
+
+.force-push-anyway-text span {
+  color: var(--text-secondary);
+}
+
+.clone-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  font-size: var(--type-sm);
+}
+
+textarea.text-input {
+  height: auto;
+  padding: var(--space-8) var(--space-10);
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* Interactive rebase */
+.rebase-list {
+  margin: var(--space-12) 0 0;
+  padding: 0;
+  max-height: min(420px, 55vh);
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.rebase-row {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.rebase-row:last-child {
+  border-bottom: none;
+}
+
+.rebase-row.lifted {
+  background: var(--bg-selected);
+  box-shadow: 0 6px 18px var(--shadow);
+}
+
+.rebase-main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  height: 38px;
+  padding: 0 var(--space-10) 0 var(--space-6);
+}
+
+.rebase-grip {
+  display: inline-flex;
+  padding: var(--space-4) var(--space-2);
+  color: var(--text-faint);
+  cursor: grab;
+  touch-action: none;
+}
+
+.rebase-list.dragging,
+.rebase-list.dragging * {
+  cursor: grabbing;
+}
+
+.rebase-action {
+  height: 26px;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-sm);
+}
+
+.rebase-sha {
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+}
+
+.rebase-summary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rebase-row.drop .rebase-summary,
+.rebase-row.drop .rebase-sha {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+.rebase-row.squash .rebase-summary,
+.rebase-row.fixup .rebase-summary {
+  color: var(--text-secondary);
+}
+
+.rebase-row.reword .rebase-action {
+  border-color: var(--accent);
+}
+
+.rebase-message {
+  display: block;
+  width: calc(100% - 20px);
+  margin: 0 var(--space-10) var(--space-10);
+}
+
+/* Several commits selected */
+.selected-commits {
+  margin: var(--space-14) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.selected-commits li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 28px;
+  font-size: var(--type-sm);
+}
+
+.selected-commits .mono {
+  color: var(--text-muted);
+}
+
+/* The commits being squashed, under the message: under their own heading. */
+.selected-commits.squash-commits {
+  margin-top: 0;
+}
+
+.selected-summary {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Links in commit messages */
+.message-link {
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+
+.message-link:hover {
+  text-decoration: underline;
+}
+
+.sha-link.inline {
+  display: inline;
+  height: auto;
+  padding: 0 var(--space-2);
+  font-size: inherit;
+}
+
+/* Project setup: one row per check, with its fix. */
+.setup-check {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.setup-summary {
+  margin: 0;
+}
+
+.setup-checks {
+  display: flex;
+  flex-direction: column;
+  max-height: 58vh;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  list-style: none;
+}
+
+.setup-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-14);
+}
+
+.setup-item + .setup-item {
+  border-top: 1px solid var(--border);
+}
+
+.setup-status {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+
+.setup-item.good .setup-status {
+  background: rgb(var(--success-rgb) / 0.14);
+  color: var(--success);
+}
+
+.setup-item.warning .setup-status {
+  background: rgb(var(--warning-rgb) / 0.14);
+  color: var(--warning);
+}
+
+.setup-item.problem .setup-status {
+  background: rgb(var(--danger-rgb) / 0.14);
+  color: var(--danger);
+}
+
+.setup-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  font-size: var(--type-base);
+}
+
+.setup-text > span {
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.setup-examples {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: var(--type-sm);
+  list-style: none;
+}
+
+.setup-examples li {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.setup-action {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-6);
+}

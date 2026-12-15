@@ -1,0 +1,585 @@
+{
+ "values": [
+  {
+   "id": 2013648469,
+   "created_on": "2026-12-02T15:33:45.513508+00:00",
+   "updated_on": "2026-12-02T15:33:45.531975+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "Visual regression results: 1 story changed.",
+    "markup": "markdown",
+    "html": "<p>Visual regression results: 1 story changed.</p>"
+   },
+   "user": {
+    "display_name": "studio-core-bot",
+    "type": "app_user",
+    "uuid": "{cd6bd128-b600-442f-8383-792e0ca3bb27}",
+    "account_id": "712020:eaff698a928e",
+    "nickname": "studio-core-bot",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/s-1.png"
+     }
+    },
+    "kind": "project_access_token"
+   },
+   "deleted": false,
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2013744962,
+   "created_on": "2026-12-03T17:11:08.891619+00:00",
+   "updated_on": "2026-12-03T17:11:08.893223+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "I'm a bit worried this breaks pages that add options themselves.",
+    "markup": "markdown",
+    "html": "<p>I'm a bit worried this breaks pages that add options themselves.</p>"
+   },
+   "user": {
+    "display_name": "Lena Ortiz",
+    "type": "user",
+    "uuid": "{e6ef846a-33e6-41a7-80ba-d6ee61adfc05}",
+    "account_id": "712020:9e9f15817740",
+    "nickname": "lena-ortiz",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/LO-1.png"
+     }
+    }
+   },
+   "deleted": false,
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2013748351,
+   "created_on": "2026-12-03T18:24:22.585691+00:00",
+   "updated_on": "2026-12-03T18:25:20.869425+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "Could a MutationObserver catch the late ones instead?",
+    "markup": "markdown",
+    "html": "<p>Could a MutationObserver catch the late ones instead?</p>"
+   },
+   "user": {
+    "display_name": "Sam Okafor",
+    "type": "user",
+    "uuid": "{3473e284-bfae-4bde-8647-e745fe7c53fe}",
+    "account_id": "712020:ecd294683765",
+    "nickname": "Sam Okafor",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/SO-1.png"
+     }
+    }
+   },
+   "deleted": false,
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2013748434,
+   "created_on": "2026-12-03T18:26:09.891203+00:00",
+   "updated_on": "2026-12-03T18:26:09.898194+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "",
+    "markup": "markdown",
+    "html": "<p></p>"
+   },
+   "user": {
+    "display_name": "Sam Okafor",
+    "type": "user",
+    "uuid": "{3473e284-bfae-4bde-8647-e745fe7c53fe}",
+    "account_id": "712020:ecd294683765",
+    "nickname": "Sam Okafor",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/SO-1.png"
+     }
+    }
+   },
+   "deleted": true,
+   "parent": {
+    "id": 2013748351,
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/comments/2013748351"
+     },
+     "html": {
+      "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5628/_/diff#comment-2013748351"
+     }
+    }
+   },
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2013807690,
+   "created_on": "2026-12-04T08:45:59.826596+00:00",
+   "updated_on": "2026-12-04T08:45:59.828911+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "",
+    "markup": "markdown",
+    "html": "<p></p>"
+   },
+   "user": {
+    "display_name": "studio-core-bot",
+    "type": "app_user",
+    "uuid": "{cd6bd128-b600-442f-8383-792e0ca3bb27}",
+    "account_id": "712020:eaff698a928e",
+    "nickname": "studio-core-bot",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/s-1.png"
+     }
+    },
+    "kind": "project_access_token"
+   },
+   "deleted": true,
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2013814488,
+   "created_on": "2026-12-04T11:08:20.660706+00:00",
+   "updated_on": "2026-12-04T11:08:20.676265+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "It fixes the page-load case, but not options added later.",
+    "markup": "markdown",
+    "html": "<p>It fixes the page-load case, but not options added later.</p>"
+   },
+   "user": {
+    "display_name": "Theo Park",
+    "type": "user",
+    "uuid": "{0c8d85f7-783f-4852-89ed-0a2cd951be9c}",
+    "account_id": "712020:15f2fb20d728",
+    "nickname": "Theo Park",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/TP-1.png"
+     }
+    }
+   },
+   "deleted": false,
+   "parent": {
+    "id": 2013748351,
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/comments/2013748351"
+     },
+     "html": {
+      "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5628/_/diff#comment-2013748351"
+     }
+    }
+   },
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2013814525,
+   "created_on": "2026-12-04T11:09:02.689840+00:00",
+   "updated_on": "2026-12-04T11:09:02.707257+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "@{712020:9e9f15817740} what about using it only on page load?",
+    "markup": "markdown",
+    "html": "<p>@{712020:9e9f15817740} what about using it only on page load?</p>"
+   },
+   "user": {
+    "display_name": "Sam Okafor",
+    "type": "user",
+    "uuid": "{3473e284-bfae-4bde-8647-e745fe7c53fe}",
+    "account_id": "712020:ecd294683765",
+    "nickname": "Sam Okafor",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/SO-1.png"
+     }
+    }
+   },
+   "deleted": false,
+   "parent": {
+    "id": 2013814488,
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/comments/2013814488"
+     },
+     "html": {
+      "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5628/_/diff#comment-2013814488"
+     }
+    }
+   },
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2013814616,
+   "created_on": "2026-12-04T11:10:48.369432+00:00",
+   "updated_on": "2026-12-04T11:20:51.834207+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "",
+    "markup": "markdown",
+    "html": "<p></p>"
+   },
+   "user": {
+    "display_name": "Sam Okafor",
+    "type": "user",
+    "uuid": "{3473e284-bfae-4bde-8647-e745fe7c53fe}",
+    "account_id": "712020:ecd294683765",
+    "nickname": "Sam Okafor",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/SO-1.png"
+     }
+    }
+   },
+   "deleted": true,
+   "parent": {
+    "id": 2013814488,
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/comments/2013814488"
+     },
+     "html": {
+      "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5628/_/diff#comment-2013814488"
+     }
+    }
+   },
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2013815690,
+   "created_on": "2026-12-04T11:35:18.742165+00:00",
+   "updated_on": "2026-12-04T11:35:18.747110+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "There are ways to fix the unstyled flash with CSS too.",
+    "markup": "markdown",
+    "html": "<p>There are ways to fix the unstyled flash with CSS too.</p>"
+   },
+   "user": {
+    "display_name": "Sam Okafor",
+    "type": "user",
+    "uuid": "{3473e284-bfae-4bde-8647-e745fe7c53fe}",
+    "account_id": "712020:ecd294683765",
+    "nickname": "Sam Okafor",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/SO-1.png"
+     }
+    }
+   },
+   "deleted": false,
+   "parent": {
+    "id": 2013814525,
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/comments/2013814525"
+     },
+     "html": {
+      "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5628/_/diff#comment-2013814525"
+     }
+    }
+   },
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2013815734,
+   "created_on": "2026-12-04T11:36:07.872384+00:00",
+   "updated_on": "2026-12-04T11:36:07.879598+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "I'm okay with MutationObserver.",
+    "markup": "markdown",
+    "html": "<p>I'm okay with MutationObserver.</p>"
+   },
+   "user": {
+    "display_name": "Sam Okafor",
+    "type": "user",
+    "uuid": "{3473e284-bfae-4bde-8647-e745fe7c53fe}",
+    "account_id": "712020:ecd294683765",
+    "nickname": "Sam Okafor",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/SO-1.png"
+     }
+    }
+   },
+   "deleted": false,
+   "parent": {
+    "id": 2013815690,
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/comments/2013815690"
+     },
+     "html": {
+      "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5628/_/diff#comment-2013815690"
+     }
+    }
+   },
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2013815784,
+   "created_on": "2026-12-04T11:37:03.038430+00:00",
+   "updated_on": "2026-12-04T11:53:41.454914+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "Other options: hide unstyled options until upgraded.",
+    "markup": "markdown",
+    "html": "<p>Other options: hide unstyled options until upgraded.</p>"
+   },
+   "user": {
+    "display_name": "Sam Okafor",
+    "type": "user",
+    "uuid": "{3473e284-bfae-4bde-8647-e745fe7c53fe}",
+    "account_id": "712020:ecd294683765",
+    "nickname": "Sam Okafor",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/SO-1.png"
+     }
+    }
+   },
+   "deleted": false,
+   "parent": {
+    "id": 2013815734,
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/comments/2013815734"
+     },
+     "html": {
+      "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5628/_/diff#comment-2013815734"
+     }
+    }
+   },
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2013816127,
+   "created_on": "2026-12-04T11:44:53.354689+00:00",
+   "updated_on": "2026-12-04T11:44:53.370474+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "Hiding them by default could be good on its own.",
+    "markup": "markdown",
+    "html": "<p>Hiding them by default could be good on its own.</p>"
+   },
+   "user": {
+    "display_name": "Sam Okafor",
+    "type": "user",
+    "uuid": "{3473e284-bfae-4bde-8647-e745fe7c53fe}",
+    "account_id": "712020:ecd294683765",
+    "nickname": "Sam Okafor",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/SO-1.png"
+     }
+    }
+   },
+   "deleted": false,
+   "parent": {
+    "id": 2013815784,
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/comments/2013815784"
+     },
+     "html": {
+      "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5628/_/diff#comment-2013815784"
+     }
+    }
+   },
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2013816420,
+   "created_on": "2026-12-04T11:53:14.237651+00:00",
+   "updated_on": "2026-12-04T11:53:14.242965+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "Baseline images updated.",
+    "markup": "markdown",
+    "html": "<p>Baseline images updated.</p>"
+   },
+   "user": {
+    "display_name": "studio-core-bot",
+    "type": "app_user",
+    "uuid": "{cd6bd128-b600-442f-8383-792e0ca3bb27}",
+    "account_id": "712020:eaff698a928e",
+    "nickname": "studio-core-bot",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/s-1.png"
+     }
+    },
+    "kind": "project_access_token"
+   },
+   "deleted": false,
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2013820590,
+   "created_on": "2026-12-04T14:24:38.724829+00:00",
+   "updated_on": "2026-12-04T14:24:38.729394+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "requestAnimationFrame ran before the late options arrived.",
+    "markup": "markdown",
+    "html": "<p>requestAnimationFrame ran before the late options arrived.</p>"
+   },
+   "user": {
+    "display_name": "Theo Park",
+    "type": "user",
+    "uuid": "{0c8d85f7-783f-4852-89ed-0a2cd951be9c}",
+    "account_id": "712020:15f2fb20d728",
+    "nickname": "Theo Park",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/TP-1.png"
+     }
+    }
+   },
+   "deleted": false,
+   "parent": {
+    "id": 2013816127,
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/comments/2013816127"
+     },
+     "html": {
+      "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5628/_/diff#comment-2013816127"
+     }
+    }
+   },
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2013820628,
+   "created_on": "2026-12-04T14:26:47.432763+00:00",
+   "updated_on": "2026-12-04T14:26:47.450109+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "Thanks for making it @{712020:9e9f15817740} +1",
+    "markup": "markdown",
+    "html": "<p>Thanks for making it @{712020:9e9f15817740} +1</p>"
+   },
+   "user": {
+    "display_name": "Theo Park",
+    "type": "user",
+    "uuid": "{0c8d85f7-783f-4852-89ed-0a2cd951be9c}",
+    "account_id": "712020:15f2fb20d728",
+    "nickname": "Theo Park",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/TP-1.png"
+     }
+    }
+   },
+   "deleted": false,
+   "parent": {
+    "id": 2013744962,
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/comments/2013744962"
+     },
+     "html": {
+      "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5628/_/diff#comment-2013744962"
+     }
+    }
+   },
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2013820630,
+   "created_on": "2026-12-04T14:26:49.349163+00:00",
+   "updated_on": "2026-12-04T14:26:49.373613+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "@{712020:9e9f15817740}'s karma went up.",
+    "markup": "markdown",
+    "html": "<p>@{712020:9e9f15817740}'s karma went up.</p>"
+   },
+   "user": {
+    "display_name": "Studio Karma",
+    "type": "app_user",
+    "uuid": "{102ce192-9e73-47c4-8c50-d4b4133db7a8}",
+    "account_id": "712020:5c4940da8b64",
+    "nickname": "Studio Karma",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/SK-1.png"
+     }
+    },
+    "kind": "forge_app"
+   },
+   "deleted": false,
+   "parent": {
+    "id": 2013820628,
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/comments/2013820628"
+     },
+     "html": {
+      "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5628/_/diff#comment-2013820628"
+     }
+    }
+   },
+   "pending": false,
+   "type": "pullrequest_comment"
+  },
+  {
+   "id": 2013849059,
+   "created_on": "2026-12-05T07:57:32.961606+00:00",
+   "updated_on": "2026-12-05T07:57:32.979567+00:00",
+   "content": {
+    "type": "rendered",
+    "raw": "> I can limit it to page load\n\nLet's do that.",
+    "markup": "markdown",
+    "html": "<p>> I can limit it to page load\n\nLet's do that.</p>"
+   },
+   "user": {
+    "display_name": "Sam Okafor",
+    "type": "user",
+    "uuid": "{3473e284-bfae-4bde-8647-e745fe7c53fe}",
+    "account_id": "712020:ecd294683765",
+    "nickname": "Sam Okafor",
+    "links": {
+     "avatar": {
+      "href": "https://avatar-management.example/initials/SO-1.png"
+     }
+    }
+   },
+   "deleted": false,
+   "parent": {
+    "id": 2013820590,
+    "links": {
+     "self": {
+      "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/pullrequests/5628/comments/2013820590"
+     },
+     "html": {
+      "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/5628/_/diff#comment-2013820590"
+     }
+    }
+   },
+   "pending": false,
+   "type": "pullrequest_comment"
+  }
+ ],
+ "pagelen": 100,
+ "size": 17,
+ "page": 1
+}

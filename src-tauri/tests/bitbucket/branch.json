@@ -1,0 +1,35 @@
+{
+ "name": "master",
+ "target": {
+  "hash": "d3d92ee74d85d920f1e62cb915e6ae29f876a425",
+  "type": "commit"
+ },
+ "links": {
+  "self": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/refs/branches/master"
+  },
+  "commits": {
+   "href": "https://api.bitbucket.org/2.0/repositories/northwind/atlas-ui/commits/master"
+  },
+  "html": {
+   "href": "https://bitbucket.org/northwind/atlas-ui/branch/master"
+  },
+  "pullrequest_create": {
+   "href": "https://bitbucket.org/northwind/atlas-ui/pull-requests/new?source=master&t=1"
+  }
+ },
+ "type": "branch",
+ "merge_strategies": [
+  "merge_commit",
+  "squash",
+  "fast_forward",
+  "squash_fast_forward",
+  "rebase_fast_forward",
+  "rebase_merge"
+ ],
+ "sync_strategies": [
+  "merge_commit",
+  "rebase"
+ ],
+ "default_merge_strategy": "squash"
+}
