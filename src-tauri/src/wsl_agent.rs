@@ -174,6 +174,20 @@ impl Agent {
     }
 }
 
+/// wsl.exe, without a console window: it's a console program, so Windows would otherwise
+/// open one for it, which stays open (and blank) as long as the agent runs.
+fn wsl() -> std::process::Command {
+    #[allow(unused_mut)]
+    let mut command = crate::host::program("wsl.exe");
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        command.creation_flags(CREATE_NO_WINDOW);
+    }
+    command
+}
+
 /// The agent in `distro`, started (and installed) if it isn't running.
 pub(crate) fn agent(distro: &str) -> Result<Arc<Agent>, String> {
     let key = distro.to_ascii_lowercase();
@@ -191,7 +205,7 @@ fn start(distro: &str) -> Result<Arc<Agent>, String> {
         Ok(path) if !path.is_empty() => path,
         _ => install(distro)?,
     };
-    let mut child = crate::host::program("wsl.exe")
+    let mut child = wsl()
         .args(["--distribution", distro, "--exec", &program, "serve"])
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -251,7 +265,7 @@ fn install(distro: &str) -> Result<String, String> {
         .filter(|path| path.is_file())
         .ok_or_else(|| "BSA Git's WSL helper isn't installed with the app.".to_owned())?;
     let source = linux_path_of(distro, bundled)?;
-    let output = crate::host::program("wsl.exe")
+    let output = wsl()
         .args(["--distribution", distro, "--exec", "sh", "-c", INSTALL, "sh", &source])
         .stdin(Stdio::null())
         .output()

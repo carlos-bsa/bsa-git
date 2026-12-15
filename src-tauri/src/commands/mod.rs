@@ -73,9 +73,13 @@ pub async fn watch_repository(
 ) -> Result<()> {
     let workdir = PathBuf::from(&path);
     let emitter = app.clone();
+    let watched = path.clone();
     crate::watch::watch(&state, &workdir, move || {
-        let _ = emitter.emit("repo-changed", path.clone());
+        let _ = emitter.emit("repo-changed", watched.clone());
     })
+    // The window carries on without watching (it refreshes when it gets the focus), so say
+    // why in the problems log, where it can be found.
+    .inspect_err(|error| crate::problems::note(&format!("Can't watch {path} for changes: {error}")))
     .map_err(Into::into)
 }
 
