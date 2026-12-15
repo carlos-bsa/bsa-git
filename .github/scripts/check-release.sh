@@ -7,7 +7,7 @@
 #   GH_TOKEN=… .github/scripts/check-release.sh v0.7.0
 set -uo pipefail
 tag=$1
-repository=${GITHUB_REPOSITORY:-carlos-bsa/bsa-git}
+repository=${GITHUB_REPOSITORY:-carlos-bsa/forge-git}
 problems=0
 problem() {
   echo "::error::$1"

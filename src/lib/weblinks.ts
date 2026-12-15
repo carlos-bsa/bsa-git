@@ -166,4 +166,4 @@ export function coAuthors(body: string): { name: string; email: string }[] {
 }
 
 /** ForgeGIT's own page on GitHub: its code, issues and releases. */
-export const FORGEGIT_ON_GITHUB = "https://github.com/carlos-bsa/bsa-git";
+export const FORGEGIT_ON_GITHUB = "https://github.com/carlos-bsa/forge-git";

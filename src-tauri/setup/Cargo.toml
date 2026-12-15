@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "ForgeGIT's setup for Windows: a window in the app's style around Tauri's installer"
 authors = ["shikoko"]
 license = "MIT"
-repository = "https://github.com/carlos-bsa/bsa-git"
+repository = "https://github.com/carlos-bsa/forge-git"
 edition = "2024"
 publish = false
 

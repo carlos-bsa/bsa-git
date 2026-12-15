@@ -39,4 +39,4 @@ Only what you choose to send: commits you push, and **shelves**, which are pushe
 
 ## Questions
 
-If anything here is unclear, or ForgeGIT seems to connect somewhere not listed, please [open an issue](https://github.com/carlos-bsa/bsa-git/issues), or for anything sensitive, report it privately as [SECURITY.md](SECURITY.md) describes.
+If anything here is unclear, or ForgeGIT seems to connect somewhere not listed, please [open an issue](https://github.com/carlos-bsa/forge-git/issues), or for anything sensitive, report it privately as [SECURITY.md](SECURITY.md) describes.

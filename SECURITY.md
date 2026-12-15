@@ -4,7 +4,7 @@
 
 Please don't report security problems in a public issue. Report them privately instead:
 
-1. Open the repository's [**Security** tab](https://github.com/carlos-bsa/bsa-git/security).
+1. Open the repository's [**Security** tab](https://github.com/carlos-bsa/forge-git/security).
 2. Choose **Report a vulnerability**.
 3. Describe the problem, how to reproduce it, and what someone could do with it.
 

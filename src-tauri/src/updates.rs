@@ -31,9 +31,9 @@ use crate::error::{Error, Result};
 
 /// The beta channel's list of the newest version, beta or not. (Until 0.17.0, it was the
 /// release tagged `beta`'s.)
-const BETA: &str = "https://github.com/carlos-bsa/bsa-git/releases/latest/download/latest.json";
+const BETA: &str = "https://github.com/carlos-bsa/forge-git/releases/latest/download/latest.json";
 /// The newest release's (as in tauri.conf.json).
-const STABLE: &str = "https://github.com/carlos-bsa/bsa-git/releases/latest/download/latest.json";
+const STABLE: &str = "https://github.com/carlos-bsa/forge-git/releases/latest/download/latest.json";
 
 /// Where to look for a newer version: for betas, the beta channel, then the stable one if
 /// there's no beta channel (the updater reads the first that answers). None: the stable one

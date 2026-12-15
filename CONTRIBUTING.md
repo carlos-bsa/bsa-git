@@ -12,7 +12,7 @@ Everyone taking part is expected to follow the [code of conduct](CODE_OF_CONDUCT
 
 ## Reporting a bug
 
-[Open an issue](https://github.com/carlos-bsa/bsa-git/issues/new/choose) with the bug template. The most useful thing to include is the app's diagnostics: **Help → Copy Diagnostics…** shows the versions of ForgeGIT, git and Git LFS, your system, how the open repository is set up, and the last git commands that failed. Read it before pasting it: passwords and tokens are left out, but it includes the repository's folder and its remote addresses.
+[Open an issue](https://github.com/carlos-bsa/forge-git/issues/new/choose) with the bug template. The most useful thing to include is the app's diagnostics: **Help → Copy Diagnostics…** shows the versions of ForgeGIT, git and Git LFS, your system, how the open repository is set up, and the last git commands that failed. Read it before pasting it: passwords and tokens are left out, but it includes the repository's folder and its remote addresses.
 
 ## Suggesting an idea
 

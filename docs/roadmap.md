@@ -9,7 +9,7 @@ first, with repositories inside WSL; macOS later.
 - [x] Copy without Tributary's history; version reset to 0.1.0
 - [x] Renamed everywhere: app, binaries (`forgegit.exe`), crate (`forgegit_lib`), refs
       (`refs/forgegit/…`), settings file (`forgegit-settings.json`), env vars (`FORGEGIT_*`)
-- [x] App ID `com.blacksmithagency.forgegit`; updates from `carlos-bsa/bsa-git` releases
+- [x] App ID `com.blacksmithagency.forgegit`; updates from `carlos-bsa/forge-git` releases
 - [x] Tributary's website, Flatpak, sponsorship, code-signing and maintainer workflows removed
 - [x] Windows-only build and release workflow (`.github/workflows/build.yml`)
 - [ ] Updater key: `npm run tauri signer generate -- -w ~/.tauri/forgegit.key`, put the public
