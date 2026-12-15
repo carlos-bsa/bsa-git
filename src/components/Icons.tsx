@@ -566,8 +566,6 @@ export const RewriteIcon = (p: IconProps) => (
 
 /** The logo's main line, without its tile: from above the merge to below the older commit. */
 export const LOGO_MAIN = "M380 190V890";
-/** On its tile, the main line runs from edge to edge. */
-const LOGO_MAIN_TILE = "M380 1060V-40";
 /** The logo's branch: up from `from`, then one smooth bend into the merge. */
 export const logoBranch = (from = 890) => `M700 ${from}V700C700 520 380 520 380 330`;
 /** The width of the logo's lines. */
@@ -579,9 +577,6 @@ export const LOGO_COMMITS: [number, number, number, number][] = [
 ];
 /** The mark alone, in the middle of a square. */
 export const LOGO_VIEWBOX = "102 130 820 820";
-
-/** The app icon's tile: a rounded square with continuous (Apple-style) corners. */
-const LOGO_TILE = "M924 512C924 922 922 924 512 924C102 924 100 922 100 512C100 102 102 100 512 100C922 100 924 102 924 512Z";
 
 /**
  * What the logo's drawing refers to, by `id`: `${id}-branch`, the branch's colours (the
@@ -611,46 +606,45 @@ export const LogoCommits = ({ merge }: { merge?: string }) =>
     <circle key={y} className={i === 0 ? merge : undefined} cx={x} cy={y} r={r} style={{ fill: "var(--logo-ink)" }} />
   ));
 
+/** The B from Blacksmith Agency's wordmark: its path, centre and height in the wordmark's units. */
+const BSA_B = "M19.5,45.1c-0.2-0.3-0.5-0.6-0.8-0.8c-0.3-0.2-0.6-0.4-0.8-0.5c0.2-0.1,0.4-0.3,0.7-0.5s0.5-0.5,0.7-0.8 c0.2-0.3,0.4-0.7,0.5-1c0.1-0.4,0.2-0.8,0.2-1.3c0-1.5-0.5-2.7-1.4-3.6c-0.9-0.9-2.3-1.3-4-1.3h-7v7.1H4.1v3.1h3.6v7.4H15 c0.8,0,1.5-0.1,2.2-0.3c0.7-0.2,1.2-0.5,1.7-1c0.5-0.4,0.8-1,1.1-1.6c0.3-0.6,0.4-1.3,0.4-2.2c0-0.6-0.1-1.1-0.2-1.5 C20,45.8,19.8,45.4,19.5,45.1z M11.1,38.4h3.3c0.7,0,1.3,0.2,1.7,0.6c0.4,0.4,0.6,0.9,0.6,1.5c0,0.6-0.2,1.1-0.6,1.5 c-0.4,0.4-0.9,0.6-1.7,0.6h-3.3V38.4z M16.4,49.1c-0.4,0.4-0.9,0.6-1.7,0.6h-3.6v-4.3h3.6c0.8,0,1.4,0.2,1.7,0.6 c0.4,0.4,0.6,0.9,0.6,1.5S16.8,48.7,16.4,49.1z";
+const BSA_B_CENTRE = [12.28, 44.05] as const;
+const BSA_B_HEIGHT = 17.7;
+
+/** The B, `height` units tall, centred on (`x`, `y`). */
+const bsaB = (x: number, y: number, height: number) => (
+  <path
+    d={BSA_B}
+    transform={`translate(${x} ${y}) scale(${height / BSA_B_HEIGHT}) translate(${-BSA_B_CENTRE[0]} ${-BSA_B_CENTRE[1]})`}
+    style={{ fill: "var(--logo-ink)" }}
+  />
+);
+
 /**
- * BSA Git's logo, drawn like the app icon (tools/icons/draw.py): a branch in the graph's
- * colours bends in to join the main line at a commit, as a merged branch does in the history.
- * The main line and the commits are in the theme's colours (dark on light, white on dark).
+ * BSA Git's logo, drawn like the app icon (src-tauri/icons/app-icon.svg): the B from
+ * Blacksmith Agency's wordmark, in the theme's ink (dark on light, white on dark).
  * With `tile`, it's the whole app icon; without, just the mark.
  */
 export function Logo({ size = 32, tile = false }: { size?: number; tile?: boolean }) {
   const id = useId().replace(/:/g, "");
-  const mark = (
-    <g mask={`url(#${id}-holes)`}>
-      <g fill="none" strokeWidth={LOGO_WIDTH} strokeLinecap="round">
-        <path d={logoBranch(tile ? 1060 : 890)} stroke={`url(#${id}-branch)`} />
-        <path d={tile ? LOGO_MAIN_TILE : LOGO_MAIN} style={{ stroke: "var(--logo-ink)" }} />
-      </g>
-      <LogoCommits />
-    </g>
-  );
   if (!tile) {
     return (
-      <svg width={size} height={size} viewBox={LOGO_VIEWBOX} aria-hidden="true">
-        <LogoDefs id={id} />
-        {mark}
+      <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
+        {bsaB(50, 50, 92)}
       </svg>
     );
   }
   return (
     <svg width={size} height={size} viewBox="100 100 824 824" aria-hidden="true" className="logo-tile">
-      <LogoDefs id={id} from={924} />
       <defs>
         <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="0.35" y2="1">
           <stop offset="0" style={{ stopColor: "var(--logo-tile-top)" }} />
           <stop offset="1" style={{ stopColor: "var(--logo-tile-bottom)" }} />
         </linearGradient>
-        <clipPath id={`${id}-clip`}>
-          <path d={LOGO_TILE} />
-        </clipPath>
       </defs>
-      <path d={LOGO_TILE} fill={`url(#${id}-bg)`} />
-      <g clipPath={`url(#${id}-clip)`}>{mark}</g>
-      <path d={LOGO_TILE} fill="none" stroke="rgb(255 255 255 / 0.12)" strokeWidth="5" />
+      <rect x="100" y="100" width="824" height="824" rx="184" fill={`url(#${id}-bg)`} />
+      {bsaB(512, 512, 450)}
+      <rect x="102.5" y="102.5" width="819" height="819" rx="182" fill="none" stroke="rgb(255 255 255 / 0.12)" strokeWidth="5" />
     </svg>
   );
 }

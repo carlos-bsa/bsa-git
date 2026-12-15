@@ -1,39 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <!--
-    BSA Git's app icon (light): a branch in the graph's colours bends in to join the main
-    line at a commit, as a merged branch does in the history. Drawn by tools/icons/draw.py;
-    change that, not this file.
-  -->
-  <defs>
-    <path id="tile" d="M924 512C924 922 922 924 512 924C102 924 100 922 100 512C100 102 102 100 512 100C922 100 924 102 924 512Z"/>
-    <clipPath id="clip"><use href="#tile"/></clipPath>
-    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e5eaf2"/></linearGradient>
-    <linearGradient id="branch" gradientUnits="userSpaceOnUse" x1="0" y1="924" x2="0" y2="330">
-      <stop offset="0" stop-color="#ff4f9a"/><stop offset="1" stop-color="#8f6bff"/>
-    </linearGradient>
-    <mask id="holes" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
-      <rect width="1024" height="1024" fill="#fff"/>
-      <g fill="#000"><circle cx="380" cy="330" r="40"/><circle cx="380" cy="760" r="30"/></g>
-    </mask>
-    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity="0.35"/>
-      <stop offset="0.4" stop-color="#fff" stop-opacity="0.06"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0.02"/>
-    </linearGradient>
-    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000" flood-opacity="0.3"/>
-    </filter>
-  </defs>
-  <use href="#tile" fill="url(#bg)" filter="url(#shadow)"/>
-  <g clip-path="url(#clip)">
-    <g mask="url(#holes)">
-      <g fill="none" stroke-width="96">
-        <path d="M700 1060V700C700 520 380 520 380 330" stroke="url(#branch)"/>
-        <path d="M380 1060V-40" stroke="#141a26"/>
-      </g>
-      <circle cx="380" cy="330" r="104" fill="#141a26"/>
-      <circle cx="380" cy="760" r="76" fill="#141a26"/>
-    </g>
-  </g>
-  <use href="#tile" fill="none" stroke="url(#rim)" stroke-width="5" clip-path="url(#clip)"/>
+  <!-- BSA Git: the B from Blacksmith Agency's wordmark on a tile (Apple's margins: the tile is 100 to 924). -->
+  <rect x="100" y="100" width="824" height="824" rx="184" fill="#FFFFFF" stroke="#D9D9D9" stroke-width="4"/>
+  <g transform="translate(512 512) scale(25.4237) translate(-12.28 -44.05)"><path fill="#1B1D1E" d="M19.5,45.1c-0.2-0.3-0.5-0.6-0.8-0.8c-0.3-0.2-0.6-0.4-0.8-0.5c0.2-0.1,0.4-0.3,0.7-0.5s0.5-0.5,0.7-0.8
+		c0.2-0.3,0.4-0.7,0.5-1c0.1-0.4,0.2-0.8,0.2-1.3c0-1.5-0.5-2.7-1.4-3.6c-0.9-0.9-2.3-1.3-4-1.3h-7v7.1H4.1v3.1h3.6v7.4H15
+		c0.8,0,1.5-0.1,2.2-0.3c0.7-0.2,1.2-0.5,1.7-1c0.5-0.4,0.8-1,1.1-1.6c0.3-0.6,0.4-1.3,0.4-2.2c0-0.6-0.1-1.1-0.2-1.5
+		C20,45.8,19.8,45.4,19.5,45.1z M11.1,38.4h3.3c0.7,0,1.3,0.2,1.7,0.6c0.4,0.4,0.6,0.9,0.6,1.5c0,0.6-0.2,1.1-0.6,1.5
+		c-0.4,0.4-0.9,0.6-1.7,0.6h-3.3V38.4z M16.4,49.1c-0.4,0.4-0.9,0.6-1.7,0.6h-3.6v-4.3h3.6c0.8,0,1.4,0.2,1.7,0.6
+		c0.4,0.4,0.6,0.9,0.6,1.5S16.8,48.7,16.4,49.1z"/></g>
 </svg>

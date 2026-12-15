@@ -1,7 +1,7 @@
-// Renders the app icons from src-tauri/icons/app-icon.svg and app-icon-dark.svg (drawn by
-// draw.py), with Chromium, whose gradients come out smooth (Tauri's own renderer bands them):
+// Renders the app icons from src-tauri/icons/app-icon.svg and app-icon-dark.svg (the B from
+// Blacksmith Agency's wordmark on a light or dark tile; edit those by hand), with Chromium:
 //
-//   python3 tools/icons/draw.py && node tools/icons/render.mjs
+//   node tools/icons/render.mjs
 //
 // - icon.icns (macOS) keeps Apple's margins around the tile, like every other Dock icon.
 // - Everything else (icon.ico for Windows, the PNGs for Linux) is the tile edge to edge, so

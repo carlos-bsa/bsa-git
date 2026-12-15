@@ -62,29 +62,15 @@ const appWindow = getCurrentWindow();
 const escape = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const folder = () => (state.everyone ? state.folders.everyone : state.folders.justMe);
 
-const TILE = "M924 512C924 922 922 924 512 924C102 924 100 922 100 512C100 102 102 100 512 100C922 100 924 102 924 512Z";
+/** The B from Blacksmith Agency's wordmark (src-tauri/icons/app-icon-dark.svg). */
+const BSA_B = "M19.5,45.1c-0.2-0.3-0.5-0.6-0.8-0.8c-0.3-0.2-0.6-0.4-0.8-0.5c0.2-0.1,0.4-0.3,0.7-0.5s0.5-0.5,0.7-0.8 c0.2-0.3,0.4-0.7,0.5-1c0.1-0.4,0.2-0.8,0.2-1.3c0-1.5-0.5-2.7-1.4-3.6c-0.9-0.9-2.3-1.3-4-1.3h-7v7.1H4.1v3.1h3.6v7.4H15 c0.8,0,1.5-0.1,2.2-0.3c0.7-0.2,1.2-0.5,1.7-1c0.5-0.4,0.8-1,1.1-1.6c0.3-0.6,0.4-1.3,0.4-2.2c0-0.6-0.1-1.1-0.2-1.5 C20,45.8,19.8,45.4,19.5,45.1z M11.1,38.4h3.3c0.7,0,1.3,0.2,1.7,0.6c0.4,0.4,0.6,0.9,0.6,1.5c0,0.6-0.2,1.1-0.6,1.5 c-0.4,0.4-0.9,0.6-1.7,0.6h-3.3V38.4z M16.4,49.1c-0.4,0.4-0.9,0.6-1.7,0.6h-3.6v-4.3h3.6c0.8,0,1.4,0.2,1.7,0.6 c0.4,0.4,0.6,0.9,0.6,1.5S16.8,48.7,16.4,49.1z";
 
-/** The app icon, as BSA Git draws it (tools/icons/draw.py): a branch joining the main line. */
+/** The app icon: the B, white on the dark tile. */
 function logo(size: number): string {
   return `<svg class="logo" width="${size}" height="${size}" viewBox="100 100 824 824" aria-hidden="true">
-    <defs>
-      <linearGradient id="tile" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#1c2333"/><stop offset="1" stop-color="#0b0e14"/></linearGradient>
-      <linearGradient id="branch" gradientUnits="userSpaceOnUse" x1="0" y1="924" x2="0" y2="330"><stop offset="0" stop-color="#ff4f9a"/><stop offset="1" stop-color="#8f6bff"/></linearGradient>
-      <mask id="holes" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#fff"/><circle cx="380" cy="330" r="40"/><circle cx="380" cy="760" r="30"/></mask>
-      <clipPath id="clip"><path d="${TILE}"/></clipPath>
-    </defs>
-    <path d="${TILE}" fill="url(#tile)"/>
-    <g clip-path="url(#clip)">
-      <g mask="url(#holes)">
-        <g fill="none" stroke-width="96">
-          <path d="M700 1060V700C700 520 380 520 380 330" stroke="url(#branch)"/>
-          <path d="M380 1060V-40" stroke="#fff"/>
-        </g>
-        <circle cx="380" cy="330" r="104" fill="#fff"/>
-        <circle cx="380" cy="760" r="76" fill="#fff"/>
-      </g>
-    </g>
-    <path d="${TILE}" fill="none" stroke="rgb(255 255 255 / 0.12)" stroke-width="5"/>
+    <rect x="100" y="100" width="824" height="824" rx="184" fill="#1B1D1E"/>
+    <g transform="translate(512 512) scale(25.4237) translate(-12.28 -44.05)"><path fill="#fff" d="${BSA_B}"/></g>
+    <rect x="102.5" y="102.5" width="819" height="819" rx="182" fill="none" stroke="rgb(255 255 255 / 0.12)" stroke-width="5"/>
   </svg>`;
 }
 
