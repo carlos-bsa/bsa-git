@@ -45,8 +45,8 @@ pub mod textures;
 pub mod unreal;
 pub mod updates;
 pub mod watch;
-pub mod wsl_agent;
 mod window_place;
+pub mod wsl_agent;
 
 use tauri::Emitter;
 

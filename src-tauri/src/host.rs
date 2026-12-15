@@ -350,10 +350,7 @@ mod tests {
             ("HOME", "/home/rosa".to_owned()),
             ("SSH_AUTH_SOCK", "/run/user/1000/ssh-agent".to_owned()),
             // Another AppImage's folder that only starts the same.
-            (
-                "EDITOR_HOME",
-                "/tmp/.mount_forgegit-other/share".to_owned(),
-            ),
+            ("EDITOR_HOME", "/tmp/.mount_forgegit-other/share".to_owned()),
         ]
         .into_iter()
         .map(|(name, value)| (OsString::from(name), OsString::from(value)))

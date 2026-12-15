@@ -1105,9 +1105,7 @@ mod tests {
             target(&installs, folder).is_some_and(|install| install.everyone)
         };
         assert!(everyone(Some("c:\\program files\\forgegit\\")));
-        assert!(!everyone(Some(
-            "C:\\Users\\maya\\AppData\\Local\\ForgeGIT"
-        )));
+        assert!(!everyone(Some("C:\\Users\\maya\\AppData\\Local\\ForgeGIT")));
         // Unknown, or not said (an older ForgeGIT): the one just for you first.
         assert!(!everyone(Some("D:\\Elsewhere")));
         assert!(!everyone(None));

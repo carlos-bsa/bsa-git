@@ -133,8 +133,7 @@ fn opens_from_a_subdirectory_and_handles_detached_head() {
 
 #[test]
 fn reports_folders_that_are_not_repositories() {
-    let dir =
-        std::env::temp_dir().join(format!("forgegit-test-{}-not-a-repo", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("forgegit-test-{}-not-a-repo", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let error = repo::load(&dir, 100, true).unwrap_err();
     assert!(matches!(error, Error::NotARepository { .. }), "{error}");

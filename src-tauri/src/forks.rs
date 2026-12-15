@@ -336,10 +336,7 @@ fn scratch_folder() -> PathBuf {
         .duration_since(UNIX_EPOCH)
         .map(|time| time.as_nanos())
         .unwrap_or_default();
-    std::env::temp_dir().join(format!(
-        "forgegit-fork-sync-{}-{nanos}",
-        std::process::id()
-    ))
+    std::env::temp_dir().join(format!("forgegit-fork-sync-{}-{nanos}", std::process::id()))
 }
 
 /// The refs the two branches are fetched to.

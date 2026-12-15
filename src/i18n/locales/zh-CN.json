@@ -3521,7 +3521,7 @@
   "settingsSections.gitUsesItUnless": "除非为仓库另行指定，否则 Git 会使用它。",
   "settingsSections.repositoriesUseItWhen": "当它有权向仓库推送时，仓库就会使用它。",
   "claudeMcp.title": "Claude (MCP)",
-  "claudeMcp.intro": "让 Claude 看到你在这里处理的仓库：当前打开的仓库、它的更改、历史和分支，并可在 ForgeGIT 中打开仓库。Claude 只读取。",
+  "claudeMcp.intro": "让 Claude 看到你在这里处理的仓库（当前打开的仓库、它的更改、历史和分支），并可在 ForgeGIT 中打开仓库。Claude 还可以暂存、提交、创建分支、拉取和推送，每次都会先询问你。",
   "claudeMcp.claudeDesktop": "Claude Desktop",
   "claudeMcp.claudeCode": "Claude Code",
   "claudeMcp.connected": "已连接",

@@ -227,7 +227,9 @@ pub(super) fn worktree_status_in_wsl(workdir: &Path) -> Option<Option<WorktreeSt
     ) {
         Ok(run) if run.code == 0 => run.stdout,
         _ => {
-            let git = crate::git::Git::find(workdir.to_owned()).ok()?.in_background();
+            let git = crate::git::Git::find(workdir.to_owned())
+                .ok()?
+                .in_background();
             git.run(&args).ok()?.into_bytes()
         }
     };
@@ -498,7 +500,8 @@ mod tests {
 
     #[test]
     fn reads_porcelain_v2() {
-        let printed = b"1 .M N... 100644 100644 100644 aaa aaa wp-content/themes/kem-flow/CHANGELOG.md\0\
+        let printed =
+            b"1 .M N... 100644 100644 100644 aaa aaa wp-content/themes/kem-flow/CHANGELOG.md\0\
 1 M. N... 100644 100644 100644 aaa bbb staged.php\0\
 1 MM N... 100644 100644 100644 aaa bbb both ways.css\0\
 2 R. N... 100644 100644 100644 aaa aaa R100 new name.php\0old name.php\0\

@@ -75,8 +75,7 @@ impl TempRepo {
     /// An empty folder, with an empty git config next to it.
     pub fn empty(name: &str) -> Self {
         keep_this_computers_git_config_out();
-        let dir =
-            std::env::temp_dir().join(format!("forgegit-test-{}-{name}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("forgegit-test-{}-{name}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         // An empty global config keeps the developer's own settings (signing, hooks, …) out of the tests.

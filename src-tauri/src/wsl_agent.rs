@@ -95,7 +95,10 @@ impl Agent {
                 .map_err(|e| format!("Can't reach ForgeGIT's helper in {}: {e}", self.distro))?;
         }
         let reply = receive.recv_timeout(timeout).map_err(|_| {
-            format!("ForgeGIT's helper in {} didn't answer in time.", self.distro)
+            format!(
+                "ForgeGIT's helper in {} didn't answer in time.",
+                self.distro
+            )
         });
         if let Ok(mut pending) = self.pending.lock() {
             pending.remove(&id);
@@ -136,7 +139,13 @@ impl Agent {
         let root = message.get("root").and_then(Value::as_str).unwrap_or("");
         match message.get("event").and_then(Value::as_str) {
             Some("changed") => {
-                if let Some(listener) = self.listeners.lock().ok().as_ref().and_then(|l| l.get(root)) {
+                if let Some(listener) = self
+                    .listeners
+                    .lock()
+                    .ok()
+                    .as_ref()
+                    .and_then(|l| l.get(root))
+                {
                     (listener.changed)();
                 }
             }
@@ -156,7 +165,10 @@ impl Agent {
         self.alive.store(false, Ordering::SeqCst);
         if let Ok(mut pending) = self.pending.lock() {
             for (_, waiting) in pending.drain() {
-                let _ = waiting.send(Err(format!("ForgeGIT's helper in {} stopped.", self.distro)));
+                let _ = waiting.send(Err(format!(
+                    "ForgeGIT's helper in {} stopped.",
+                    self.distro
+                )));
             }
         }
         // Whatever it watched shows its changes once more, then on focus.
@@ -167,7 +179,10 @@ impl Agent {
         }
         if let Ok(mut agents) = AGENTS.lock() {
             let key = self.distro.to_ascii_lowercase();
-            if agents.get(&key).is_some_and(|a| !a.alive.load(Ordering::SeqCst)) {
+            if agents
+                .get(&key)
+                .is_some_and(|a| !a.alive.load(Ordering::SeqCst))
+            {
                 agents.remove(&key);
             }
         }
@@ -191,7 +206,9 @@ fn wsl() -> std::process::Command {
 /// The agent in `distro`, started (and installed) if it isn't running.
 pub(crate) fn agent(distro: &str) -> Result<Arc<Agent>, String> {
     let key = distro.to_ascii_lowercase();
-    let mut agents = AGENTS.lock().map_err(|_| "The WSL helper is stuck.".to_owned())?;
+    let mut agents = AGENTS
+        .lock()
+        .map_err(|_| "The WSL helper is stuck.".to_owned())?;
     if let Some(agent) = agents.get(&key).filter(|a| a.alive.load(Ordering::SeqCst)) {
         return Ok(agent.clone());
     }
@@ -266,7 +283,16 @@ fn install(distro: &str) -> Result<String, String> {
         .ok_or_else(|| "ForgeGIT's WSL helper isn't installed with the app.".to_owned())?;
     let source = linux_path_of(distro, bundled)?;
     let output = wsl()
-        .args(["--distribution", distro, "--exec", "sh", "-c", INSTALL, "sh", &source])
+        .args([
+            "--distribution",
+            distro,
+            "--exec",
+            "sh",
+            "-c",
+            INSTALL,
+            "sh",
+            &source,
+        ])
         .stdin(Stdio::null())
         .output()
         .map_err(|e| format!("Can't install ForgeGIT's helper in {distro}: {e}"))?;
@@ -301,7 +327,12 @@ printf '%s\n' "$bin""#;
 fn linux_path_of(distro: &str, path: &Path) -> Result<String, String> {
     crate::git::wsl::distro(distro)
         .and_then(|d| d.linux_path(path))
-        .ok_or_else(|| format!("{distro} can't reach {}: is git installed there?", path.display()))
+        .ok_or_else(|| {
+            format!(
+                "{distro} can't reach {}: is git installed there?",
+                path.display()
+            )
+        })
 }
 
 /// Watching a repository inside WSL; dropping it stops.
@@ -315,7 +346,8 @@ impl Drop for WatchHandle {
         if let Ok(mut listeners) = self.agent.listeners.lock() {
             listeners.remove(&self.root);
         }
-        self.agent.tell(json!({ "op": "unwatch", "root": self.root }));
+        self.agent
+            .tell(json!({ "op": "unwatch", "root": self.root }));
     }
 }
 
@@ -329,14 +361,22 @@ pub(crate) fn watch(
         .listeners
         .lock()
         .map_err(|_| "The WSL helper is stuck.".to_owned())?
-        .insert(location.path.clone(), Listener { changed: Box::new(changed) });
+        .insert(
+            location.path.clone(),
+            Listener {
+                changed: Box::new(changed),
+            },
+        );
     if let Err(error) = agent.request(json!({ "op": "watch", "root": location.path }), QUICK) {
         if let Ok(mut listeners) = agent.listeners.lock() {
             listeners.remove(&location.path);
         }
         return Err(error);
     }
-    Ok(WatchHandle { agent, root: location.path.clone() })
+    Ok(WatchHandle {
+        agent,
+        root: location.path.clone(),
+    })
 }
 
 /// What git printed, run by the agent.

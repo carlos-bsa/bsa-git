@@ -7,9 +7,7 @@
 mod common;
 
 use common::{TempRepo, files, run};
-use forgegit_lib::actions::{
-    Action, DiffSource, Submodule, SubmoduleState, file_diff, submodules,
-};
+use forgegit_lib::actions::{Action, DiffSource, Submodule, SubmoduleState, file_diff, submodules};
 use forgegit_lib::repo::{self, FileStatus};
 
 /// An app with a library as a submodule at `vendor/lib`, and the library's first commit.

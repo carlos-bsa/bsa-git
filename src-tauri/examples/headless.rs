@@ -19,12 +19,12 @@
 use std::io::{BufRead, Write};
 use std::path::PathBuf;
 
-use serde::Deserialize;
-use serde::de::DeserializeOwned;
-use serde_json::{Value, json};
 use forgegit_lib::actions::{self, Action};
 use forgegit_lib::error::{Error, Result};
 use forgegit_lib::{commands, git};
+use serde::Deserialize;
+use serde::de::DeserializeOwned;
+use serde_json::{Value, json};
 
 #[derive(Deserialize)]
 struct Request {

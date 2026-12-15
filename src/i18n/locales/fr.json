@@ -3787,7 +3787,7 @@
   "settingsSections.gitUsesItUnless": " Git l’utilise sauf si le dépôt en spécifie un autre.",
   "settingsSections.repositoriesUseItWhen": " Les dépôts l’utilisent quand ce compte est le seul à pouvoir y pousser des commits.",
   "claudeMcp.title": "Claude (MCP)",
-  "claudeMcp.intro": "Laissez Claude voir les dépôts sur lesquels vous travaillez ici : celui qui est ouvert, ses modifications, son historique et ses branches, et en ouvrir un dans ForgeGIT. Claude ne fait que lire.",
+  "claudeMcp.intro": "Laissez Claude voir les dépôts sur lesquels vous travaillez ici (celui qui est ouvert, ses modifications, son historique et ses branches) et en ouvrir un dans ForgeGIT. Claude peut aussi indexer, valider, créer des branches, tirer et pousser, en vous demandant chaque fois d’abord.",
   "claudeMcp.claudeDesktop": "Claude Desktop",
   "claudeMcp.claudeCode": "Claude Code",
   "claudeMcp.connected": "Connecté",
