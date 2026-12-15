@@ -216,6 +216,8 @@ jobs:
           gh release create "$TAG" installers/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --draft "${notes[@]}" --title "ForgeGIT $TAG"
 
+      # Each release has a latest.json per repository, each linking that repository's files:
+      # the releases-only repository, which the app reads first (tauri.conf.json), and this one.
       - name: Add the update manifest and publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -230,3 +232,28 @@ jobs:
           fi
           gh release upload "$TAG" latest.json --repo "$GITHUB_REPOSITORY"
           gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+
+      # The copy the app updates from: one repository per app, so its latest release is
+      # always ForgeGIT's. GITHUB_TOKEN can't write to another repository: RELEASES_TOKEN is a
+      # fine-grained token with Contents read and write on it. The repository needs a first
+      # commit (a README) for the tag.
+      - name: Publish in the releases repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          UPDATE_REPO: ${{ vars.UPDATE_REPO || 'carlos-bsa/forge-git-releases' }}
+          RELEASES_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          if [ -z "$RELEASES_TOKEN" ]; then
+            echo "::warning::No RELEASES_TOKEN secret: $TAG isn't published to $UPDATE_REPO. Installed copies fall back to this repository's release."
+            exit 0
+          fi
+          if GH_TOKEN="$RELEASES_TOKEN" gh release view "$TAG" --repo "$UPDATE_REPO" >/dev/null 2>&1; then
+            echo "$TAG is already in $UPDATE_REPO."
+            exit 0
+          fi
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body > notes.md
+          mkdir -p mirror
+          node .github/scripts/latest-json.mjs "$UPDATE_REPO" "$TAG" release.json installers mirror/latest.json "docs/release-notes/$TAG.md"
+          GH_TOKEN="$RELEASES_TOKEN" gh release create "$TAG" installers/* mirror/latest.json --repo "$UPDATE_REPO" \
+            --title "ForgeGIT $TAG" --notes-file notes.md --latest
