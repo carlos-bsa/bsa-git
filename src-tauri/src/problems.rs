@@ -66,12 +66,7 @@ pub fn note(what: &str) {
         .unwrap_or(0);
     if let Ok(mut file) = OpenOptions::new().create(true).append(true).open(&path) {
         let version = crate::diagnostics::app_version();
-        let _ = writeln!(
-            file,
-            "{} ForgeGIT {version}: {}",
-            utc(seconds),
-            what.trim()
-        );
+        let _ = writeln!(file, "{} ForgeGIT {version}: {}", utc(seconds), what.trim());
     }
 }
 

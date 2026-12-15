@@ -16,7 +16,6 @@ use std::sync::{Arc, Mutex};
 
 use base64::Engine;
 use common::TempRepo;
-use serde_json::{Value, json};
 use forgegit_lib::bitbucket::account;
 use forgegit_lib::github::{CheckState, Forge, open_requests};
 use forgegit_lib::requests::{
@@ -24,6 +23,7 @@ use forgegit_lib::requests::{
     create_request, recent_requests, request_details,
 };
 use forgegit_lib::reviews::{self, LineSide, MergeMethod, MergeRequestOptions, ReviewVerdict};
+use serde_json::{Value, json};
 
 /// One request the stand-in was sent.
 #[derive(Debug, Clone)]

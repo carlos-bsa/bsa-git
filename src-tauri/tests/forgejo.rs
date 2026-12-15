@@ -12,8 +12,6 @@ mod common;
 use std::time::{Duration, Instant};
 
 use common::TempRepo;
-use reqwest::Method;
-use serde_json::{Value, json};
 use forgegit_lib::ci;
 use forgegit_lib::forgejo::account;
 use forgegit_lib::github::{CheckState, Forge, open_requests};
@@ -23,6 +21,8 @@ use forgegit_lib::requests::{
     Mergeable, NewRequest, RequestState, ReviewState, create_request, request_details,
 };
 use forgegit_lib::reviews::{self, MergeMethod, MergeRequestOptions, ReviewVerdict};
+use reqwest::Method;
+use serde_json::{Value, json};
 
 /// Forgejo's own repository: open pull requests, and Forgejo Actions on every commit.
 const CODEBERG_REPO: &str = "https://codeberg.org/forgejo/forgejo.git";

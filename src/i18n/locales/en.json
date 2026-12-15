@@ -3654,7 +3654,7 @@
   "settingsSections.gitUsesItUnless": " Git uses it unless a repository chooses another.",
   "settingsSections.repositoriesUseItWhen": " Repositories use it when it's the one that can push to them.",
   "claudeMcp.title": "Claude (MCP)",
-  "claudeMcp.intro": "Let Claude see the repositories you work on here: what's open, its changes, history and branches, and open one in ForgeGIT. Claude only reads.",
+  "claudeMcp.intro": "Let Claude see the repositories you work on here (what's open, its changes, history and branches) and open one in ForgeGIT. Claude can also stage, commit, branch, pull and push, and asks you first every time.",
   "claudeMcp.claudeDesktop": "Claude Desktop",
   "claudeMcp.claudeCode": "Claude Code",
   "claudeMcp.connected": "Connected",

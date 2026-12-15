@@ -497,8 +497,7 @@ fn flags_new_file_names_windows_and_macos_cannot_have() {
     .iter()
     .map(|s| s.to_string())
     .collect();
-    let checks =
-        forgegit_lib::actions::file_checks(repo.path(), &changed, &[], 1_000_000).unwrap();
+    let checks = forgegit_lib::actions::file_checks(repo.path(), &changed, &[], 1_000_000).unwrap();
     let found: Vec<(&str, Problem, &str)> = checks
         .names
         .iter()

@@ -40,14 +40,23 @@ claude mcp add forgegit -- "/mnt/c/Users/<you>/AppData/Local/ForgeGIT/forgegit.e
 | `diff` | Uncommitted changes, unstaged or staged, plus new files |
 | `branches` | Local and remote branches with their last commit and upstream |
 | `open_in_forgegit` | Opens a repository in the ForgeGIT window and brings it to the front |
+| `stage` / `unstage` | Stage files (or everything) for the next commit, or take them out |
+| `commit` | Commit the staged changes (or every change, with `all`) with a message |
+| `create_branch` | Create a branch, from the current commit or another, and switch to it |
+| `switch_branch` | Switch to another branch |
+| `pull` | Bring the branch up to date with its upstream, fast-forward only |
+| `push` | Push the branch, setting an upstream the first time; never forces |
 
 Without a `repository`, a tool uses the one open in ForgeGIT. A repository can be a Windows
 path, a `\\wsl.localhost\<distro>\…` path, or a Linux path inside WSL (`/var/www/…`). Git runs
 the way ForgeGIT runs it: inside WSL, the distribution's own git.
 
-All tools only read, apart from `open_in_forgegit`, which only changes what the window shows.
-Nothing commits, pushes or changes files (yet: write actions, each confirmed in ForgeGIT, are
-next).
+The reading tools change nothing. Each writing tool first shows a **ForgeGIT: Claude asks**
+dialog on your screen saying exactly what will happen (the repository and branch, the files,
+the commit message, the commits a push sends), with **No** as the default button, and runs
+only if you click **Yes**. If you say no, Claude is told nothing changed. Nothing discards
+changes, resets, rewrites history or force-pushes. The dialog is Windows-only for now: on
+macOS and Linux the writing tools are refused.
 
 ## How Claude knows what's open
 

@@ -1274,8 +1274,8 @@ fn adds_renames_repoints_and_removes_remotes() {
 #[cfg(unix)]
 #[test]
 fn keeps_what_a_push_hook_reports() {
-    use std::os::unix::fs::PermissionsExt;
     use forgegit_lib::error::Stopped;
+    use std::os::unix::fs::PermissionsExt;
     let _turn = remote_turn();
     let remote = TempRepo::bare("hooked.git");
     let mut repo = TempRepo::new("hooked");

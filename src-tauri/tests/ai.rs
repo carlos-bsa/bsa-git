@@ -12,9 +12,9 @@ use std::net::TcpListener;
 use std::thread::JoinHandle;
 
 use common::TempRepo;
-use serde_json::Value;
 use forgegit_lib::ai::{AiProvider, AiSetup, MessageStyle, write_commit_message};
 use forgegit_lib::error::{Error, ErrorKind};
+use serde_json::Value;
 
 /// One request the stand-in server was sent.
 struct Asked {

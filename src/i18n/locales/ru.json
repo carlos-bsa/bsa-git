@@ -3920,7 +3920,7 @@
   "settingsSections.gitUsesItUnless": " Git использует его, если для репозитория не выбран другой.",
   "settingsSections.repositoriesUseItWhen": " Репозитории используют его, когда только он позволяет отправлять в них изменения.",
   "claudeMcp.title": "Claude (MCP)",
-  "claudeMcp.intro": "Позвольте Claude видеть репозитории, с которыми вы здесь работаете: открытый, его изменения, историю и ветки, а также открывать их в ForgeGIT. Claude только читает.",
+  "claudeMcp.intro": "Позвольте Claude видеть репозитории, с которыми вы здесь работаете (открытый, его изменения, историю и ветки), и открывать их в ForgeGIT. Claude также может индексировать, коммитить, создавать ветки, получать и отправлять изменения, каждый раз сначала спрашивая вас.",
   "claudeMcp.claudeDesktop": "Claude Desktop",
   "claudeMcp.claudeCode": "Claude Code",
   "claudeMcp.connected": "Подключено",
