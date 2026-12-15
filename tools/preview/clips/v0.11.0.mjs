@@ -66,7 +66,7 @@ export default {
   async "since-last-here"({ open, point, pause, demos, record }) {
     const was = execFileSync("git", ["-C", demos.studio, "rev-parse", "origin/main~6"], { encoding: "utf8" }).trim();
     const seen = { at: Date.now() - 3 * 86_400_000, tips: { "origin/main": was } };
-    const page = await open(demos.studio, { width: 1152, height: 720, storage: { [`bsa-git.seen.${demos.studio}`]: seen } });
+    const page = await open(demos.studio, { width: 1152, height: 720, storage: { [`forgegit.seen.${demos.studio}`]: seen } });
     const banner = page.locator(".since-banner");
     await banner.waitFor({ timeout: 10_000 });
     // Where its mark beside the scrollbar is: the marks are spread over the strip's height, not

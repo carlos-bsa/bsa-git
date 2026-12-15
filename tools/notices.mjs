@@ -136,10 +136,10 @@ function render(packages) {
     .sort((a, b) => byName(a.packages[0], b.packages[0]));
 
   const lines = [
-    "Third-party notices for BSA Git",
+    "Third-party notices for ForgeGIT",
     "",
-    "BSA Git is made with the open-source software below, which keeps its own licences.",
-    "Each licence text appears once, after the packages it covers. BSA Git itself is",
+    "ForgeGIT is made with the open-source software below, which keeps its own licences.",
+    "Each licence text appears once, after the packages it covers. ForgeGIT itself is",
     "under the MIT License (the LICENSE file).",
     "",
     `${packages.length} packages: ${packages.filter((pkg) => pkg.source === "crate").length} Rust crates and ${packages.filter((pkg) => pkg.source === "npm").length} npm packages.`,

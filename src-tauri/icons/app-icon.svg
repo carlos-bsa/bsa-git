@@ -1,39 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <!--
-    BSA Git's app icon (light): a branch in the graph's colours bends in to join the main
-    line at a commit, as a merged branch does in the history. Drawn by tools/icons/draw.py;
-    change that, not this file.
-  -->
+  <!-- ForgeGIT, in the style of SiteMan's icon: Inter 800 "G" on a charcoal tile with a gold rim and bar. -->
   <defs>
-    <path id="tile" d="M924 512C924 922 922 924 512 924C102 924 100 922 100 512C100 102 102 100 512 100C922 100 924 102 924 512Z"/>
-    <clipPath id="clip"><use href="#tile"/></clipPath>
-    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e5eaf2"/></linearGradient>
-    <linearGradient id="branch" gradientUnits="userSpaceOnUse" x1="0" y1="924" x2="0" y2="330">
-      <stop offset="0" stop-color="#ff4f9a"/><stop offset="1" stop-color="#8f6bff"/>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#242628"/>
+      <stop offset="1" stop-color="#131516"/>
     </linearGradient>
-    <mask id="holes" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
-      <rect width="1024" height="1024" fill="#fff"/>
-      <g fill="#000"><circle cx="380" cy="330" r="40"/><circle cx="380" cy="760" r="30"/></g>
-    </mask>
-    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity="0.35"/>
-      <stop offset="0.4" stop-color="#fff" stop-opacity="0.06"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0.02"/>
-    </linearGradient>
-    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000" flood-opacity="0.3"/>
-    </filter>
   </defs>
-  <use href="#tile" fill="url(#bg)" filter="url(#shadow)"/>
-  <g clip-path="url(#clip)">
-    <g mask="url(#holes)">
-      <g fill="none" stroke-width="96">
-        <path d="M700 1060V700C700 520 380 520 380 330" stroke="url(#branch)"/>
-        <path d="M380 1060V-40" stroke="#141a26"/>
-      </g>
-      <circle cx="380" cy="330" r="104" fill="#141a26"/>
-      <circle cx="380" cy="760" r="76" fill="#141a26"/>
-    </g>
-  </g>
-  <use href="#tile" fill="none" stroke="url(#rim)" stroke-width="5" clip-path="url(#clip)"/>
+  <rect x="108.4" y="108.4" width="807.1" height="807.1" rx="177.3" fill="url(#tile)" stroke="#A68254" stroke-width="16.9"/>
+  <path fill="#FFFFFF" transform="translate(512.00 459.66) scale(0.25162 -0.25162) translate(-767.84 -745.00)" d="M797.360107421875 -20Q584.679931640625 -20 423.6597900390625 72.6199951171875Q262.6396484375 165.239990234375 172.5595703125 336.3599853515625Q82.4794921875 507.47998046875 82.4794921875 742.47998046875Q82.4794921875 986.320068359375 177.4996337890625 1157.820068359375Q272.519775390625 1329.320068359375 433.43994140625 1419.6600341796875Q594.360107421875 1510 792.960205078125 1510Q921.600341796875 1510 1032.46044921875 1473.0999755859375Q1143.320556640625 1436.199951171875 1229.640625 1368.159912109375Q1315.960693359375 1300.119873046875 1369.460693359375 1207.579833984375Q1422.960693359375 1115.039794921875 1436.880615234375 1003.999755859375H1079.758544921875Q1067.398681640625 1050.159423828125 1042.6988525390625 1086.63916015625Q1017.9990234375 1123.118896484375 982.21923828125 1148.5386962890625Q946.439453125 1173.95849609375 900.5797119140625 1187.098388671875Q854.719970703125 1200.23828125 799.2802734375 1200.23828125Q691.08056640625 1200.23828125 610.680908203125 1147.178466796875Q530.28125 1094.11865234375 486.6614990234375 992.6390380859375Q443.041748046875 891.159423828125 443.041748046875 747.0400390625Q443.041748046875 601.880615234375 485.6414794921875 499.760986328125Q528.2412109375 397.641357421875 607.9808349609375 343.7015380859375Q687.720458984375 289.76171875 800.400146484375 289.76171875Q900.559814453125 289.76171875 970.3394775390625 323.1214599609375Q1040.119140625 356.481201171875 1076.138916015625 417.74072265625Q1112.15869140625 479.000244140625 1112.15869140625 562.07958984375L1179.038818359375 553.359619140625H814.31982421875V812.080810546875H1453.20068359375V616.400390625Q1453.20068359375 416.960205078125 1368.880615234375 274.5001220703125Q1284.560546875 132.0400390625 1136.42041015625 56.02001953125Q988.2802734375 -20 797.360107421875 -20Z"/>
+  <rect x="376.9" y="728.1" width="270.2" height="50.7" rx="25.3" fill="#C9A46E"/>
 </svg>

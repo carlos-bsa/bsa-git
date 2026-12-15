@@ -6,8 +6,8 @@
 mod common;
 
 use common::{TempRepo, outcome, remote_turn, run, with_identity};
-use bsa_git_lib::actions::{Action, BackupEvent, BranchTip};
-use bsa_git_lib::{actions, repo};
+use forgegit_lib::actions::{Action, BackupEvent, BranchTip};
+use forgegit_lib::{actions, repo};
 
 #[test]
 fn hard_reset_moves_the_branch_and_discards_changes() {

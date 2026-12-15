@@ -2,7 +2,7 @@
 //! GitLab, a Forgejo server like Codeberg, or Bitbucket), when you're signed in to more than
 //! one there: your own and your work's, say.
 //!
-//! It's git's own choice, so pushing from a terminal agrees with BSA Git: the account
+//! It's git's own choice, so pushing from a terminal agrees with ForgeGIT: the account
 //! named in the remote's address (`https://maya@github.com/…`), else the one the
 //! repository's settings choose (`credential.https://github.com.username`), else the one
 //! git uses when nothing else says. When a repository doesn't choose, [`choose`] asks the
@@ -202,7 +202,7 @@ impl Site {
 }
 
 /// The account the repository at `path` signs in as on its site, and where that's chosen;
-/// None when no remote is on a site BSA Git knows.
+/// None when no remote is on a site ForgeGIT knows.
 pub fn account(path: &Path) -> Result<Option<RepoAccount>> {
     let Some(site) = Site::of(path)? else {
         return Ok(None);

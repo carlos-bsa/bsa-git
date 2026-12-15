@@ -13,8 +13,8 @@ use std::thread::JoinHandle;
 
 use common::TempRepo;
 use serde_json::Value;
-use bsa_git_lib::ai::{AiProvider, AiSetup, MessageStyle, write_commit_message};
-use bsa_git_lib::error::{Error, ErrorKind};
+use forgegit_lib::ai::{AiProvider, AiSetup, MessageStyle, write_commit_message};
+use forgegit_lib::error::{Error, ErrorKind};
 
 /// One request the stand-in server was sent.
 struct Asked {

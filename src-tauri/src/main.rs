@@ -2,5 +2,10 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    bsa_git_lib::run()
+    // `forgegit --mcp`: ForgeGIT's MCP server for Claude, on stdin and stdout, without a window.
+    if std::env::args().nth(1).as_deref() == Some("--mcp") {
+        forgegit_lib::mcp::serve();
+        return;
+    }
+    forgegit_lib::run()
 }

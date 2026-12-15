@@ -20,19 +20,19 @@ describe("moving settings", () => {
   it("saves settings but not what only makes sense on this computer", () => {
     const file = collectSettings(
       memory({
-        "bsa-git.zoom": "1.1",
-        "bsa-git.tabs.list": "[]",
+        "forgegit.zoom": "1.1",
+        "forgegit.tabs.list": "[]",
         // Workspaces are sets of this computer's folders.
-        "bsa-git.tabs.workspaces": '{"current":"first","list":[]}',
-        "bsa-git.place./Users/maya/feast": "{}",
-        "bsa-git.recentRepositories": "[]",
-        "bsa-git.commitDrafts": '{"/Users/maya/feast":{"summary":"Fix the menu","description":"","amend":false}}',
+        "forgegit.tabs.workspaces": '{"current":"first","list":[]}',
+        "forgegit.place./Users/maya/feast": "{}",
+        "forgegit.recentRepositories": "[]",
+        "forgegit.commitDrafts": '{"/Users/maya/feast":{"summary":"Fix the menu","description":"","amend":false}}',
         // Git keeps the sign-ins on this computer only.
-        "bsa-git.accounts.signedIn": '[{"forge":"github","host":"github.com","user":"maya-chen","login":"maya-chen"}]',
-        "bsa-git.pins:/Users/maya/feast": '["refs/heads/main"]',
+        "forgegit.accounts.signedIn": '[{"forge":"github","host":"github.com","user":"maya-chen","login":"maya-chen"}]',
+        "forgegit.pins:/Users/maya/feast": '["refs/heads/main"]',
         // Identities go along; which repository was given which is this computer's.
-        "bsa-git.identities": '[{"id":"work","label":"Work","name":"Maya Chen","email":"maya@acme-studio.example"}]',
-        "bsa-git.identities.used": '{"/Users/maya/feast":"work"}',
+        "forgegit.identities": '[{"id":"work","label":"Work","name":"Maya Chen","email":"maya@acme-studio.example"}]',
+        "forgegit.identities.used": '{"/Users/maya/feast":"work"}',
         "other.thing": "1",
       }),
       new Date("2026-11-09T10:00:00Z"),
@@ -48,14 +48,14 @@ describe("moving settings", () => {
   it("puts repository settings on the repository with the same folder name", () => {
     const storage = memory();
     const result = applySettings(
-      { app: "BSA Git", version: 1, exported: "", settings: { zoom: "1.2", "pins:/Users/maya/feast": "[1]", "pins:/home/x/other": "[2]", bad: "{" } },
+      { app: "ForgeGIT", version: 1, exported: "", settings: { zoom: "1.2", "pins:/Users/maya/feast": "[1]", "pins:/home/x/other": "[2]", bad: "{" } },
       storage,
       ["C:\\Projects\\feast"],
     );
     expect(result).toEqual({ settings: 3, repositories: 1 });
-    expect(storage.getItem("bsa-git.zoom")).toBe("1.2");
-    expect(storage.getItem("bsa-git.pins:C:\\Projects\\feast")).toBe("[1]");
-    expect(storage.getItem("bsa-git.pins:/home/x/other")).toBe("[2]");
+    expect(storage.getItem("forgegit.zoom")).toBe("1.2");
+    expect(storage.getItem("forgegit.pins:C:\\Projects\\feast")).toBe("[1]");
+    expect(storage.getItem("forgegit.pins:/home/x/other")).toBe("[2]");
     expect(() => applySettings({ app: "Other" }, storage, [])).toThrow();
   });
 });

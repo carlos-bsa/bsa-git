@@ -1,8 +1,8 @@
-// BSA Git's setup window. Agree to the terms and Install (just for you, in the usual folder),
-// or Custom install: for whom, and where. Then progress, and BSA Git is ready. Started by
+// ForgeGIT's setup window. Agree to the terms and Install (just for you, in the usual folder),
+// or Custom install: for whom, and where. Then progress, and ForgeGIT is ready. Started by
 // the updater, it's the progress of the update; as the uninstall window, Uninstall (the
 // settings too, if asked). Drawn again from `state` whenever it changes.
-import "@fontsource-variable/google-sans";
+import "@fontsource-variable/inter";
 import "./setup.css";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -45,7 +45,7 @@ const state = {
   agreed: false,
   /** The terms are open over the window. */
   reading: false,
-  /** Why Install can't go ahead yet (BSA Git is open). */
+  /** Why Install can't go ahead yet (ForgeGIT is open). */
   notice: null as string | null,
   error: null as string | null,
   /** Where Try again goes back to. */
@@ -62,29 +62,16 @@ const appWindow = getCurrentWindow();
 const escape = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const folder = () => (state.everyone ? state.folders.everyone : state.folders.justMe);
 
-const TILE = "M924 512C924 922 922 924 512 924C102 924 100 922 100 512C100 102 102 100 512 100C922 100 924 102 924 512Z";
+/** The G of ForgeGIT's icon (src-tauri/icons/app-icon.svg), on the icon's 1024 canvas. */
+const ICON_G = "M797.360107421875 -20Q584.679931640625 -20 423.6597900390625 72.6199951171875Q262.6396484375 165.239990234375 172.5595703125 336.3599853515625Q82.4794921875 507.47998046875 82.4794921875 742.47998046875Q82.4794921875 986.320068359375 177.4996337890625 1157.820068359375Q272.519775390625 1329.320068359375 433.43994140625 1419.6600341796875Q594.360107421875 1510 792.960205078125 1510Q921.600341796875 1510 1032.46044921875 1473.0999755859375Q1143.320556640625 1436.199951171875 1229.640625 1368.159912109375Q1315.960693359375 1300.119873046875 1369.460693359375 1207.579833984375Q1422.960693359375 1115.039794921875 1436.880615234375 1003.999755859375H1079.758544921875Q1067.398681640625 1050.159423828125 1042.6988525390625 1086.63916015625Q1017.9990234375 1123.118896484375 982.21923828125 1148.5386962890625Q946.439453125 1173.95849609375 900.5797119140625 1187.098388671875Q854.719970703125 1200.23828125 799.2802734375 1200.23828125Q691.08056640625 1200.23828125 610.680908203125 1147.178466796875Q530.28125 1094.11865234375 486.6614990234375 992.6390380859375Q443.041748046875 891.159423828125 443.041748046875 747.0400390625Q443.041748046875 601.880615234375 485.6414794921875 499.760986328125Q528.2412109375 397.641357421875 607.9808349609375 343.7015380859375Q687.720458984375 289.76171875 800.400146484375 289.76171875Q900.559814453125 289.76171875 970.3394775390625 323.1214599609375Q1040.119140625 356.481201171875 1076.138916015625 417.74072265625Q1112.15869140625 479.000244140625 1112.15869140625 562.07958984375L1179.038818359375 553.359619140625H814.31982421875V812.080810546875H1453.20068359375V616.400390625Q1453.20068359375 416.960205078125 1368.880615234375 274.5001220703125Q1284.560546875 132.0400390625 1136.42041015625 56.02001953125Q988.2802734375 -20 797.360107421875 -20Z";
 
-/** The app icon, as BSA Git draws it (tools/icons/draw.py): a branch joining the main line. */
+/** The app icon: a white G over a gold bar on a charcoal tile with a gold rim (SiteMan's style). */
 function logo(size: number): string {
   return `<svg class="logo" width="${size}" height="${size}" viewBox="100 100 824 824" aria-hidden="true">
-    <defs>
-      <linearGradient id="tile" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#1c2333"/><stop offset="1" stop-color="#0b0e14"/></linearGradient>
-      <linearGradient id="branch" gradientUnits="userSpaceOnUse" x1="0" y1="924" x2="0" y2="330"><stop offset="0" stop-color="#ff4f9a"/><stop offset="1" stop-color="#8f6bff"/></linearGradient>
-      <mask id="holes" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#fff"/><circle cx="380" cy="330" r="40"/><circle cx="380" cy="760" r="30"/></mask>
-      <clipPath id="clip"><path d="${TILE}"/></clipPath>
-    </defs>
-    <path d="${TILE}" fill="url(#tile)"/>
-    <g clip-path="url(#clip)">
-      <g mask="url(#holes)">
-        <g fill="none" stroke-width="96">
-          <path d="M700 1060V700C700 520 380 520 380 330" stroke="url(#branch)"/>
-          <path d="M380 1060V-40" stroke="#fff"/>
-        </g>
-        <circle cx="380" cy="330" r="104" fill="#fff"/>
-        <circle cx="380" cy="760" r="76" fill="#fff"/>
-      </g>
-    </g>
-    <path d="${TILE}" fill="none" stroke="rgb(255 255 255 / 0.12)" stroke-width="5"/>
+    <defs><linearGradient id="logo-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#242628"/><stop offset="1" stop-color="#131516"/></linearGradient></defs>
+    <rect x="108.4" y="108.4" width="807.1" height="807.1" rx="177.3" fill="url(#logo-bg)" stroke="#A68254" stroke-width="16.9"/>
+    <path fill="#fff" transform="translate(512.00 459.66) scale(0.25162 -0.25162) translate(-767.84 -745.00)" d="${ICON_G}"/>
+    <rect x="376.9" y="728.1" width="270.2" height="50.7" rx="25.3" fill="#C9A46E"/>
   </svg>`;
 }
 
@@ -110,24 +97,24 @@ function heading(): { title: string; button: string; tag: string; doing: string;
   const info = state.info;
   const installed = info?.installed;
   if (info?.uninstall) {
-    return { title: "Uninstall BSA Git", button: "Uninstall", tag: "", doing: "Uninstalling BSA Git", done: "BSA Git is uninstalled" };
+    return { title: "Uninstall ForgeGIT", button: "Uninstall", tag: "", doing: "Uninstalling ForgeGIT", done: "ForgeGIT is uninstalled" };
   }
   if (info?.update) {
-    return { title: "Update BSA Git", button: "Update", tag: "", doing: "Updating BSA Git", done: "BSA Git is up to date" };
+    return { title: "Update ForgeGIT", button: "Update", tag: "", doing: "Updating ForgeGIT", done: "ForgeGIT is up to date" };
   }
   if (installed?.version && info && installed.version !== info.version && info.version !== "dev") {
     return {
-      title: "Update BSA Git",
+      title: "Update ForgeGIT",
       button: "Update",
       tag: `Version ${escape(installed.version)} is installed. This installs ${escape(info.version)}.`,
-      doing: "Updating BSA Git",
-      done: "BSA Git is up to date",
+      doing: "Updating ForgeGIT",
+      done: "ForgeGIT is up to date",
     };
   }
   if (installed) {
-    return { title: "Reinstall BSA Git", button: "Reinstall", tag: "It's installed already: this installs it again.", doing: "Installing BSA Git", done: "BSA Git is ready" };
+    return { title: "Reinstall ForgeGIT", button: "Reinstall", tag: "It's installed already: this installs it again.", doing: "Installing ForgeGIT", done: "ForgeGIT is ready" };
   }
-  return { title: "Install BSA Git", button: "Install", tag: "A fast, friendly git client.", doing: "Installing BSA Git", done: "BSA Git is ready" };
+  return { title: "Install ForgeGIT", button: "Install", tag: "A fast, friendly git client.", doing: "Installing ForgeGIT", done: "ForgeGIT is ready" };
 }
 
 const code = (path: string) => `<code title="${escape(path)}">${escape(path)}</code>`;
@@ -136,7 +123,7 @@ const code = (path: string) => `<code title="${escape(path)}">${escape(path)}</c
 function problem(): string | null {
   if (state.notice) return state.notice;
   if (state.check.problem === "admin") return "Only an administrator can install there. Choose another folder, or install for everyone.";
-  if (!state.check.ok) return state.check.problem ?? "BSA Git can't be installed there.";
+  if (!state.check.ok) return state.check.problem ?? "ForgeGIT can't be installed there.";
   return null;
 }
 
@@ -220,7 +207,7 @@ function installing(): string {
   const tag = asks
     ? "Windows asks for an administrator's permission first."
     : state.info?.update
-      ? "BSA Git opens again in a moment."
+      ? "ForgeGIT opens again in a moment."
       : "This takes a few seconds.";
   return `
     <div class="stack" data-tauri-drag-region>
@@ -238,7 +225,7 @@ function ready(): string {
       <h1>${heading().done}</h1>
       <p class="tag">You'll find it in the Start menu.</p>
       <div class="act">
-        <button class="primary" id="open">Open BSA Git</button>
+        <button class="primary" id="open">Open ForgeGIT</button>
         <label class="check">
           <input type="checkbox" id="shortcut" ${state.shortcut ? "checked" : ""} />
           <span>Add a shortcut to the desktop</span>
@@ -252,11 +239,11 @@ function failed(): string {
   return `
     <div class="stack" data-tauri-drag-region>
       ${logo(88)}
-      <h1>${state.info?.uninstall ? "BSA Git couldn't be uninstalled" : update ? "BSA Git couldn't be updated" : "BSA Git couldn't be installed"}</h1>
+      <h1>${state.info?.uninstall ? "ForgeGIT couldn't be uninstalled" : update ? "ForgeGIT couldn't be updated" : "ForgeGIT couldn't be installed"}</h1>
       <p class="tag error">${escape(state.error ?? "Something went wrong.")}</p>
       <div class="act">
         <button class="primary" id="again">Try again</button>
-        ${update ? `<button class="link" id="open-old">Open BSA Git as it is</button>` : ""}
+        ${update ? `<button class="link" id="open-old">Open ForgeGIT as it is</button>` : ""}
       </div>
     </div>`;
 }
@@ -270,7 +257,7 @@ function uninstallView(): string {
   return `
     <div class="stack" data-tauri-drag-region>
       ${logo(88)}
-      <h1>Uninstall BSA Git</h1>
+      <h1>Uninstall ForgeGIT</h1>
       <p class="tag">${tag} Your repositories stay as they are.</p>
       <div class="act">
         <button class="primary" id="uninstall">Uninstall</button>
@@ -287,7 +274,7 @@ function uninstalled(): string {
   return `
     <div class="stack" data-tauri-drag-region>
       ${logo(88)}
-      <h1>BSA Git is uninstalled</h1>
+      <h1>ForgeGIT is uninstalled</h1>
       <p class="tag">${state.removeSettings ? "Your settings went with it." : "Your settings are kept, for if you install it again."}</p>
       <div class="act"><button class="primary" id="close-done">Close</button></div>
     </div>`;
@@ -363,7 +350,7 @@ async function withProgress(job: () => Promise<unknown>, after: () => void) {
 async function install() {
   if (!canInstall()) return;
   if (await invoke<boolean>("running").catch(() => false)) {
-    set({ notice: "BSA Git is open: close it, then click Install again." });
+    set({ notice: "ForgeGIT is open: close it, then click Install again." });
     return;
   }
   const where = folder();
@@ -375,7 +362,7 @@ async function install() {
 
 async function uninstall() {
   if (await invoke<boolean>("running").catch(() => false)) {
-    set({ notice: "BSA Git is open: close it, then click Uninstall again." });
+    set({ notice: "ForgeGIT is open: close it, then click Uninstall again." });
     return;
   }
   await withProgress(

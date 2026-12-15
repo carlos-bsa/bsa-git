@@ -19,7 +19,7 @@
 // about 40 minutes after its pull request (develop into main) is merged. A pull request merged
 // into develop in that time isn't in the release, so its beta comes after it. Counted from the
 // release before, it would be a beta of the release that's being published (1.3.0-beta.4 after
-// 1.3.0 was merged), which is older than that release, so no copy of BSA Git on it would be
+// 1.3.0 was merged), which is older than that release, so no copy of ForgeGIT on it would be
 // offered the beta. So for a beta, a release that's been merged into main but not tagged yet is
 // the last release: main's tip, when it's the merge of a pull request from develop with no tag
 // like v1.2.3 on it, and the beta's commit isn't in it (develop as it was merged into main is

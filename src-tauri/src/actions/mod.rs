@@ -876,7 +876,7 @@ fn perform(
                 "push",
                 "--quiet",
                 "--message",
-                "BSA Git: stashed to retry",
+                "ForgeGIT: stashed to retry",
             ];
             if include_untracked {
                 args.push("--include-untracked");

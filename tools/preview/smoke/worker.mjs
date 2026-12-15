@@ -21,7 +21,7 @@ const engine = require("playwright")[browserName];
 const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
 const browser = await engine.launch();
-// On a Mac, BSA Git's menus are in the Mac's own menu bar, which a page in a browser hasn't
+// On a Mac, ForgeGIT's menus are in the Mac's own menu bar, which a page in a browser hasn't
 // got, and the steps open them from the window's: so the page is told it's on Linux. The
 // engine drawing it and running it is still the browser's own.
 let userAgent;

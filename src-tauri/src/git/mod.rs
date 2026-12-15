@@ -29,7 +29,7 @@ pub use progress::{ExpectedFiles, FileCount, NamedSize, Progress, cancel, parse_
 pub(crate) struct Git {
     executable: PathBuf,
     workdir: PathBuf,
-    /// Running on BSA Git's own initiative, not because the user asked (for the log).
+    /// Running on ForgeGIT's own initiative, not because the user asked (for the log).
     background: bool,
     /// For a repository inside WSL: the distribution whose git runs, and where it is there.
     wsl: Option<wsl::Inside>,
@@ -500,7 +500,7 @@ pub(crate) fn command(executable: &Path) -> Command {
     // unlike LC_ALL, so hooks git runs still get the computer's own locale for the rest.
     command.env("LANGUAGE", "en");
     // The PATH a terminal would have, so git finds git-lfs, and hooks find what they run, when
-    // BSA Git was opened from the Finder too (see `host`). In the Flatpak, git is a script
+    // ForgeGIT was opened from the Finder too (see `host`). In the Flatpak, git is a script
     // that runs the computer's own, with the computer's PATH.
     if !crate::host::in_flatpak()
         && let Some(path) = crate::host::search_path()
@@ -547,7 +547,7 @@ mod tests {
     fn quiet_work_never_opens_git_s_password_window() {
         use std::io::Write;
         use std::os::unix::fs::PermissionsExt;
-        let folder = std::env::temp_dir().join(format!("bsa-git-askpass-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("forgegit-askpass-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&folder);
         std::fs::create_dir_all(&folder).unwrap();
         // A password window that leaves a mark when git opens it, and answers "rosa", set
@@ -606,7 +606,7 @@ mod tests {
     fn quiet_work_never_opens_git_credential_manager_s_window() {
         use std::io::Write;
         use std::os::unix::fs::PermissionsExt;
-        let folder = std::env::temp_dir().join(format!("bsa-git-gcm-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("forgegit-gcm-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&folder);
         std::fs::create_dir_all(&folder).unwrap();
         // A credential helper that behaves as Git Credential Manager did for GitLab before
@@ -665,7 +665,7 @@ mod tests {
 
     #[test]
     fn waits_for_a_background_refresh_of_the_index() {
-        let folder = std::env::temp_dir().join(format!("bsa-git-refresh-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("forgegit-refresh-{}", std::process::id()));
         std::fs::create_dir_all(&folder).unwrap();
         let refreshing = refreshing_index(&folder).unwrap();
         assert!(

@@ -1,4 +1,4 @@
-// Runs BSA Git in an ordinary browser: serves the built frontend (`dist/`) with a
+// Runs ForgeGIT in an ordinary browser: serves the built frontend (`dist/`) with a
 // stand-in for Tauri (`shim.js`), and answers its commands with the app's own Rust code,
 // running headless (`src-tauri/examples/headless.rs`). Real repositories, no window.
 //
@@ -110,7 +110,7 @@ export async function startPreview({ port = 4173, host = "127.0.0.1", headless =
     if (!allowedHost) return reply(403, "text/plain", "This preview only answers on localhost.");
     if (url.pathname.startsWith("/__preview/") && url.pathname !== "/__preview/shim.js") {
       const sameOrigin = request.headers["sec-fetch-site"] === undefined || request.headers["sec-fetch-site"] === "same-origin";
-      if (!sameOrigin || (request.method === "POST" && request.headers["x-bsa-git-preview"] !== "1"))
+      if (!sameOrigin || (request.method === "POST" && request.headers["x-forgegit-preview"] !== "1"))
         return reply(403, "text/plain", "Forbidden");
     }
 
@@ -156,7 +156,7 @@ export async function startPreview({ port = 4173, host = "127.0.0.1", headless =
   });
   const address = server.address();
   const url = `http://${host}:${typeof address === "object" && address ? address.port : port}/`;
-  log(`BSA Git preview: ${url}`);
+  log(`ForgeGIT preview: ${url}`);
   return {
     url,
     call,

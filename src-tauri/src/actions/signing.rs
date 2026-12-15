@@ -302,7 +302,7 @@ uid:u::::1794171624::HASH::Encrypt only <enc@example.com>::::::::::0:
     #[test]
     fn lists_the_ssh_keys_to_sign_with() {
         let dir =
-            std::env::temp_dir().join(format!("bsa-git-signing-keys-{}", std::process::id()));
+            std::env::temp_dir().join(format!("forgegit-signing-keys-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let key = "AAAAC3NzaC1lZDI1NTE5AAAAIGxQ4oTTN0iSGKNPhlrkKZHzrqLmVp7HmVi2cQ6HTFxa";

@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { isBeta, type Updates } from "../lib/updates";
 import { relativeTime } from "../lib/format";
 import { useNow } from "../lib/useNow";
-import { openInBrowser, BSA_GIT_ON_GITHUB } from "../lib/weblinks";
+import { openInBrowser, FORGEGIT_ON_GITHUB } from "../lib/weblinks";
 import { Dialog } from "./Dialog";
 import { CheckIcon, DownloadIcon, ExternalLinkIcon, InfoIcon, Logo, NotesIcon, RefreshIcon, SparkleIcon, WarningIcon } from "./Icons";
 import { Button } from "./ui/Button";
@@ -11,7 +11,7 @@ import { Chip } from "./ui/Chip";
 import { t } from "../i18n";
 import { tx } from "../i18n/rich";
 
-const SOURCE = BSA_GIT_ON_GITHUB;
+const SOURCE = FORGEGIT_ON_GITHUB;
 /** Opening About checks again when the last check is older than this. */
 const STALE = 10 * 60 * 1000;
 
@@ -69,7 +69,7 @@ function UpdateStatus({ updates, onInstall }: Pick<Props, "updates" | "onInstall
   } else if (ready && available) {
     tone = "available";
     icon = <DownloadIcon size={16} />;
-    title = t("aboutDialog.bsaGitVersionIsReady", { version: available.version });
+    title = t("aboutDialog.forgeGitVersionIsReady", { version: available.version });
     detail = <>{tx("aboutDialog.installsWhenYouRestartOrWhen", { whatsNew })}</>;
     action = (
       <Button kind="primary" onClick={() => void updates.restart()}>
@@ -79,7 +79,7 @@ function UpdateStatus({ updates, onInstall }: Pick<Props, "updates" | "onInstall
   } else if (downloading && available) {
     tone = "available";
     icon = <DownloadIcon size={16} />;
-    title = t("aboutDialog.downloadingBsaGitVersion", { version: available.version });
+    title = t("aboutDialog.downloadingForgeGitVersion", { version: available.version });
     detail = (
       <>
         {downloading.percent === null ? t("aboutDialog.starting") : `${downloading.percent}%`} · {whatsNew}
@@ -89,7 +89,7 @@ function UpdateStatus({ updates, onInstall }: Pick<Props, "updates" | "onInstall
     tone = "checking";
     icon = <RefreshIcon size={16} className="spin" />;
     title = t("aboutDialog.checkingForUpdates");
-    detail = t("aboutDialog.askingBsaGitsGithubReleases");
+    detail = t("aboutDialog.askingForgeGitsGithubReleases");
   } else if (error) {
     tone = "failed";
     icon = <WarningIcon size={16} />;
@@ -105,7 +105,7 @@ function UpdateStatus({ updates, onInstall }: Pick<Props, "updates" | "onInstall
   } else {
     tone = "unknown";
     icon = <InfoIcon size={16} />;
-    title = t("aboutDialog.updatesComeFromBsaGitsGithubReleases");
+    title = t("aboutDialog.updatesComeFromForgeGitsGithubReleases");
     detail = null;
     action = again(t("aboutDialog.checkForUpdates"));
   }
@@ -135,7 +135,7 @@ function Toggle({ label, hint, on, set }: { label: string; hint: string; on: boo
 }
 
 /**
- * About BSA Git: the version, whether there's a newer one (checked when the window opens,
+ * About ForgeGIT: the version, whether there's a newer one (checked when the window opens,
  * unless it was just checked), the automatic check, betas, and what's new.
  */
 export function AboutDialog({ version, updates, auto, setAuto, beta, setBeta, onInstall, onWhatsNew, onLicences, onClose }: Props) {
@@ -149,7 +149,7 @@ export function AboutDialog({ version, updates, auto, setAuto, beta, setBeta, on
   }, [check, checkedAt, checking]);
   return (
     <Dialog
-      title={t("aboutDialog.aboutBsaGit")}
+      title={t("aboutDialog.aboutForgeGit")}
       className="about-window"
       closable
       onCancel={onClose}
@@ -157,7 +157,7 @@ export function AboutDialog({ version, updates, auto, setAuto, beta, setBeta, on
     >
       <div className="about-hero">
         <Logo size={76} tile />
-        <span className="about-name">BSA Git</span>
+        <span className="about-name">ForgeGIT</span>
         <span className="about-version">
           {version ? t("aboutDialog.versionVersion", { version }) : t("aboutDialog.versionUnknown")}
           {isBeta(version) && <Chip className="about-beta">{t("aboutDialog.beta")}</Chip>}
@@ -166,7 +166,7 @@ export function AboutDialog({ version, updates, auto, setAuto, beta, setBeta, on
       </div>
       <section className="about-updates" aria-label={t("aboutDialog.updates")}>
         <UpdateStatus updates={updates} onInstall={onInstall} />
-        <Toggle label={t("aboutDialog.checkForUpdatesAutomatically")} hint={t("aboutDialog.shortlyAfterBsaGitStartsAndEvery")} on={auto} set={setAuto} />
+        <Toggle label={t("aboutDialog.checkForUpdatesAutomatically")} hint={t("aboutDialog.shortlyAfterForgeGitStartsAndEvery")} on={auto} set={setAuto} />
         <Toggle
           label={t("aboutDialog.getBetaVersions")}
           hint={
@@ -178,7 +178,7 @@ export function AboutDialog({ version, updates, auto, setAuto, beta, setBeta, on
           set={setBeta}
         />
       </section>
-      <nav className="about-links" aria-label={t("aboutDialog.moreAboutBsaGit")}>
+      <nav className="about-links" aria-label={t("aboutDialog.moreAboutForgeGit")}>
         <button className="about-link" onClick={onWhatsNew}>
           <SparkleIcon size={14} />
           <span className="button-label">{t("aboutDialog.whatsNew2")}</span>

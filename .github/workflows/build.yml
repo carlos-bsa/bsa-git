@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 jobs:
-  # BSA Git's helper inside WSL (agent/): a static Linux binary the Windows setup carries.
+  # ForgeGIT's helper inside WSL (agent/): a static Linux binary the Windows setup carries.
   agent:
     name: WSL helper
     runs-on: ubuntu-24.04
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: wsl-agent
-          path: agent/target/x86_64-unknown-linux-musl/release/bsa-git-agent
+          path: agent/target/x86_64-unknown-linux-musl/release/forgegit-agent
           if-no-files-found: error
 
   windows:
@@ -98,10 +98,10 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           npm run setup:build
-          BSA_GIT_VERSION="$VERSION" TAURI_CONFIG="{\"version\":\"$VERSION\"}" \
-            cargo build --release --manifest-path src-tauri/Cargo.toml -p bsa-git-setup --features custom-protocol --target $TARGET
+          FORGEGIT_VERSION="$VERSION" TAURI_CONFIG="{\"version\":\"$VERSION\"}" \
+            cargo build --release --manifest-path src-tauri/Cargo.toml -p forgegit-setup --features custom-protocol --target $TARGET
           mkdir -p src-tauri/target/uninstall
-          cp "src-tauri/target/$TARGET/release/bsa-git-setup.exe" src-tauri/target/uninstall/bsa-git-uninstall.exe
+          cp "src-tauri/target/$TARGET/release/forgegit-setup.exe" src-tauri/target/uninstall/forgegit-uninstall.exe
 
       - name: Build the program
         shell: bash
@@ -114,8 +114,8 @@ jobs:
               bundle: {
                 licenseFile: process.env.TERMS_RTF,
                 resources: {
-                  "target/uninstall/bsa-git-uninstall.exe": "bsa-git-uninstall.exe",
-                  "../agent/target/x86_64-unknown-linux-musl/release/bsa-git-agent": "bsa-git-agent",
+                  "target/uninstall/forgegit-uninstall.exe": "forgegit-uninstall.exe",
+                  "../agent/target/x86_64-unknown-linux-musl/release/forgegit-agent": "forgegit-agent",
                 },
               },
             }));
@@ -136,7 +136,7 @@ jobs:
             if (at < 0) { console.error(`::error::${file} has no bundle type to mark.`); process.exit(1); }
             data.write("__TAURI_BUNDLE_TYPE_VAR_NSS", at);
             fs.writeFileSync(file, data);
-          ' "src-tauri/target/$TARGET/release/bsa-git.exe"
+          ' "src-tauri/target/$TARGET/release/forgegit.exe"
 
       - name: Build the installers
         shell: bash
@@ -152,7 +152,7 @@ jobs:
             --config '{"bundle":{"createUpdaterArtifacts":false,"windows":{"nsis":{"installMode":"perMachine"}}}}'
           mv "$(ls "$bundle"/*-setup.exe)" "$work/everyone.exe"
 
-      # What people download: BSA Git's own setup, carrying both installers.
+      # What people download: ForgeGIT's own setup, carrying both installers.
       - name: Build the setup
         shell: bash
         env:
@@ -162,11 +162,11 @@ jobs:
           work=src-tauri/target/setup-installers
           mkdir -p out
           npm run setup:build
-          BSA_GIT_INSTALLER="$(cygpath -w "$PWD/$work/just-me.exe")" \
-          BSA_GIT_INSTALLER_ALL="$(cygpath -w "$PWD/$work/everyone.exe")" \
-          BSA_GIT_VERSION="$VERSION" TAURI_CONFIG="{\"version\":\"$VERSION\"}" \
-            cargo build --release --manifest-path src-tauri/Cargo.toml -p bsa-git-setup --features custom-protocol --target $TARGET
-          cp "src-tauri/target/$TARGET/release/bsa-git-setup.exe" "out/BSA-Git_${VERSION}_x64-setup.exe"
+          FORGEGIT_INSTALLER="$(cygpath -w "$PWD/$work/just-me.exe")" \
+          FORGEGIT_INSTALLER_ALL="$(cygpath -w "$PWD/$work/everyone.exe")" \
+          FORGEGIT_VERSION="$VERSION" TAURI_CONFIG="{\"version\":\"$VERSION\"}" \
+            cargo build --release --manifest-path src-tauri/Cargo.toml -p forgegit-setup --features custom-protocol --target $TARGET
+          cp "src-tauri/target/$TARGET/release/forgegit-setup.exe" "out/ForgeGIT_${VERSION}_x64-setup.exe"
 
       - name: Sign the setup for updates
         shell: bash
@@ -176,14 +176,14 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: |
           if [ -n "$TAURI_SIGNING_PRIVATE_KEY" ]; then
-            npm run tauri signer sign -- --app-version "$VERSION" "out/BSA-Git_${VERSION}_x64-setup.exe"
+            npm run tauri signer sign -- --app-version "$VERSION" "out/ForgeGIT_${VERSION}_x64-setup.exe"
           else
             echo "::warning::No TAURI_SIGNING_PRIVATE_KEY secret: the setup isn't signed for automatic updates."
           fi
 
       - uses: actions/upload-artifact@v7
         with:
-          name: bsa-git-windows
+          name: forgegit-windows
           path: out/*
           if-no-files-found: error
 
@@ -200,7 +200,7 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
-          name: bsa-git-windows
+          name: forgegit-windows
           path: installers
 
       - name: Create the release
@@ -214,7 +214,7 @@ jobs:
             notes=(--notes-file release-notes.md)
           fi
           gh release create "$TAG" installers/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --draft "${notes[@]}" --title "BSA Git $TAG"
+            --draft "${notes[@]}" --title "ForgeGIT $TAG"
 
       - name: Add the update manifest and publish
         env:

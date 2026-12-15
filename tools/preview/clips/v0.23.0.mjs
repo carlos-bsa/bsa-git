@@ -23,7 +23,7 @@ async function rest(page, at) {
  * wide whatever the window: a smaller one would show everything bigger, and every change
  * would cost more.)
  */
-const WINDOW = { width: 1280, height: 840, storage: { "bsa-git.sidebar.open": false } };
+const WINDOW = { width: 1280, height: 840, storage: { "forgegit.sidebar.open": false } };
 
 /** The bottom right corner of the window: where the pointer waits. */
 const CORNER = { x: WINDOW.width - 1, y: WINDOW.height - 1 };
@@ -50,7 +50,7 @@ export default {
         forgejo: { accounts: { "codeberg.org": { username: "maya", name: "Maya Chen" } }, forks: elsewhere.forgejo },
       },
       // Shown, and looked at just now, so Auto doesn't sync anything while it's recorded.
-      storage: { ...WINDOW.storage, "bsa-git.forks.shown": true, "bsa-git.forks.run": { time: Date.now(), results: [] } },
+      storage: { ...WINDOW.storage, "forgegit.forks.shown": true, "forgegit.forks.run": { time: Date.now(), results: [] } },
     });
     await page.emulateMedia({ reducedMotion: "reduce" });
     const button = page.locator(".toolbar").getByRole("button", { name: "Your forks", exact: true });

@@ -352,7 +352,7 @@ body:not(.resizing):not(.list-resizing) .commit-list:not(.graph-growing) .graph-
 }
 
 /* Centre the capitals themselves, not the font's line box: fonts put their capitals at
-   different heights in it (higher in Google Sans, lower in Segoe UI). */
+   different heights in it (higher in Inter, lower in Segoe UI). */
 .avatar-initials {
   text-box: trim-both cap alphabetic;
   height: var(--cap-pixels);

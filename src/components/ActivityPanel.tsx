@@ -13,7 +13,7 @@ interface Props {
   folder: string;
   onClear: () => void;
   onClose: () => void;
-  /** What you did here with BSA Git, newest first, and undoing it. */
+  /** What you did here with ForgeGIT, newest first, and undoing it. */
   history: HistoryEntry[];
   canUndo: (entry: HistoryEntry) => { ok: boolean; why?: string };
   onUndo: (entry: HistoryEntry) => void;
@@ -74,7 +74,7 @@ function duration(ms: number): string {
   return ms < 1000 ? t("activityPanel.msMs", { ms }) : `${(ms / 1000).toFixed(1)} s`;
 }
 
-/** The git commands BSA Git ran, newest at the bottom, with what git printed. */
+/** The git commands ForgeGIT ran, newest at the bottom, with what git printed. */
 export function ActivityPanel({ entries, folder, onClear, onClose, history, canUndo, onUndo, onClearHistory }: Props) {
   const [open, setOpen] = useState<number | null>(null);
   const [onlyHere, setOnlyHere] = useState(true);
@@ -100,7 +100,7 @@ export function ActivityPanel({ entries, folder, onClear, onClose, history, canU
             <span className="button-label">{t("activityPanel.gitCommands")}</span>
           </button>
         </div>
-        <span className="muted">{tab === "actions" ? t("activityPanel.whatYouDidHereWithUndo") : t("activityPanel.everyGitCommandBsaGitRunsAnd")}</span>
+        <span className="muted">{tab === "actions" ? t("activityPanel.whatYouDidHereWithUndo") : t("activityPanel.everyGitCommandForgeGitRunsAnd")}</span>
         <span className="spacer" />
         {tab === "commands" && (
           <label className="checkbox small">

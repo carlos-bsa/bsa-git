@@ -340,7 +340,7 @@ impl PatchFile {
         use std::sync::atomic::{AtomicU64, Ordering};
         static NEXT: AtomicU64 = AtomicU64::new(0);
         let path = std::env::temp_dir().join(format!(
-            "bsa-git-lines-{}-{}.patch",
+            "forgegit-lines-{}-{}.patch",
             std::process::id(),
             NEXT.fetch_add(1, Ordering::Relaxed)
         ));

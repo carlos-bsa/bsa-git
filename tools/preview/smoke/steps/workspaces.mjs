@@ -8,7 +8,7 @@ export default async function ({ page, step, accessible, expect, row, toast, dis
   const panel = page.locator(".workspace-panel");
   const switcher = page.locator(".workspace-switch");
   const openTabs = () => page.locator(".tabs > .tab[data-path]").allInnerTexts();
-  const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem("bsa-git.tabs.workspaces") ?? "null"));
+  const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem("forgegit.tabs.workspaces") ?? "null"));
   const openOverview = async () => {
     if (!(await panel.isVisible())) await switcher.click();
     await panel.waitFor({ timeout: 5000 });

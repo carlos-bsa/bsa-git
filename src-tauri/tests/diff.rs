@@ -6,7 +6,7 @@
 mod common;
 
 use common::{TempRepo, outcome};
-use bsa_git_lib::actions::{self, Action, DiffSource, FileDiff, LineKind, MediaKind, file_diff};
+use forgegit_lib::actions::{self, Action, DiffSource, FileDiff, LineKind, MediaKind, file_diff};
 
 fn diff(repo: &TempRepo, source: DiffSource, file: &str) -> FileDiff {
     file_diff(repo.path(), source, file, None, false).unwrap()
@@ -211,7 +211,7 @@ fn shows_text_stored_with_git_lfs_line_by_line() {
 
 #[test]
 fn sets_the_diff_and_merge_tools() {
-    use bsa_git_lib::actions::{Scope, diff_tool_settings, set_diff_tool};
+    use forgegit_lib::actions::{Scope, diff_tool_settings, set_diff_tool};
     let repo = TempRepo::new("diff-tools");
     let here = Some(repo.path());
     // In this repository's own settings, so the computer's stay as they are.
@@ -339,7 +339,7 @@ fn compares_two_branches_directly_and_since_they_split() {
     let main = repo.commit("main.txt", "main work");
 
     // Since they split: what the feature branch changed, like a pull request.
-    let split = bsa_git_lib::repo::compare(repo.path(), &main, &feature, true).unwrap();
+    let split = forgegit_lib::repo::compare(repo.path(), &main, &feature, true).unwrap();
     assert_eq!(split.split_at.as_deref(), Some(base.as_str()));
     assert_eq!(split.base.as_deref(), Some(base.as_str()));
     assert_eq!((split.only_from, split.only_to), (1, 2));
@@ -347,7 +347,7 @@ fn compares_two_branches_directly_and_since_they_split() {
     assert_eq!(paths, ["feature.txt", "shared.txt"]);
 
     // Directly: main's own file shows as removed too.
-    let direct = bsa_git_lib::repo::compare(repo.path(), &main, &feature, false).unwrap();
+    let direct = forgegit_lib::repo::compare(repo.path(), &main, &feature, false).unwrap();
     assert_eq!(direct.base.as_deref(), Some(main.as_str()));
     let paths: Vec<&str> = direct.files.iter().map(|file| file.path.as_str()).collect();
     assert_eq!(paths, ["feature.txt", "main.txt", "shared.txt"]);
@@ -365,5 +365,5 @@ fn compares_two_branches_directly_and_since_they_split() {
     )
     .unwrap();
     assert_eq!((diff.additions, diff.deletions), (1, 1));
-    assert!(bsa_git_lib::repo::compare(repo.path(), "nope", &feature, true).is_err());
+    assert!(forgegit_lib::repo::compare(repo.path(), "nope", &feature, true).is_err());
 }

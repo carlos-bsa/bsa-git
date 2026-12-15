@@ -75,7 +75,7 @@ fn number(bytes: &[u8], little_endian: bool) -> u64 {
 
 /// The `TEST` block's data in an unpacked file's start, if it's there.
 fn preview_block(data: &[u8]) -> Result<Option<&[u8]>, String> {
-    let layout = layout(data).ok_or("Not a Blender file BSA Git can read")?;
+    let layout = layout(data).ok_or("Not a Blender file ForgeGIT can read")?;
     let mut at = layout.header;
     // The preview comes right after the render settings: a few blocks in at most.
     for _ in 0..64 {
@@ -141,7 +141,7 @@ fn unpacked_start(bytes: &[u8]) -> Result<Vec<u8>, String> {
 pub fn preview(bytes: &[u8]) -> Result<RgbaImage, String> {
     let data = unpacked_start(bytes)?;
     if !data.starts_with(b"BLENDER") {
-        return Err("Not a Blender file BSA Git can read".into());
+        return Err("Not a Blender file ForgeGIT can read".into());
     }
     let little_endian = layout(&data).is_some_and(|layout| layout.little_endian);
     let block = preview_block(&data)?.ok_or("No preview was saved in this Blender file")?;

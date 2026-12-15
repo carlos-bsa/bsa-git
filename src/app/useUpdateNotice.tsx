@@ -23,11 +23,11 @@ export function useUpdateNotice(updates: Updates, notify: (toast: ToastMessage) 
     };
     if (ready) {
       say(`${version}:ready`, {
-        text: t("useUpdateNotice.bsaGitVersionIsReadyItInstalls", { version }),
+        text: t("useUpdateNotice.forgeGitVersionIsReadyItInstalls", { version }),
         action: { label: t("useUpdateNotice.restart"), onClick: () => void restart() },
       });
     } else if (failed) {
-      say(`${version}:out`, { text: t("useUpdateNotice.bsaGitVersionIsOut", { version }), action: { label: t("useUpdateNotice.update"), onClick: showUpdate } });
+      say(`${version}:out`, { text: t("useUpdateNotice.forgeGitVersionIsOut", { version }), action: { label: t("useUpdateNotice.update"), onClick: showUpdate } });
     }
   }, [version, ready, failed, restart, notify, showUpdate]);
 }

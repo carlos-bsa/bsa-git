@@ -4,7 +4,7 @@
 import type { Fork, ForkStatus, ForkSync, SyncOutcome } from "../api";
 import { list, t } from "../i18n";
 
-/** How often the forks with Auto on are synced, while BSA Git is open. */
+/** How often the forks with Auto on are synced, while ForgeGIT is open. */
 export type ForkSyncEvery = "hour" | "day" | "off";
 
 const EVERY_MS: Record<Exclude<ForkSyncEvery, "off">, number> = { hour: 60 * 60_000, day: 24 * 60 * 60_000 };

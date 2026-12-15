@@ -16,7 +16,7 @@ const FAILURES = 5;
  */
 export function formatDiagnostics(info: Diagnostics, activity: LogEntry[], extra: Record<string, string> = {}): string {
   const lines = [
-    `BSA Git ${info.version}`,
+    `ForgeGIT ${info.version}`,
     `Platform: ${info.platform}`,
     `Git: ${info.git}${info.gitPath ? ` (${info.gitPath})` : ""}`,
     `Git LFS: ${info.gitLfs ?? "not installed"}`,

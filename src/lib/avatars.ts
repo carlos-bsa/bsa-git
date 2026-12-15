@@ -6,7 +6,7 @@
 import { avatars, forgetMissingAvatars } from "../api";
 
 /** Sent when the authors without a picture are to be asked about again. */
-export const AVATARS_CHANGED = "bsa-git:avatars";
+export const AVATARS_CHANGED = "forgegit:avatars";
 
 /** How long "no picture" stands before asking again (after being offline, say). */
 const RETRY_AFTER = 10 * 60_000;

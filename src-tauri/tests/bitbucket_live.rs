@@ -6,7 +6,7 @@
 //! - the `account_` one signs in to a Bitbucket account and writes to one of its
 //!   repositories: a branch, a pull request, comments, a task, a draft and a merge, and,
 //!   when the repository has Pipelines turned on, a pipeline that fails on purpose, run
-//!   again. It needs the account's email, an API token with the scopes BSA Git lists, and
+//!   again. It needs the account's email, an API token with the scopes ForgeGIT lists, and
 //!   the repository, in `BITBUCKET_TEST_EMAIL`, `BITBUCKET_TEST_TOKEN` and
 //!   `BITBUCKET_TEST_REPO` (like "northwind/sandbox"), and passes without doing anything
 //!   when they aren't set.
@@ -22,15 +22,15 @@ mod common;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use common::TempRepo;
-use bsa_git_lib::actions::Action;
-use bsa_git_lib::bitbucket::account;
-use bsa_git_lib::forks::{Fork, ForkForge, ForkParent, SyncBy};
-use bsa_git_lib::github::{CheckState, Forge, open_requests};
-use bsa_git_lib::requests::{
+use forgegit_lib::actions::Action;
+use forgegit_lib::bitbucket::account;
+use forgegit_lib::forks::{Fork, ForkForge, ForkParent, SyncBy};
+use forgegit_lib::github::{CheckState, Forge, open_requests};
+use forgegit_lib::requests::{
     NewRequest, RequestChange, RequestState, change_request, create_request, recent_requests,
     request_details,
 };
-use bsa_git_lib::reviews::{self, MergeMethod, MergeRequestOptions};
+use forgegit_lib::reviews::{self, MergeMethod, MergeRequestOptions};
 
 /// Atlassian's interface library: public, with open pull requests and builds on them.
 const PUBLIC_REPO: &str = "https://bitbucket.org/atlassian/aui.git";
@@ -66,10 +66,10 @@ fn slowed_down(error: &impl std::fmt::Display) -> bool {
 /// straight from Bitbucket's API.
 fn open_pulls() -> Option<Vec<u64>> {
     // As the app does before its first request.
-    bsa_git_lib::github::install_tls_provider();
+    forgegit_lib::github::install_tls_provider();
     wait(async {
         let answer = reqwest::Client::builder()
-            .user_agent("BSA Git tests")
+            .user_agent("ForgeGIT tests")
             .build()
             .unwrap()
             .get(format!(
@@ -190,7 +190,7 @@ fn bitbucket_commit_builds() {
         let Some(head) = details.head_sha else {
             continue;
         };
-        let checks = match wait(bsa_git_lib::ci::commit_checks(repo.path(), head)) {
+        let checks = match wait(forgegit_lib::ci::commit_checks(repo.path(), head)) {
             Ok(checks) => checks,
             Err(error) if slowed_down(&error) => return,
             Err(error) => panic!("{error}"),
@@ -219,7 +219,7 @@ fn bitbucket_commit_builds() {
 fn bitbucket_pipeline_steps_side_by_side() {
     let repo = TempRepo::new("bitbucket-pipelines");
     repo.git(&["remote", "add", "origin", PIPELINES_REPO]);
-    let runs = match wait(bsa_git_lib::ci::commit_runs(
+    let runs = match wait(forgegit_lib::ci::commit_runs(
         repo.path(),
         PIPELINES_COMMIT.into(),
     )) {
@@ -298,7 +298,7 @@ fn bitbucket_fork_compared_with_git() {
             git_url: "https://bitbucket.org/atlassian/atlassian-pocketknife.git".into(),
         },
     };
-    let status = wait(bsa_git_lib::forks::status(&fork)).unwrap();
+    let status = wait(forgegit_lib::forks::status(&fork)).unwrap();
     // They went separate ways long ago.
     assert!(status.new > 0 && status.own > 0, "{status:?}");
     assert_eq!(status.commits.len(), (status.new as usize).min(20));
@@ -386,7 +386,7 @@ fn as_sandbox(
 ) -> Option<serde_json::Value> {
     wait(async {
         let request = reqwest::Client::builder()
-            .user_agent("BSA Git tests")
+            .user_agent("ForgeGIT tests")
             .build()
             .unwrap()
             .request(method, format!("https://api.bitbucket.org/2.0{path}"))
@@ -408,11 +408,11 @@ fn as_sandbox(
 /// app has a failed step to say why of.
 const TEST_PIPELINE: &str = "pipelines:
   branches:
-    'bsa-git-test/**':
+    'forgegit-test/**':
       - step:
           name: Fails on purpose
           script:
-            - echo \"BSA Git's test\"
+            - echo \"ForgeGIT's test\"
             - test -f no-such-file
 ";
 
@@ -425,7 +425,7 @@ fn pipeline_checks(sandbox: &Sandbox, repo: &TempRepo, head: &str, branch: &str,
     let started = Instant::now();
     let deadline = started + Duration::from_secs(300);
     let run = loop {
-        let runs = wait(bsa_git_lib::ci::commit_runs(repo.path(), head.to_owned())).unwrap();
+        let runs = wait(forgegit_lib::ci::commit_runs(repo.path(), head.to_owned())).unwrap();
         if unsure && runs.runs.is_empty() && started.elapsed() > Duration::from_secs(60) {
             println!(
                 "No pipeline started for {head} in a minute: Pipelines seems to be off for {}, so its steps aren't checked.",
@@ -460,7 +460,7 @@ fn pipeline_checks(sandbox: &Sandbox, repo: &TempRepo, head: &str, branch: &str,
     // A step's log can come a little after the step has ended.
     let deadline = Instant::now() + Duration::from_secs(90);
     let why = loop {
-        let why = wait(bsa_git_lib::ci_log::check_log(repo.path(), url.clone())).unwrap();
+        let why = wait(forgegit_lib::ci_log::check_log(repo.path(), url.clone())).unwrap();
         if why.missing.is_none() || Instant::now() > deadline {
             break why;
         }
@@ -478,12 +478,12 @@ fn pipeline_checks(sandbox: &Sandbox, repo: &TempRepo, head: &str, branch: &str,
             .collect::<Vec<_>>(),
         [
             ("Build setup", Some(CheckState::Success)),
-            ("echo \"BSA Git's test\"", Some(CheckState::Success)),
+            ("echo \"ForgeGIT's test\"", Some(CheckState::Success)),
             ("test -f no-such-file", Some(CheckState::Failure)),
         ]
     );
     assert!(why.can_rerun);
-    let again = match wait(bsa_git_lib::ci_log::rerun_job(repo.path(), url)) {
+    let again = match wait(forgegit_lib::ci_log::rerun_job(repo.path(), url)) {
         Err(error) if error.to_string().contains("build minutes") => {
             println!("Bitbucket didn't run it again: {error}");
             return;
@@ -533,7 +533,7 @@ fn log_answer(sandbox: &Sandbox, url: &str) {
     );
     wait(async {
         let answer = reqwest::Client::builder()
-            .user_agent("BSA Git tests")
+            .user_agent("ForgeGIT tests")
             .redirect(reqwest::redirect::Policy::none())
             .build()
             .unwrap()
@@ -580,7 +580,7 @@ fn account_from_signing_in_to_merging() {
         return;
     };
     common::sign_ins_kept_apart();
-    bsa_git_lib::github::install_tls_provider();
+    forgegit_lib::github::install_tls_provider();
 
     // Signing in keeps the token for the API and for git.
     let you = wait(account::sign_in(&sandbox.email, &sandbox.token)).unwrap();
@@ -620,14 +620,14 @@ fn account_from_signing_in_to_merging() {
         .duration_since(UNIX_EPOCH)
         .unwrap()
         .as_secs();
-    let branch = format!("bsa-git-test/{seconds}");
+    let branch = format!("forgegit-test/{seconds}");
     repo.git(&["switch", "--quiet", "--create", &branch]);
     // A file of the run's own: each run's pull request is merged, so a file an earlier run
     // added is already there, and two runs at once don't touch the same file.
-    std::fs::create_dir_all(repo.path().join("bsa-git-test")).unwrap();
+    std::fs::create_dir_all(repo.path().join("forgegit-test")).unwrap();
     // A pipeline that fails on purpose (merged with the rest, as the repository's main branch
     // doesn't run it). Whether Pipelines is on: its settings say, when the token may read them
-    // (that takes admin:repository:bitbucket, which BSA Git doesn't ask for); else whether a
+    // (that takes admin:repository:bitbucket, which ForgeGIT doesn't ask for); else whether a
     // pipeline starts.
     let pipelines = as_sandbox(
         &sandbox,
@@ -649,17 +649,17 @@ fn account_from_signing_in_to_merging() {
             sandbox.repo
         );
     }
-    let head = repo.commit(&format!("{branch}.md"), "Check BSA Git against Bitbucket");
+    let head = repo.commit(&format!("{branch}.md"), "Check ForgeGIT against Bitbucket");
     repo.git(&["push", "--quiet", "origin", &branch]);
 
-    // A pull request opened in BSA Git.
+    // A pull request opened in ForgeGIT.
     let opened = wait(create_request(
         repo.path(),
         NewRequest {
             branch: branch.clone(),
             base: base.clone(),
-            title: "Check BSA Git against Bitbucket".into(),
-            body: "Opened by BSA Git's tests; merged by them too.".into(),
+            title: "Check ForgeGIT against Bitbucket".into(),
+            body: "Opened by ForgeGIT's tests; merged by them too.".into(),
             draft: false,
             reviewers: Vec::new(),
         },
@@ -798,7 +798,7 @@ fn account_from_signing_in_to_merging() {
         recent.iter().any(|request| request.number == number),
         "{recent:?}"
     );
-    let forks = wait(bsa_git_lib::bitbucket::forks::forks());
+    let forks = wait(forgegit_lib::bitbucket::forks::forks());
     assert!(forks.signed_in && forks.error.is_none(), "{forks:?}");
     println!("{} forks in your workspaces", forks.forks.len());
 
@@ -818,7 +818,7 @@ fn account_from_signing_in_to_merging() {
         number,
         MergeRequestOptions {
             method,
-            title: "Merge BSA Git's test".into(),
+            title: "Merge ForgeGIT's test".into(),
             message: String::new(),
             delete_branch: true,
         },

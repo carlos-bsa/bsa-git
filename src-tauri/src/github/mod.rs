@@ -33,7 +33,7 @@ pub(crate) fn client() -> Result<reqwest::Client> {
 pub(crate) fn client_waiting(timeout: Duration, proxied: bool) -> Result<reqwest::Client> {
     install_tls_provider();
     let builder = reqwest::Client::builder()
-        .user_agent("BSA Git")
+        .user_agent("ForgeGIT")
         .timeout(timeout);
     let builder = if proxied { builder } else { builder.no_proxy() };
     builder.build().map_err(|e| Error::Message(e.to_string()))

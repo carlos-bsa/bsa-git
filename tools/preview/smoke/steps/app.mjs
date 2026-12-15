@@ -198,7 +198,7 @@ export default async function ({ page, demos, folder, preview, step, restoreSize
       }
       await closeAll();
       // About is taller than the window: it scrolls, from its top down to its buttons.
-      expect(await command("About BSA Git"), "About BSA Git isn't in the command palette");
+      expect(await command("About ForgeGIT"), "About ForgeGIT isn't in the command palette");
       await fits("About");
       const about = page.locator(".about-window");
       const backdrop = page.locator(".dialog-backdrop");
@@ -446,7 +446,7 @@ export default async function ({ page, demos, folder, preview, step, restoreSize
     await card.locator(".ssh-key-public").waitFor({ state: "detached", timeout: 5000 });
     // Making a new key starts with a name that isn't taken.
     await page.getByRole("button", { name: "Make a new key…" }).click();
-    expect((await page.getByLabel("The new key's name").inputValue()) === "id_ed25519_bsa_git", "the new key's name is one already taken");
+    expect((await page.getByLabel("The new key's name").inputValue()) === "id_ed25519_forgegit", "the new key's name is one already taken");
     await page.keyboard.press("Escape");
     await page.locator(".settings-window").waitFor({ state: "detached", timeout: 5000 });
   });
@@ -740,13 +740,13 @@ export default async function ({ page, demos, folder, preview, step, restoreSize
     const text = page.locator(".diagnostics-text");
     await text.filter({ hasText: "Repository:" }).waitFor({ timeout: 10_000 });
     const shown = await text.innerText();
-    expect(shown.includes("BSA Git") && shown.includes("Git:"), `diagnostics "${shown.slice(0, 80)}"`);
+    expect(shown.includes("ForgeGIT") && shown.includes("Git:"), `diagnostics "${shown.slice(0, 80)}"`);
     await page.locator(".dialog").getByRole("button", { name: "Close", exact: true }).click();
   });
 
-  await step("checks for updates in Help → About BSA Git", async () => {
+  await step("checks for updates in Help → About ForgeGIT", async () => {
     await page.locator(".menu-bar-item", { hasText: "Help" }).dispatchEvent("mousedown", { button: 0 });
-    await page.locator(".menu-item", { hasText: "About BSA Git" }).click();
+    await page.locator(".menu-item", { hasText: "About ForgeGIT" }).click();
     const about = page.locator(".about-window");
     // Opening it checks; the preview has no newer version.
     await about.locator(".about-status.current", { hasText: "You're up to date" }).waitFor({ timeout: 10_000 });
@@ -774,12 +774,12 @@ export default async function ({ page, demos, folder, preview, step, restoreSize
       window.__PREVIEW__.gitBusy = true;
     });
     await page.locator(".menu-bar-item", { hasText: "Help" }).dispatchEvent("mousedown", { button: 0 });
-    await page.locator(".menu-item", { hasText: "About BSA Git" }).click();
+    await page.locator(".menu-item", { hasText: "About ForgeGIT" }).click();
     const about = page.locator(".about-window");
     // It checked a moment ago (the step before), so it's checked again by hand.
     await about.getByRole("button", { name: "Check again" }).click();
     // Found, downloaded in the background, then ready.
-    await about.locator(".about-status", { hasText: "BSA Git 9.9.0 is ready" }).waitFor({ timeout: 15_000 });
+    await about.locator(".about-status", { hasText: "ForgeGIT 9.9.0 is ready" }).waitFor({ timeout: 15_000 });
     await page.locator(".update-pill", { hasText: "Restart to update" }).waitFor({ timeout: 5000 });
     await about.getByRole("button", { name: "Restart now" }).click();
     await about.locator(".about-status", { hasText: "Restarting when git is done" }).waitFor({ timeout: 5000 });
@@ -790,7 +790,7 @@ export default async function ({ page, demos, folder, preview, step, restoreSize
     await about.waitFor({ state: "detached", timeout: 5000 });
     // It said so too, once ready, with Restart.
     const notice = await toast();
-    expect(/BSA Git 9\.9\.0 is ready/.test(notice), `toast "${notice}"`);
+    expect(/ForgeGIT 9\.9\.0 is ready/.test(notice), `toast "${notice}"`);
     await dismissToast();
   });
 
@@ -838,7 +838,7 @@ export default async function ({ page, demos, folder, preview, step, restoreSize
   await step("shows its words in English, also for a language it has none for, and switches language in Settings", async () => {
     expect((await page.evaluate(() => document.documentElement.lang)) === "en", "the page isn't marked as English");
     // A language chosen that has no file (one taken out since, say) leaves it in English.
-    await page.evaluate(() => localStorage.setItem("bsa-git.language", JSON.stringify("xx")));
+    await page.evaluate(() => localStorage.setItem("forgegit.language", JSON.stringify("xx")));
     await page.reload();
     await page.waitForSelector(".commit-row", { timeout: 15_000 });
     const lang = await page.evaluate(() => document.documentElement.lang);
@@ -876,6 +876,6 @@ export default async function ({ page, demos, folder, preview, step, restoreSize
       await page.waitForSelector(".commit-row", { timeout: 15_000 });
       await page.locator(".menu-bar-item", { hasText: "Repository" }).waitFor({ timeout: 5000 });
     }
-    await page.evaluate(() => localStorage.removeItem("bsa-git.language"));
+    await page.evaluate(() => localStorage.removeItem("forgegit.language"));
   });
 }

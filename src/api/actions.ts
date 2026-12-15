@@ -67,12 +67,12 @@ export function initRepository(path: string): Promise<string> {
   return invoke("init_repository", { path });
 }
 
-/** The git commands BSA Git ran recently, oldest first. */
+/** The git commands ForgeGIT ran recently, oldest first. */
 export function activityLog(): Promise<LogEntry[]> {
   return invoke("activity_log");
 }
 
-/** Calls `handler` for every git command BSA Git runs from now on. */
+/** Calls `handler` for every git command ForgeGIT runs from now on. */
 export function onActivity(handler: (entry: LogEntry) => void): Promise<() => void> {
   return listen<LogEntry>("activity", (event) => handler(event.payload));
 }

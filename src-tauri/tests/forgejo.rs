@@ -14,15 +14,15 @@ use std::time::{Duration, Instant};
 use common::TempRepo;
 use reqwest::Method;
 use serde_json::{Value, json};
-use bsa_git_lib::ci;
-use bsa_git_lib::forgejo::account;
-use bsa_git_lib::github::{CheckState, Forge, open_requests};
-use bsa_git_lib::issues::{Tracker, TrackerKind};
-use bsa_git_lib::repo_account::{self, Access, ChosenBy, KnownAccount};
-use bsa_git_lib::requests::{
+use forgegit_lib::ci;
+use forgegit_lib::forgejo::account;
+use forgegit_lib::github::{CheckState, Forge, open_requests};
+use forgegit_lib::issues::{Tracker, TrackerKind};
+use forgegit_lib::repo_account::{self, Access, ChosenBy, KnownAccount};
+use forgegit_lib::requests::{
     Mergeable, NewRequest, RequestState, ReviewState, create_request, request_details,
 };
-use bsa_git_lib::reviews::{self, MergeMethod, MergeRequestOptions, ReviewVerdict};
+use forgegit_lib::reviews::{self, MergeMethod, MergeRequestOptions, ReviewVerdict};
 
 /// Forgejo's own repository: open pull requests, and Forgejo Actions on every commit.
 const CODEBERG_REPO: &str = "https://codeberg.org/forgejo/forgejo.git";
@@ -36,10 +36,10 @@ fn on_codeberg(name: &str) -> TempRepo {
 /// The open pull requests' numbers and last commits, straight from Codeberg's API.
 fn open_pulls() -> Vec<(u64, String)> {
     // As the app does before its first request.
-    bsa_git_lib::github::install_tls_provider();
+    forgegit_lib::github::install_tls_provider();
     tauri::async_runtime::block_on(async {
         let answer: serde_json::Value = reqwest::Client::builder()
-            .user_agent("BSA Git tests")
+            .user_agent("ForgeGIT tests")
             .build()
             .unwrap()
             .get("https://codeberg.org/api/v1/repos/forgejo/forgejo/pulls?state=open&limit=10")
@@ -68,7 +68,7 @@ fn open_pulls() -> Vec<(u64, String)> {
 fn codeberg_pull_requests_for_the_branch_labels() {
     let repo = on_codeberg("codeberg-pulls");
     let pulls =
-        tauri::async_runtime::block_on(bsa_git_lib::github::open_requests(repo.path())).unwrap();
+        tauri::async_runtime::block_on(forgegit_lib::github::open_requests(repo.path())).unwrap();
     println!(
         "{} open pull requests from the repository's own branches",
         pulls.len()
@@ -94,7 +94,7 @@ fn codeberg_pull_request_view() {
         .into_iter()
         .next()
         .expect("an open pull request");
-    let details = tauri::async_runtime::block_on(bsa_git_lib::requests::request_details(
+    let details = tauri::async_runtime::block_on(forgegit_lib::requests::request_details(
         repo.path(),
         number,
     ))
@@ -112,7 +112,7 @@ fn codeberg_pull_request_view() {
     );
 
     let conversation =
-        tauri::async_runtime::block_on(bsa_git_lib::reviews::conversation(repo.path(), number))
+        tauri::async_runtime::block_on(forgegit_lib::reviews::conversation(repo.path(), number))
             .unwrap();
     for comment in &conversation.comments {
         assert!(!comment.author.is_empty() && !comment.created.is_empty());
@@ -127,7 +127,7 @@ fn codeberg_commit_checks() {
     // A commit with Forgejo Actions' statuses: the first open pull request's that has any.
     let found = open_pulls().into_iter().find_map(|(_, sha)| {
         let checks =
-            tauri::async_runtime::block_on(bsa_git_lib::ci::commit_checks(repo.path(), sha))
+            tauri::async_runtime::block_on(forgegit_lib::ci::commit_checks(repo.path(), sha))
                 .unwrap();
         (!checks.checks.is_empty()).then_some(checks)
     });
@@ -174,7 +174,7 @@ fn codeberg_issues_by_number() {
         site: String::new(),
         keys: Vec::new(),
     };
-    let found = tauri::async_runtime::block_on(bsa_git_lib::issues::issues(
+    let found = tauri::async_runtime::block_on(forgegit_lib::issues::issues(
         repo.path(),
         &tracker,
         &["#1".to_owned()],
@@ -197,8 +197,8 @@ fn wait<T>(work: impl Future<Output = T>) -> T {
 
 /// The Forgejo server the `server_` tests sign in to and write to, and the access tokens
 /// of two people on it: maya, who owns the repositories, and rosa, who reviews. Read from
-/// `BSA_GIT_FORGEJO_HOST` (like "git.studio.test:3000"), `BSA_GIT_FORGEJO_TOKEN` and
-/// `BSA_GIT_FORGEJO_REVIEWER_TOKEN`, as `.github/scripts/forgejo.sh` sets them.
+/// `FORGEGIT_FORGEJO_HOST` (like "git.studio.test:3000"), `FORGEGIT_FORGEJO_TOKEN` and
+/// `FORGEGIT_FORGEJO_REVIEWER_TOKEN`, as `.github/scripts/forgejo.sh` sets them.
 struct Server {
     host: String,
     maya: String,
@@ -214,13 +214,13 @@ impl Server {
             })
         };
         // As the app does before its first request.
-        bsa_git_lib::github::install_tls_provider();
+        forgegit_lib::github::install_tls_provider();
         Server {
-            host: var("BSA_GIT_FORGEJO_HOST"),
-            maya: var("BSA_GIT_FORGEJO_TOKEN"),
-            rosa: var("BSA_GIT_FORGEJO_REVIEWER_TOKEN"),
+            host: var("FORGEGIT_FORGEJO_HOST"),
+            maya: var("FORGEGIT_FORGEJO_TOKEN"),
+            rosa: var("FORGEGIT_FORGEJO_REVIEWER_TOKEN"),
             client: reqwest::Client::builder()
-                .user_agent("BSA Git tests")
+                .user_agent("ForgeGIT tests")
                 .build()
                 .unwrap(),
         }
@@ -297,7 +297,7 @@ fn server_from_a_clone_to_merging() {
         .as_u64()
         .unwrap();
 
-    // Before signing in: BSA Git asks the server what it runs, and shows its pull requests.
+    // Before signing in: ForgeGIT asks the server what it runs, and shows its pull requests.
     let pulls = wait(open_requests(repo.path())).unwrap();
     assert_eq!(pulls.len(), 1, "{pulls:?}");
     assert_eq!(pulls[0].number, first);
@@ -363,7 +363,7 @@ fn server_from_a_clone_to_merging() {
     let windows = repo.git(&["rev-parse", "HEAD"]);
     repo.git(&["push", "--quiet", "origin", "art/windows"]);
 
-    // A pull request opened in BSA Git, asking rosa for a review.
+    // A pull request opened in ForgeGIT, asking rosa for a review.
     let opened = wait(create_request(
         repo.path(),
         NewRequest {
@@ -624,7 +624,7 @@ fn server_from_a_clone_to_merging() {
         site: String::new(),
         keys: Vec::new(),
     };
-    let found = wait(bsa_git_lib::issues::issues(
+    let found = wait(forgegit_lib::issues::issues(
         repo.path(),
         &tracker,
         &[format!("#{issue}")],
@@ -634,7 +634,7 @@ fn server_from_a_clone_to_merging() {
     assert_eq!(found[0].title, "The lantern flickers");
     assert_eq!(found[0].url, format!("{web}/issues/{issue}"));
     assert!(!found[0].done);
-    let yours = wait(bsa_git_lib::issues::my_issues(repo.path(), &tracker)).unwrap();
+    let yours = wait(forgegit_lib::issues::my_issues(repo.path(), &tracker)).unwrap();
     assert_eq!(
         yours
             .iter()

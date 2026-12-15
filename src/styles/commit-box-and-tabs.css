@@ -425,7 +425,7 @@
 
 /* At the tab's end, over the end of the name in a tab that isn't open. Its X is level with the
    middle of the name as it reads, between its small letters' middle and its tall letters'
-   (a name like "bsa-git"), and with the + beside the tabs: 2px from the top, with the 1px
+   (a name like "forgegit"), and with the + beside the tabs: 2px from the top, with the 1px
    below. 4px, on the small letters' middle alone, looked low beside the name. */
 .tab-close {
   position: absolute;
@@ -484,7 +484,7 @@
   flex: 1;
 }
 
-/* BSA Git on GitHub, at the bar's end: the app's own link, in every tab. */
+/* ForgeGIT on GitHub, at the bar's end: the app's own link, in every tab. */
 .tab-bar-github {
   align-self: center;
   margin: 0 var(--space-4);
@@ -528,4 +528,18 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+/* On Windows, the custom title bar's drag regions use the webview's own title-bar dragging
+   (app-region), so Windows moves the window itself: across displays, with Snap and
+   shaking, as with any title bar. Tauri's data-tauri-drag-region alone starts the drag from
+   a message to the app, which didn't move the window on Windows. Like that attribute, only
+   the marked element drags: what's inside it (tabs, buttons, the repository's name) stays
+   clickable, unless it's marked too. Double-clicking still maximizes and restores. */
+:root.windows [data-tauri-drag-region]:not([data-tauri-drag-region="false"]) {
+  app-region: drag;
+}
+:root.windows [data-tauri-drag-region] :not([data-tauri-drag-region]),
+:root.windows [data-tauri-drag-region="false"] {
+  app-region: no-drag;
 }

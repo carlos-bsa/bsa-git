@@ -42,7 +42,7 @@ interface Options {
 }
 
 /**
- * Your forks with Auto on, synced by themselves while BSA Git is open: a minute after it
+ * Your forks with Auto on, synced by themselves while ForgeGIT is open: a minute after it
  * starts, then every hour or day, as Settings says. Each one behind its original is synced
  * (on its server when it can, else with git); then it says what happened, when anything did. A
  * fork whose own changes clash with its original's is left as it is. An open Forks screen
@@ -99,7 +99,7 @@ export function useForkSync(options: Options) {
     if (!said) return;
     const show = latest.current.onShow;
     latest.current.notify({ text: said, action: show ? { label: t("common.yourForks"), onClick: show } : undefined });
-    if (!document.hasFocus()) void notifySystem("BSA Git", said);
+    if (!document.hasFocus()) void notifySystem("ForgeGIT", said);
   }, []);
 
   const { shown, every } = options;

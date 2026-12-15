@@ -5,7 +5,7 @@ import ts from "typescript";
 const sources = import.meta.glob<string>(["../**/*.tsx", "!../**/*.test.tsx", "!../catalogue/**"], { eager: true, query: "?raw", import: "default" });
 
 /** Words that stay as they are in every language: names, and git's own. */
-const NAMES = new Set(["BSA Git", "SHA", "Git LFS", "git reflog"]);
+const NAMES = new Set(["ForgeGIT", "SHA", "Git LFS", "git reflog"]);
 
 /** Attributes people read or hear. */
 const READ = new Set(["title", "aria-label", "aria-description", "placeholder", "alt", "label"]);
@@ -44,7 +44,7 @@ describe("the interface's words", () => {
   });
 
   it("are found when they're written into the code", () => {
-    const example = `export const A = () => <p title="Close it">Hello there <b>{name}</b> <span aria-label="https://x.org">BSA Git</span></p>;`;
+    const example = `export const A = () => <p title="Close it">Hello there <b>{name}</b> <span aria-label="https://x.org">ForgeGIT</span></p>;`;
     expect(hardCoded("../example.tsx", example)).toEqual(['src/example.tsx:1 title="Close it"', "src/example.tsx:1 Hello there"]);
   });
 });

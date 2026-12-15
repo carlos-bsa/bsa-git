@@ -11,7 +11,7 @@ export interface RecentRepo {
   pinned?: boolean;
 }
 
-const KEY = "bsa-git.recentRepositories";
+const KEY = "forgegit.recentRepositories";
 /** How many repositories that aren't pinned are remembered. */
 const MAX = 20;
 

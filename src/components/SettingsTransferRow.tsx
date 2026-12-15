@@ -53,7 +53,7 @@ function RepositoryButton({ mode, notify }: { mode: "export" | "import"; notify:
 /** Settings: exporting every setting to a file or a git repository, and importing them back (on another computer, say). */
 export function settingsTransferRows(notify: (text: string) => void): SettingRow[] {
   const exportSettings = async () => {
-    const file = await save({ title: t("settingsTransferRow.exportBsaGitsSettings"), defaultPath: "bsa-git-settings.json", filters: [{ name: t("settingsTransferRow.settings"), extensions: ["json"] }] });
+    const file = await save({ title: t("settingsTransferRow.exportForgeGitsSettings"), defaultPath: "forgegit-settings.json", filters: [{ name: t("settingsTransferRow.settings"), extensions: ["json"] }] });
     if (!file) return;
     const text = exportedText();
     try {
@@ -64,7 +64,7 @@ export function settingsTransferRows(notify: (text: string) => void): SettingRow
     }
   };
   const importSettings = async () => {
-    const file = await open({ title: t("settingsTransferRow.importBsaGitsSettings"), multiple: false, directory: false, filters: [{ name: t("settingsTransferRow.settings"), extensions: ["json"] }] });
+    const file = await open({ title: t("settingsTransferRow.importForgeGitsSettings"), multiple: false, directory: false, filters: [{ name: t("settingsTransferRow.settings"), extensions: ["json"] }] });
     if (typeof file !== "string") return;
     try {
       applyImported(await readSettingsFile(file), notify);

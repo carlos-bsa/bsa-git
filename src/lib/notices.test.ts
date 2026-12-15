@@ -3,7 +3,7 @@ import { parseNotices, searchNotices } from "./notices";
 
 const RULE = "=".repeat(78);
 const SAMPLE = [
-  "Third-party notices for BSA Git",
+  "Third-party notices for ForgeGIT",
   "",
   "Some words about it.",
   "",

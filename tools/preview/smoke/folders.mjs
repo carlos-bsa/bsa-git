@@ -8,7 +8,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "n
 import { constants, tmpdir } from "node:os";
 import { join } from "node:path";
 
-const PREFIX = "bsa-git-smoke-";
+const PREFIX = "forgegit-smoke-";
 /** In each demo folder: the process using it, so a later run can tell a leftover from one in use. */
 const OWNER = ".smoke-owner";
 
@@ -30,7 +30,7 @@ process.on("exit", () => {
 for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(signal, () => process.exit(128 + constants.signals[signal]));
 
 /**
- * A new folder, `bsa-git-smoke-` and six letters (or `prefix` and six, where the name has to
+ * A new folder, `forgegit-smoke-` and six letters (or `prefix` and six, where the name has to
  * be short), removed when this process ends.
  */
 export function tempFolder(prefix = PREFIX) {

@@ -7,8 +7,8 @@
 mod common;
 
 use common::{TempRepo, run};
-use bsa_git_lib::actions::Action;
-use bsa_git_lib::repo;
+use forgegit_lib::actions::Action;
+use forgegit_lib::repo;
 
 fn add(
     repo: &TempRepo,

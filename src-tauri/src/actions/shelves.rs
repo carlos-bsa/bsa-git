@@ -19,7 +19,7 @@ use crate::error::{Error, Result};
 use crate::git::{Git, Progress};
 
 /// Where shelves are kept, here and on the remote.
-pub(super) const SHELVES: &str = "refs/bsa-git/shelves/";
+pub(super) const SHELVES: &str = "refs/forgegit/shelves/";
 
 /// The trailer that says which branch a shelf was made on.
 const FROM: &str = "Shelved-From: ";
@@ -28,7 +28,7 @@ const FROM: &str = "Shelved-From: ";
 #[derive(Debug, Clone, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct Shelf {
-    /// Its ref, under `refs/bsa-git/shelves/`.
+    /// Its ref, under `refs/forgegit/shelves/`.
     pub reference: String,
     pub id: String,
     /// What it's for, as its author wrote it.

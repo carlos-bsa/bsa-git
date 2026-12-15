@@ -1,10 +1,10 @@
 //! Repositories inside WSL: git runs in their distribution, with its own config, hooks and
-//! paths, whatever BSA Git asks of it and wherever it hands git a file.
+//! paths, whatever ForgeGIT asks of it and wherever it hands git a file.
 //!
-//! Only on Windows, and only with `BSA_GIT_WSL_DISTRO` naming a distribution that has git
+//! Only on Windows, and only with `FORGEGIT_WSL_DISTRO` naming a distribution that has git
 //! (and Git LFS), with user.name and user.email set in its git config; CI sets one up.
-//! `BSA_GIT_WSL_BARE_DISTRO` can name another one without git. Without them, nothing runs.
-//! The repositories are made in a folder of the distribution's home, bsa-git-tests.
+//! `FORGEGIT_WSL_BARE_DISTRO` can name another one without git. Without them, nothing runs.
+//! The repositories are made in a folder of the distribution's home, forgegit-tests.
 #![cfg(windows)]
 // Test helpers may panic: a failed setup fails the test.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
@@ -12,8 +12,8 @@
 use std::path::PathBuf;
 use std::process::Command;
 
-use bsa_git_lib::actions::{self, Action, CloneOptions, LineMode};
-use bsa_git_lib::repo;
+use forgegit_lib::actions::{self, Action, CloneOptions, LineMode};
+use forgegit_lib::repo;
 
 /// The distribution named by `variable`, when there is one.
 fn named(variable: &str) -> Option<String> {
@@ -43,9 +43,9 @@ fn sh(distro: &str, script: &str) -> String {
 /// A folder inside a distribution, as it sees it and as Windows does.
 struct Inside {
     distro: String,
-    /// Like /root/bsa-git-tests/1234-commits.
+    /// Like /root/forgegit-tests/1234-commits.
     linux: String,
-    /// Like \\wsl.localhost\Debian\root\bsa-git-tests\1234-commits.
+    /// Like \\wsl.localhost\Debian\root\forgegit-tests\1234-commits.
     path: PathBuf,
 }
 
@@ -53,7 +53,7 @@ impl Inside {
     /// An empty folder.
     fn folder(distro: &str, name: &str) -> Self {
         let home = sh(distro, "printf %s \"$HOME\"");
-        let linux = format!("{home}/bsa-git-tests/{}-{name}", std::process::id());
+        let linux = format!("{home}/forgegit-tests/{}-{name}", std::process::id());
         sh(distro, &format!("rm -rf '{linux}' && mkdir -p '{linux}'"));
         let path = PathBuf::from(format!(
             r"\\wsl.localhost\{distro}{}",
@@ -81,7 +81,7 @@ impl Inside {
         sh(&self.distro, &format!("cd '{}' && {script}", self.linux))
     }
 
-    /// BSA Git's `action` here, which should work: what it said.
+    /// ForgeGIT's `action` here, which should work: what it said.
     fn run(&self, action: Action) -> String {
         actions::run(&self.path, action).unwrap_or_else(|error| panic!("{error}"))
     }
@@ -101,7 +101,7 @@ impl Inside {
     }
 }
 
-/// A commit with `message`, staged and made by BSA Git.
+/// A commit with `message`, staged and made by ForgeGIT.
 fn commit(repo: &Inside, file: &str, text: &str, message: &str) -> String {
     repo.write(file, text);
     repo.run(Action::Stage {
@@ -116,7 +116,7 @@ fn commit(repo: &Inside, file: &str, text: &str, message: &str) -> String {
 
 #[test]
 fn commits_as_the_distribution_knows_you_running_its_hooks() {
-    let Some(distro) = named("BSA_GIT_WSL_DISTRO") else {
+    let Some(distro) = named("FORGEGIT_WSL_DISTRO") else {
         return;
     };
     let repo = Inside::repo(&distro, "commits");
@@ -160,7 +160,7 @@ fn commits_as_the_distribution_knows_you_running_its_hooks() {
 
 #[test]
 fn branches_stashes_and_lines() {
-    let Some(distro) = named("BSA_GIT_WSL_DISTRO") else {
+    let Some(distro) = named("FORGEGIT_WSL_DISTRO") else {
         return;
     };
     let repo = Inside::repo(&distro, "branches");
@@ -197,7 +197,7 @@ fn branches_stashes_and_lines() {
 
 #[test]
 fn rewrites_commits() {
-    let Some(distro) = named("BSA_GIT_WSL_DISTRO") else {
+    let Some(distro) = named("FORGEGIT_WSL_DISTRO") else {
         return;
     };
     let repo = Inside::repo(&distro, "rewrites");
@@ -242,13 +242,13 @@ fn rewrites_commits() {
 
 #[test]
 fn saves_and_applies_patches_on_windows() {
-    let Some(distro) = named("BSA_GIT_WSL_DISTRO") else {
+    let Some(distro) = named("FORGEGIT_WSL_DISTRO") else {
         return;
     };
     let repo = Inside::repo(&distro, "patches");
     commit(&repo, "b.txt", "two\n", "Second");
     let second = repo.sh("git rev-parse HEAD");
-    let file = std::env::temp_dir().join(format!("bsa-git-wsl-{}.patch", std::process::id()));
+    let file = std::env::temp_dir().join(format!("forgegit-wsl-{}.patch", std::process::id()));
     let file_name = file.display().to_string();
     repo.run(Action::SavePatch {
         ids: vec![second],
@@ -271,7 +271,7 @@ fn saves_and_applies_patches_on_windows() {
 
 #[test]
 fn syncs_clones_and_adds_worktrees() {
-    let Some(distro) = named("BSA_GIT_WSL_DISTRO") else {
+    let Some(distro) = named("FORGEGIT_WSL_DISTRO") else {
         return;
     };
     let remote = Inside::folder(&distro, "remote.git");
@@ -283,7 +283,7 @@ fn syncs_clones_and_adds_worktrees() {
         remote.linux
     ));
 
-    // Cloned by BSA Git into the distribution, from a remote there.
+    // Cloned by ForgeGIT into the distribution, from a remote there.
     let parent = Inside::folder(&distro, "clones");
     let ours = actions::clone_repository(
         &remote.linux,
@@ -331,7 +331,7 @@ fn syncs_clones_and_adds_worktrees() {
     assert_eq!(remote.sh("git log --format=%s -1 main"), "Ours");
     assert!(ours.sh("git lfs ls-files").contains("art.bin"));
 
-    // A worktree beside it, made where BSA Git was asked.
+    // A worktree beside it, made where ForgeGIT was asked.
     let worktree = parent.path.join("ours-feature");
     ours.run(Action::AddWorktree {
         path: worktree.display().to_string(),
@@ -351,7 +351,7 @@ fn syncs_clones_and_adds_worktrees() {
 
 #[test]
 fn falls_back_to_windows_git_where_the_distribution_has_none() {
-    let Some(distro) = named("BSA_GIT_WSL_BARE_DISTRO") else {
+    let Some(distro) = named("FORGEGIT_WSL_BARE_DISTRO") else {
         return;
     };
     let folder = Inside::folder(&distro, "no-git");

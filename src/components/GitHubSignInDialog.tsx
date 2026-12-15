@@ -8,7 +8,7 @@ import { t } from "../i18n";
 import { tx } from "../i18n/rich";
 
 /** GitHub's page for making a classic token that can read and push private repositories. */
-export const NEW_TOKEN_URL = "https://github.com/settings/tokens/new?description=BSA Git&scopes=repo";
+export const NEW_TOKEN_URL = "https://github.com/settings/tokens/new?description=ForgeGIT&scopes=repo";
 const CREDENTIAL_MANAGER_URL = "https://gh.io/gcm";
 
 interface Props {
@@ -64,7 +64,7 @@ export function GitHubSignInDialog({ status, another = false, onCancel, onDone }
         </p>
       ) : (
         <p>
-          {t("gitHubSignInDialog.withYourGithubSignInBsaGit")}
+          {t("gitHubSignInDialog.withYourGithubSignInForgeGit")}
         </p>
       )}
       {browser && (

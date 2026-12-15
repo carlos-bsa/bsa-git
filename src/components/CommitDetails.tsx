@@ -228,7 +228,7 @@ export function CommitDetailsPanel(props: Props) {
                   label={t("commitDetails.editTheCommitsMessage")}
                   summary={details.summary}
                   body={details.body}
-                  note={t("commitDetails.laternoteBsaGitKeepsABackupOf", { laterNote: laterNote(props.editing.later), branch: props.editing.branch })}
+                  note={t("commitDetails.laternoteForgeGitKeepsABackupOf", { laterNote: laterNote(props.editing.later), branch: props.editing.branch })}
                   saveLabel={t("commitDetails.saveMessage")}
                   busy={props.busy ?? false}
                   onSave={(message) => props.onSaveMessage?.(message)}

@@ -78,7 +78,7 @@ export interface MenuBarContext {
     /** Open the repository in an editor or terminal. */
     openIn: (app: InstalledApp) => void;
     diagnostics: () => void;
-    /** Opens the licences of the software BSA Git is made with. */
+    /** Opens the licences of the software ForgeGIT is made with. */
     notices: () => void;
     tours: () => void;
     /** The About window, which also checks for updates. */
@@ -116,9 +116,9 @@ export function helpCommandsFor(ctx: MenuBarContext): AppCommand[] {
   ];
 }
 
-/** About BSA Git, which shows the version and checks for updates: at the end of Help, or in the app menu on macOS. */
+/** About ForgeGIT, which shows the version and checks for updates: at the end of Help, or in the app menu on macOS. */
 export function aboutCommandsFor(ctx: MenuBarContext): AppCommand[] {
-  return [{ id: "about", label: t("appMenus.aboutBsaGit"), icon: <InfoIcon />, keywords: t("appMenus.checkForUpdatesVersion"), run: ctx.do.about }];
+  return [{ id: "about", label: t("appMenus.aboutForgeGit"), icon: <InfoIcon />, keywords: t("appMenus.checkForUpdatesVersion"), run: ctx.do.about }];
 }
 
 /** On macOS these are in the app menu instead. */
@@ -353,7 +353,7 @@ function nativeItems(entries: MenuEntry[]): NativeMenu["items"] {
 /** The menus as macOS shows them: the app menu first, Edit after File and Window before Help. */
 export function nativeMenusFor(menus: AppMenuDefinition[]): NativeMenu[] {
   return [
-    { label: "BSA Git", items: [{ id: "about", label: t("appMenus.aboutBsaGit") }, { system: "Separator" }, { id: "settings", label: t("appMenus.settings"), accelerator: "CmdOrCtrl+," }, { system: "Separator" }, { system: "Services" }, { system: "Separator" }, { system: "Hide" }, { system: "HideOthers" }, { system: "ShowAll" }, { system: "Separator" }, { system: "Quit" }] },
+    { label: "ForgeGIT", items: [{ id: "about", label: t("appMenus.aboutForgeGit") }, { system: "Separator" }, { id: "settings", label: t("appMenus.settings"), accelerator: "CmdOrCtrl+," }, { system: "Separator" }, { system: "Services" }, { system: "Separator" }, { system: "Hide" }, { system: "HideOthers" }, { system: "ShowAll" }, { system: "Separator" }, { system: "Quit" }] },
     ...menus.flatMap((m, index): NativeMenu[] => {
       const menu = { label: m.label, items: nativeItems(withoutAppMenuCommands(m.entries)) };
       if (index === 0) {

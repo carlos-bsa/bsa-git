@@ -30,7 +30,7 @@ export default {
       height: 720,
       fakes: { github: { account: { login: "maya-chen", name: "Maya Chen" }, forks: demoForks() } },
       // tavern-assets has Auto on, and synced by itself just now: nothing pops up while recording.
-      storage: { "bsa-git.forks.shown": true, "bsa-git.forks.auto": ["maya-chen/tavern-assets"], "bsa-git.forks.run": { time: Date.now(), results: [] } },
+      storage: { "forgegit.forks.shown": true, "forgegit.forks.auto": ["maya-chen/tavern-assets"], "forgegit.forks.run": { time: Date.now(), results: [] } },
     });
     const button = page.locator(".toolbar").getByRole("button", { name: "Your forks", exact: true });
     await button.waitFor({ timeout: 15_000 });

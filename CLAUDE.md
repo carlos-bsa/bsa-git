@@ -1,6 +1,6 @@
-# Working on BSA Git
+# Working on ForgeGIT
 
-BSA Git is Blacksmith Agency's git client: a Tauri 2 app (Rust in `src-tauri/`, React and
+ForgeGIT is Blacksmith Agency's git client: a Tauri 2 app (Rust in `src-tauri/`, React and
 TypeScript in `src/`), plus `agent/`, a small Linux binary that runs inside WSL. It's a hard
 fork of Tributary with no upstream link: don't open issues or pull requests there.
 

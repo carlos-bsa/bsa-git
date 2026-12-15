@@ -16,7 +16,7 @@ interface Props {
 
 /**
  * After a fetch: branches the remote no longer has, whose work isn't on any branch here, and
- * branches a remote's new address doesn't have (it was pointed there outside BSA Git), even
+ * branches a remote's new address doesn't have (it was pointed there outside ForgeGIT), even
  * with no commits of their own, which the fetch set aside rather than forget. Keep them as
  * branches here, or forget them (Restore keeps a copy). Closed without choosing, they're asked
  * about again after the next fetch.

@@ -6,7 +6,7 @@ import { t } from "../i18n";
 
 /** The account a repository signs in as on its site, and switching it. */
 export interface RepoAccountControl {
-  /** Null until known, and for a repository on no site BSA Git knows. */
+  /** Null until known, and for a repository on no site ForgeGIT knows. */
   account: RepoAccount | null;
   /** Your accounts on its site, as remembered. */
   choices: KnownSignIn[];

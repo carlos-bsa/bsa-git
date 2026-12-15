@@ -34,8 +34,8 @@ async function standIn(replies) {
 const setting = (page, key, value) =>
   page.evaluate(
     ([key, value]) => {
-      localStorage.setItem(`bsa-git.${key}`, JSON.stringify(value));
-      window.dispatchEvent(new CustomEvent("bsa-git:setting", { detail: { key, value } }));
+      localStorage.setItem(`forgegit.${key}`, JSON.stringify(value));
+      window.dispatchEvent(new CustomEvent("forgegit:setting", { detail: { key, value } }));
     },
     [key, value],
   );
@@ -60,7 +60,7 @@ export default async function ({ page, demos, step, accessible, expect, openNote
     await accessible("the offer to write messages with AI");
     await offer.getByRole("button", { name: "Not now" }).click();
     await offer.waitFor({ state: "detached", timeout: 5000 });
-    expect((await page.evaluate(() => localStorage.getItem("bsa-git.ai.offered"))) === "true", "Not now wasn't remembered");
+    expect((await page.evaluate(() => localStorage.getItem("forgegit.ai.offered"))) === "true", "Not now wasn't remembered");
     // Off, there's no sparkle.
     expect((await page.locator(".ai-write").count()) === 0, "the sparkle shows before it's turned on");
   });

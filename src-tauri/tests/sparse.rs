@@ -3,7 +3,7 @@
 mod common;
 
 use common::{TempRepo, run, with_identity};
-use bsa_git_lib::actions::{self, Action};
+use forgegit_lib::actions::{self, Action};
 
 #[test]
 fn checks_out_only_some_folders_and_all_again() {

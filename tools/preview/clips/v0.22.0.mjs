@@ -23,7 +23,7 @@ async function rest(page, at) {
  * recording is 1200 pixels wide whatever the window: a smaller one would show everything
  * bigger, and every change would cost more.)
  */
-const WINDOW = { width: 1280, height: 800, storage: { "bsa-git.sidebar.open": false } };
+const WINDOW = { width: 1280, height: 800, storage: { "forgegit.sidebar.open": false } };
 
 /** The bottom right corner of the window: where the pointer waits. */
 const CORNER = { x: WINDOW.width - 1, y: WINDOW.height - 1 };

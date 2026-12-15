@@ -133,7 +133,7 @@ export const TOURS: Tour[] = [
       {
         target: null,
         title: t("tours.roomOnTheDisk"),
-        text: t("tours.beforeDownloadingGitLfsFilesBsaGit"),
+        text: t("tours.beforeDownloadingGitLfsFilesForgeGit"),
       },
     ],
   },
@@ -160,7 +160,7 @@ export const TOURS: Tour[] = [
       {
         target: "menu-repository",
         title: t("tours.branchesAreBackedUp"),
-        text: t("tours.branchesBsaGitDeletesRewritesOrForce"),
+        text: t("tours.branchesForgeGitDeletesRewritesOrForce"),
       },
     ],
   },

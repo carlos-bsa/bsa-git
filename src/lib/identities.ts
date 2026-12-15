@@ -29,7 +29,7 @@ export interface Identity {
   accounts: IdentityAccount[];
 }
 
-/** Where the identities are kept (with BSA Git's other settings). */
+/** Where the identities are kept (with ForgeGIT's other settings). */
 export const IDENTITIES = "identities";
 
 /** Which identity each repository was last given here, by its folder (this computer's only). */

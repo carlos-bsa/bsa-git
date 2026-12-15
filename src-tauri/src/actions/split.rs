@@ -145,7 +145,7 @@ pub(super) fn split_commit(
         return Err("Leave at least one file in the first commit.".into());
     }
 
-    let folder: PathBuf = repo.git_dir().join("bsa-git-split");
+    let folder: PathBuf = repo.git_dir().join("forgegit-split");
     let _ = std::fs::remove_dir_all(&folder);
     std::fs::create_dir_all(&folder).map_err(|e| format!("Couldn't split the commit: {e}"))?;
     let result = (|| -> Result<(String, Vec<(String, String)>)> {

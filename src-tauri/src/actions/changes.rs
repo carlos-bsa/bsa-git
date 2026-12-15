@@ -125,7 +125,7 @@ fn stash_away(repo: &gix::Repository, git: &Git, paths: &[&str], extra: &mut Ext
         "--quiet",
         "--include-untracked",
         "--message",
-        "BSA Git: discarded changes",
+        "ForgeGIT: discarded changes",
     ];
     if paths.is_empty() {
         // Not with literal pathspecs: then git's own ":/" (the whole working tree), which it

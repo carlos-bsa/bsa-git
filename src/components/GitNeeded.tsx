@@ -62,13 +62,13 @@ function howTo(install: GitInstallState): string {
   return t("gitNeeded.installItWithYourPackageManager");
 }
 
-/** On the start screen: BSA Git can't do much without git, so this comes first. */
+/** On the start screen: ForgeGIT can't do much without git, so this comes first. */
 export function GitNeededCard({ install }: { install: GitInstallState }) {
   return (
     <section className="git-needed" role="alert">
       <div className="git-needed-head">
         <WarningIcon size={16} />
-        <strong>{t("gitNeeded.bsaGitNeedsGit")}</strong>
+        <strong>{t("gitNeeded.forgeGitNeedsGit")}</strong>
       </div>
       <p>
         {t("gitNeeded.itRunsYourOwnGitFor", { computer, howTo: howTo(install), value: isWindows && t("gitNeeded.repositoriesInWslUseTheGit") })}

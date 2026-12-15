@@ -1,4 +1,4 @@
-//! The error type for everything BSA Git does with a repository.
+//! The error type for everything ForgeGIT does with a repository.
 //!
 //! Every message is worded for the person using the app: the frontend shows them as they
 //! are, so they say what happened and, where possible, what to do about it. Beside its
@@ -161,7 +161,7 @@ mod tests {
             serde_json::to_value(&there).unwrap()["kind"],
             serde_json::json!({ "kind": "notARepository", "path": folder.display().to_string() })
         );
-        let gone = Error::not_a_repository(&folder.join("bsa-git-no-such-folder"), "no .git");
+        let gone = Error::not_a_repository(&folder.join("forgegit-no-such-folder"), "no .git");
         assert_eq!(gone.kind(), None);
     }
 }

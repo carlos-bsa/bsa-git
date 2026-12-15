@@ -20,7 +20,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const expected = join(here, "catalogue");
 const update = process.argv.includes("--update");
 const outAt = process.argv.indexOf("--out");
-const out = outAt > 0 ? resolve(process.argv[outAt + 1]) : mkdtempSync(join(tmpdir(), "bsa-git-catalogue-"));
+const out = outAt > 0 ? resolve(process.argv[outAt + 1]) : mkdtempSync(join(tmpdir(), "forgegit-catalogue-"));
 mkdirSync(out, { recursive: true });
 
 let chromium;
@@ -109,7 +109,7 @@ try {
     await page.locator(".catalogue-section h2", { hasText: "Buttons" }).waitFor({ timeout: 20_000 });
     // The fonts each loaded, not just asked for: until then the text is in another font.
     await page.evaluate(async () => {
-      await Promise.all(["400 12px 'Google Sans Variable'", "700 12px 'Google Sans Variable'", "400 12px 'JetBrains Mono Variable'", "italic 400 12px 'JetBrains Mono Variable'"].map((font) => document.fonts.load(font)));
+      await Promise.all(["400 12px 'Inter Variable'", "700 12px 'Inter Variable'", "400 12px 'JetBrains Mono Variable'", "italic 400 12px 'JetBrains Mono Variable'"].map((font) => document.fonts.load(font)));
       await document.fonts.ready;
     });
     if (!update) await fontsUsed();

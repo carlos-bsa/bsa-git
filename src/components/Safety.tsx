@@ -65,7 +65,7 @@ export function LostCommitsNote({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lost]);
 
-  const restore = <p className="hint">{t("safety.bsaGitKeepsABackupFor30")}</p>;
+  const restore = <p className="hint">{t("safety.forgeGitKeepsABackupFor30")}</p>;
   if (lost === undefined) return <p className="hint">{t("safety.checkingWhatWouldBeLost")}</p>;
   if (lost === null) return restore;
   if (lost.count === 0) {

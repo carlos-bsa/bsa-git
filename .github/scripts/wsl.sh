@@ -5,7 +5,7 @@
 #
 #   .github/scripts/wsl.sh    (in Git Bash)
 #
-# Then BSA_GIT_WSL_DISTRO=Debian-13 and BSA_GIT_WSL_BARE_DISTRO=Alpine-3.24 run the tests.
+# Then FORGEGIT_WSL_DISTRO=Debian-13 and FORGEGIT_WSL_BARE_DISTRO=Alpine-3.24 run the tests.
 set -euo pipefail
 
 debian=Debian-13

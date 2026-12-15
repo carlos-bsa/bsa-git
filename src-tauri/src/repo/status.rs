@@ -198,6 +198,113 @@ pub(super) fn worktree_status(repo: &gix::Repository) -> Option<WorktreeStatus> 
     Some(status)
 }
 
+/// For a repository inside WSL (opened from Windows as `\\wsl.localhost\<distro>\…`): its
+/// changes as the distribution's own git sees them. Reading them through the share with
+/// gitoxide is slow, and can come out wrong (it read modified files as unchanged), so the
+/// git there says, through ForgeGIT's helper in the distribution when it's running (no
+/// wsl.exe to start), or through wsl.exe. `None` when that fails (then gitoxide reads
+/// them); `Some(None)` for no changes.
+pub(super) fn worktree_status_in_wsl(workdir: &Path) -> Option<Option<WorktreeStatus>> {
+    if !cfg!(windows) {
+        return None;
+    }
+    let location = crate::git::wsl::locate(&workdir.to_string_lossy())?;
+    // Like gitoxide above: new folders collapsed, submodules compared by commit only.
+    let args = [
+        "status",
+        "--porcelain=v2",
+        "-z",
+        "--untracked-files=normal",
+        "--ignore-submodules=dirty",
+    ];
+    let printed = match crate::wsl_agent::git(
+        &location.distro,
+        &location.path,
+        &args,
+        &[],
+        None,
+        std::time::Duration::from_secs(60),
+    ) {
+        Ok(run) if run.code == 0 => run.stdout,
+        _ => {
+            let git = crate::git::Git::find(workdir.to_owned()).ok()?.in_background();
+            git.run(&args).ok()?.into_bytes()
+        }
+    };
+    let status = parse_porcelain_v2(&printed);
+    Some((!status.staged.is_empty() || !status.unstaged.is_empty()).then_some(status))
+}
+
+/// `git status --porcelain=v2 -z`, as staged and unstaged changes.
+pub(super) fn parse_porcelain_v2(printed: &[u8]) -> WorktreeStatus {
+    fn kind(code: u8) -> Option<FileStatus> {
+        match code {
+            b'M' | b'T' => Some(FileStatus::Modified),
+            b'A' => Some(FileStatus::Added),
+            b'D' => Some(FileStatus::Deleted),
+            b'R' => Some(FileStatus::Renamed),
+            b'C' => Some(FileStatus::Copied),
+            _ => None,
+        }
+    }
+    let mut status = WorktreeStatus::default();
+    let mut records = printed.split(|byte| *byte == 0).filter(|r| !r.is_empty());
+    while let Some(record) = records.next() {
+        let text = record.to_str_lossy();
+        let (tag, rest) = text.split_once(' ').unwrap_or((&text, ""));
+        match tag {
+            // 1 XY sub mH mI mW hH hI path
+            // 2 XY sub mH mI mW hH hI Xscore path, then the original path
+            "1" | "2" => {
+                let fields = if tag == "1" { 8 } else { 9 };
+                let parts: Vec<&str> = rest.splitn(fields, ' ').collect();
+                let (Some(xy), Some(path)) = (parts.first(), parts.get(fields - 1)) else {
+                    continue;
+                };
+                let old_path = if tag == "2" {
+                    records.next().map(|old| old.to_str_lossy().into_owned())
+                } else {
+                    None
+                };
+                let xy = xy.as_bytes();
+                if let Some(file_status) = xy.first().copied().and_then(kind) {
+                    status.staged.push(FileChange {
+                        path: (*path).to_owned(),
+                        old_path: old_path.clone(),
+                        status: file_status,
+                    });
+                }
+                if let Some(file_status) = xy.get(1).copied().and_then(kind) {
+                    status.unstaged.push(FileChange {
+                        path: (*path).to_owned(),
+                        old_path,
+                        status: file_status,
+                    });
+                }
+            }
+            // u XY sub m1 m2 m3 mW h1 h2 h3 path
+            "u" => {
+                if let Some(path) = rest.splitn(10, ' ').nth(9) {
+                    status.unstaged.push(FileChange {
+                        path: path.to_owned(),
+                        old_path: None,
+                        status: FileStatus::Conflicted,
+                    });
+                }
+            }
+            "?" => status.unstaged.push(FileChange {
+                path: rest.to_owned(),
+                old_path: None,
+                status: FileStatus::Untracked,
+            }),
+            _ => {}
+        }
+    }
+    status.staged.sort_by(|a, b| a.path.cmp(&b.path));
+    status.unstaged.sort_by(|a, b| a.path.cmp(&b.path));
+    status
+}
+
 /// Submodules checked out at another commit than the one staged for them: a change to
 /// stage (after new commits in them) or to undo by updating them (after a pull). Only
 /// their commits are compared, not the files in them. Those only as they were before a
@@ -383,4 +490,90 @@ pub(super) fn refresh_index(repo: &gix::Repository) {
         }
         drop(refreshing);
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn reads_porcelain_v2() {
+        let printed = b"1 .M N... 100644 100644 100644 aaa aaa wp-content/themes/kem-flow/CHANGELOG.md\0\
+1 M. N... 100644 100644 100644 aaa bbb staged.php\0\
+1 MM N... 100644 100644 100644 aaa bbb both ways.css\0\
+2 R. N... 100644 100644 100644 aaa aaa R100 new name.php\0old name.php\0\
+u UU N... 100644 100644 100644 100644 aaa bbb ccc conflicted.php\0\
+? new-file.txt\0\
+? new-folder/\0";
+        let status = parse_porcelain_v2(printed);
+        let names = |list: &[FileChange]| {
+            list.iter()
+                .map(|f| (f.path.clone(), f.status))
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(
+            names(&status.staged),
+            [
+                ("both ways.css".to_owned(), FileStatus::Modified),
+                ("new name.php".to_owned(), FileStatus::Renamed),
+                ("staged.php".to_owned(), FileStatus::Modified),
+            ]
+        );
+        assert_eq!(status.staged[1].old_path.as_deref(), Some("old name.php"));
+        assert_eq!(
+            names(&status.unstaged),
+            [
+                ("both ways.css".to_owned(), FileStatus::Modified),
+                ("conflicted.php".to_owned(), FileStatus::Conflicted),
+                ("new-file.txt".to_owned(), FileStatus::Untracked),
+                ("new-folder/".to_owned(), FileStatus::Untracked),
+                (
+                    "wp-content/themes/kem-flow/CHANGELOG.md".to_owned(),
+                    FileStatus::Modified
+                ),
+            ]
+        );
+        assert!(parse_porcelain_v2(b"").staged.is_empty());
+    }
+
+    #[test]
+    fn matches_real_git() {
+        // The parser against git's own output, for a repository with every kind of change.
+        let dir = std::env::temp_dir().join(format!("forgegit-porcelain-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let git = |args: &[&str]| {
+            let out = std::process::Command::new("git")
+                .args(["-c", "user.name=t", "-c", "user.email=t@t"])
+                .args(args)
+                .current_dir(&dir)
+                .output()
+                .unwrap();
+            out.stdout
+        };
+        git(&["init", "-q"]);
+        for name in ["a.txt", "b.txt", "c.txt"] {
+            std::fs::write(dir.join(name), name).unwrap();
+        }
+        git(&["add", "."]);
+        git(&["commit", "-qm", "init"]);
+        std::fs::write(dir.join("a.txt"), "changed").unwrap();
+        std::fs::write(dir.join("b.txt"), "staged").unwrap();
+        git(&["add", "b.txt"]);
+        git(&["mv", "c.txt", "d.txt"]);
+        std::fs::write(dir.join("new.txt"), "new").unwrap();
+        let status = parse_porcelain_v2(&git(&[
+            "status",
+            "--porcelain=v2",
+            "-z",
+            "--untracked-files=normal",
+        ]));
+        fn paths(list: &[FileChange]) -> Vec<&str> {
+            list.iter().map(|f| f.path.as_str()).collect()
+        }
+        assert_eq!(paths(&status.staged), ["b.txt", "d.txt"]);
+        assert_eq!(status.staged[1].old_path.as_deref(), Some("c.txt"));
+        assert_eq!(paths(&status.unstaged), ["a.txt", "new.txt"]);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }

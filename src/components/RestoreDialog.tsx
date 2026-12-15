@@ -33,7 +33,7 @@ function outcome(backup: Backup): string {
 }
 
 /**
- * Where branches were before BSA Git deleted, reset, rebased or force-pushed them, for
+ * Where branches were before ForgeGIT deleted, reset, rebased or force-pushed them, for
  * the last 30 days. Restoring never overwrites anything.
  */
 export function RestoreDialog({ repoPath, onCancel, onRestore }: Props) {
@@ -70,7 +70,7 @@ export function RestoreDialog({ repoPath, onCancel, onRestore }: Props) {
       }
     >
       <p className="hint">
-        {t("restoreDialog.wheneverBsaGitDeletesResetsRebases")}
+        {t("restoreDialog.wheneverForgeGitDeletesResetsRebases")}
       </p>
       {backups === null ? (
         !error && <p className="hint">{t("common.looking")}</p>

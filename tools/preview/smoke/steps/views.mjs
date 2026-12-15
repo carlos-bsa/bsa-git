@@ -93,7 +93,7 @@ export default async function ({ page, demos, folder, preview, step, accessible,
     expect(git("rev-parse", "spike/lantern") === old, "Undo didn't bring the branch back");
     await dismissToast();
     git("branch", "-D", "spike/lantern");
-    await page.evaluate(() => localStorage.removeItem("bsa-git.prune.idleMonths"));
+    await page.evaluate(() => localStorage.removeItem("forgegit.prune.idleMonths"));
     await page.locator(".tabs > .tab[data-path]").filter({ hasText: new RegExp(`^${was}$`) }).dispatchEvent("mousedown", { button: 0 });
     await page.locator('.tabs > .tab[aria-selected="true"]', { hasText: was }).waitFor({ timeout: 10_000 });
     await page.locator(".commit-row").first().waitFor({ timeout: 10_000 });

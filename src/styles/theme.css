@@ -4,32 +4,32 @@
    same colour as channels, for see-through versions: rgb(var(--accent-rgb) / 0.1). */
 :root {
   /* Surfaces. The graph canvas reads --bg, --bg-selected, --graph-ring and --match. */
-  --bg: #14161b;
-  --bg-rgb: 20 22 27;
-  --bg-panel: #1a1d24;
-  --bg-raised: #222631;
-  --bg-hover: #1c2028;
-  --bg-selected: #252b38;
-  --bg-selected-rgb: 37 43 56;
-  --bg-active: #2d3341;
+  --bg: #161718;
+  --bg-rgb: 22 23 24;
+  --bg-panel: #1b1d1e;
+  --bg-raised: #242628;
+  --bg-hover: #1f2123;
+  --bg-selected: #2b2925;
+  --bg-selected-rgb: 43 41 37;
+  --bg-active: #34312c;
   /* The tab bar, around the open repositories. */
-  --chrome: #101216;
-  --chrome-raised: #15181e;
-  --chrome-hover: #171a20;
+  --chrome: #111213;
+  --chrome-raised: #161718;
+  --chrome-hover: #191a1c;
   /* The squares behind see-through images. */
-  --checker-a: #1c1f26;
-  --checker-b: #171a20;
-  --border: #282d38;
-  --border-strong: #353b48;
-  --border-hover: #4a5162;
+  --checker-a: #1f2123;
+  --checker-b: #191a1c;
+  --border: #2c2e30;
+  --border-strong: #3a3c3f;
+  --border-hover: #55575b;
 
-  --text: #e4e7ee;
-  --text-secondary: #aab1bf;
-  --text-muted: #9aa1ad;
-  --text-faint: #8b92a3;
+  --text: #ececec;
+  --text-secondary: #b4b4b4;
+  --text-muted: #a3a3a3;
+  --text-faint: #949494;
 
-  --scrollbar: rgba(88, 97, 116, 0.6);
-  --scrollbar-hover: rgba(110, 120, 140, 0.75);
+  --scrollbar: rgba(100, 100, 100, 0.6);
+  --scrollbar-hover: rgba(125, 125, 125, 0.75);
   /* Lightens what's under it (in the light theme, darkens it). */
   --overlay-rgb: 255 255 255;
   --shadow: rgba(0, 0, 0, 0.45);
@@ -37,7 +37,7 @@
   --scrim: rgba(8, 9, 12, 0.6);
   --scrim-soft: rgba(8, 9, 12, 0.45);
   --sunken: rgba(0, 0, 0, 0.12);
-  --knob: #cfd5e0;
+  --knob: #d6d6d6;
   /* Text on bright fills (avatars), and on the graph's colours (a checked-out branch's label). */
   --on-bright: #0d0f13;
   --on-lane: #0d0f13;
@@ -46,30 +46,31 @@
   --on-danger: #0d0f13;
   /* The ring around the selected commit, and search matches next to the scrollbar. */
   --graph-ring: #ffffff;
-  /* The logo's merge and river (the app icon's, in each theme). */
+  /* The logo's B and tile (the app icon's, in each theme). */
   --logo-ink: #ffffff;
-  --logo-tile-top: #1c2333;
-  --logo-tile-bottom: #0b0e14;
+  --logo-tile-top: #1b1d1e;
+  --logo-tile-bottom: #111213;
   --match: #ffd23f;
 
-  --accent: #1fb5ff;
-  --accent-rgb: 31 181 255;
+  /* Blacksmith Agency gold (its shade for dark backgrounds). */
+  --accent: #c9a46e;
+  --accent-rgb: 201 164 110;
   /* Where buttons' gradients end. */
-  --accent-2: #4d7cff;
+  --accent-2: #a68254;
   /* A button filled with the accent: deep enough for white text, which the bright accent
      isn't (set from the accent you pick, in useAppearance; these are the default's). */
-  --accent-fill: #136e9b;
-  --accent-fill-2: #3c61c7;
+  --accent-fill: #806339;
+  --accent-fill-2: #7a5f3d;
   --on-accent-fill: #ffffff;
-  --accent-pair: #a77bff;
-  --accent-pair-rgb: 167 123 255;
-  --on-accent: #ffffff;
+  --accent-pair: #a594ea;
+  --accent-pair-rgb: 165 148 234;
+  --on-accent: #0d0f13;
   /* Text and icons in the accent colour (readable on the background), lighter text for
      links and the checked-out branch, softer for notes, stronger for buttons in them. */
-  --accent-ink: #1fb5ff;
-  --accent-text: #8fd8ff;
-  --accent-soft-text: #a9dcf7;
-  --accent-strong-text: #d6efff;
+  --accent-ink: #c9a46e;
+  --accent-text: #dfc8a6;
+  --accent-soft-text: #cdbca3;
+  --accent-strong-text: #f1e7d9;
 
   /* Information: notes and hints. Blue whatever the accent, so they don't look like warnings. */
   --info: #1fb5ff;
@@ -156,9 +157,9 @@
   --teal-rgb: 25 215 180;
   --pink-rgb: 255 79 154;
 
-  /* Google Sans for the interface, JetBrains Mono for what you'd type in a terminal:
+  /* Inter for the interface (Blacksmith Agency's typeface), JetBrains Mono for what you'd type in a terminal:
      SHAs, branch and tag labels, file names, git commands, shortcuts. */
-  --font: "Google Sans Variable", "Google Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Inter Variable", Inter, "Helvetica Neue", Arial, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 
   color-scheme: dark;
@@ -173,28 +174,28 @@
 :root[data-theme="light"] {
   --bg: #ffffff;
   --bg-rgb: 255 255 255;
-  --bg-panel: #f5f6f8;
+  --bg-panel: #f2f2f2;
   --bg-raised: #ffffff;
-  --bg-hover: #eef0f3;
-  --bg-selected: #e1e6ef;
-  --bg-selected-rgb: 225 230 239;
-  --bg-active: #e3e7ee;
-  --chrome: #e6e8ec;
-  --chrome-raised: #eef0f3;
-  --chrome-hover: #dee1e6;
-  --checker-a: #e8eaee;
-  --checker-b: #f6f7f9;
-  --border: #dde0e6;
-  --border-strong: #c8cdd6;
-  --border-hover: #a9b0bc;
+  --bg-hover: #ececec;
+  --bg-selected: #ece4d8;
+  --bg-selected-rgb: 236 228 216;
+  --bg-active: #e6dccd;
+  --chrome: #e6e6e6;
+  --chrome-raised: #eeeeee;
+  --chrome-hover: #dedede;
+  --checker-a: #e9e9e9;
+  --checker-b: #f6f6f6;
+  --border: #dedede;
+  --border-strong: #c9c9c9;
+  --border-hover: #ababab;
 
-  --text: #1b1f26;
-  --text-secondary: #464e5c;
-  --text-muted: #535b6b;
-  --text-faint: #5f6778;
+  --text: #1a1a1a;
+  --text-secondary: #4a4a4a;
+  --text-muted: #575757;
+  --text-faint: #636363;
 
-  --scrollbar: rgba(120, 128, 145, 0.45);
-  --scrollbar-hover: rgba(95, 103, 120, 0.6);
+  --scrollbar: rgba(128, 128, 128, 0.45);
+  --scrollbar-hover: rgba(100, 100, 100, 0.6);
   --overlay-rgb: 0 0 0;
   --shadow: rgba(25, 32, 45, 0.16);
   --shadow-strong: rgba(25, 32, 45, 0.24);
@@ -205,21 +206,21 @@
   --on-lane: #ffffff;
   --on-lane-rgb: 255 255 255;
   --on-danger: #ffffff;
-  --graph-ring: #1b1f26;
-  --logo-ink: #141a26;
+  --graph-ring: #1a1a1a;
+  --logo-ink: #1b1d1e;
   --logo-tile-top: #ffffff;
-  --logo-tile-bottom: #e5eaf2;
+  --logo-tile-bottom: #f2f2f2;
   --match: #c99700;
 
-  --accent: #1fb5ff;
-  --accent-rgb: 31 181 255;
-  --accent-2: #4d7cff;
-  --accent-pair: #a77bff;
-  --accent-pair-rgb: 167 123 255;
-  --accent-ink: #0e6d9b;
-  --accent-text: #0f6da0;
-  --accent-soft-text: #1b6690;
-  --accent-strong-text: #0b4c70;
+  --accent: #a68254;
+  --accent-rgb: 166 130 84;
+  --accent-2: #9c7c52;
+  --accent-pair: #8270db;
+  --accent-pair-rgb: 130 112 219;
+  --accent-ink: #7a5e38;
+  --accent-text: #6e5432;
+  --accent-soft-text: #6f5a3d;
+  --accent-strong-text: #4f3d25;
 
   --info: #0a8bd1;
   --info-rgb: 10 139 209;
@@ -229,7 +230,7 @@
   --danger: #d63040;
   --danger-rgb: 214 48 64;
   --danger-text: #a3202d;
-  --danger-strong-text: #c32a39;
+  --danger-strong-text: #b52634;
   --danger-bright-text: #8a1a25;
   --danger-solid: #d63040;
   --danger-solid-hover: #bf2534;
@@ -252,7 +253,7 @@
 
   --added: #189e52;
   --added-rgb: 24 158 82;
-  --added-number: #267549;
+  --added-number: #226b42;
   --removed: #d63040;
   --removed-rgb: 214 48 64;
   --removed-number: #a44a55;

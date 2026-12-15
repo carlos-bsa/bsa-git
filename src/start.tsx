@@ -1,9 +1,9 @@
 import React, { Suspense, lazy } from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
-// Google Sans for the interface and JetBrains Mono (with its real italics) for SHAs, branch
+// Inter (Blacksmith Agency's typeface) for the interface and JetBrains Mono (with its real italics) for SHAs, branch
 // names, paths and code. Bundled, so they work offline and look the same everywhere.
-import "@fontsource-variable/google-sans";
+import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "@fontsource-variable/jetbrains-mono/wght-italic.css";
 import "./styles.css";

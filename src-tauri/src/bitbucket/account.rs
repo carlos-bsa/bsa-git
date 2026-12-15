@@ -1,6 +1,6 @@
 //! Signing in to Bitbucket with an Atlassian API token, and your repositories there, to clone
 //! one from a list. As for the other sites, the token is git's: checked with Bitbucket, then
-//! kept by git's credential helper, so cloning and pushing use it too. BSA Git never
+//! kept by git's credential helper, so cloning and pushing use it too. ForgeGIT never
 //! stores it itself.
 //!
 //! Bitbucket's API and git want the token with different names: the API with the Atlassian
@@ -22,7 +22,7 @@ const MOST_WORKSPACES: usize = 10;
 /// At most this many repositories are listed, from all of them.
 const MOST_REPOSITORIES: usize = 300;
 
-/// The scopes a token needs for what BSA Git does on Bitbucket: who you are, your
+/// The scopes a token needs for what ForgeGIT does on Bitbucket: who you are, your
 /// workspaces and repositories, reading and writing pull requests, pushing, and the builds.
 pub const SCOPES: [&str; 8] = [
     "read:user:bitbucket",

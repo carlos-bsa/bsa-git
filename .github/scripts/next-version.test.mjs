@@ -1,4 +1,4 @@
-// next-version.mjs on small repositories laid out as BSA Git's (develop, and main with its
+// next-version.mjs on small repositories laid out as ForgeGIT's (develop, and main with its
 // release tags), against a stand-in for GitHub's API that answers with the pull requests'
 // labels.
 import { execFile, execFileSync } from "node:child_process";

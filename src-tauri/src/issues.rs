@@ -1,7 +1,7 @@
 //! Issue trackers: the titles and states of issues that commit messages and branch names
 //! mention (like FEAST-12, or #12), and the open issues assigned to you, to start a branch
 //! from. GitHub, GitLab and Forgejo issues use the sign-in git keeps for the site; Jira and Linear use
-//! a key you sign in with, kept by git's credential helper too (BSA Git doesn't keep it).
+//! a key you sign in with, kept by git's credential helper too (ForgeGIT doesn't keep it).
 
 use std::path::Path;
 use std::time::Duration;
@@ -282,7 +282,7 @@ pub async fn my_issues(path: &Path, tracker: &Tracker) -> Result<Vec<Issue>> {
                     crate::forgejo::issues::assigned(&repo, &sign_in).await
                 }
                 Site::Bitbucket { .. } => Err(
-                    "BSA Git doesn't read Bitbucket's issues: pick Jira in the repository's settings."
+                    "ForgeGIT doesn't read Bitbucket's issues: pick Jira in the repository's settings."
                         .into(),
                 ),
             }

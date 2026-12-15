@@ -72,16 +72,23 @@ pub async fn watch_repository(
     path: String,
 ) -> Result<()> {
     let workdir = PathBuf::from(&path);
+    // What's open, for Claude through ForgeGIT's MCP server.
+    crate::mcp::note_open(Some(&path));
     let emitter = app.clone();
+    let watched = path.clone();
     crate::watch::watch(&state, &workdir, move || {
-        let _ = emitter.emit("repo-changed", path.clone());
+        let _ = emitter.emit("repo-changed", watched.clone());
     })
+    // The window carries on without watching (it refreshes when it gets the focus), so say
+    // why in the problems log, where it can be found.
+    .inspect_err(|error| crate::problems::note(&format!("Can't watch {path} for changes: {error}")))
     .map_err(Into::into)
 }
 
 /// Stop watching (no repository is open).
 #[tauri::command]
 pub fn stop_watching(state: tauri::State<'_, crate::watch::Watching>) {
+    crate::mcp::note_open(None);
     crate::watch::stop(&state);
 }
 
@@ -177,7 +184,7 @@ pub async fn prune_candidates(path: String, idle_days: Option<u32>) -> Result<ac
     blocking(move || actions::prune_candidates(&PathBuf::from(path), idle_days)).await
 }
 
-/// Where branches were before BSA Git deleted, reset, rebased or force-pushed them.
+/// Where branches were before ForgeGIT deleted, reset, rebased or force-pushed them.
 #[tauri::command]
 pub async fn branch_backups(path: String) -> Result<Vec<actions::Backup>> {
     blocking(move || actions::backups(&PathBuf::from(path))).await
@@ -422,7 +429,7 @@ pub async fn save_settings_file(file: String, text: String) -> Result<()> {
     .await
 }
 
-/// Read settings exported from BSA Git (JSON) from `file`, chosen by the user.
+/// Read settings exported from ForgeGIT (JSON) from `file`, chosen by the user.
 #[tauri::command]
 pub async fn read_settings_file(file: String) -> Result<String> {
     blocking(move || {
@@ -431,7 +438,7 @@ pub async fn read_settings_file(file: String) -> Result<String> {
             .map_err(|e| format!("Couldn't read {file}: {e}"))?
             .len();
         if size > MOST_SETTINGS_BYTES {
-            return Err("That file is too big to be BSA Git's settings.".into());
+            return Err("That file is too big to be ForgeGIT's settings.".into());
         }
         std::fs::read_to_string(&path).map_err(|e| format!("Couldn't read {file}: {e}").into())
     })
@@ -941,6 +948,24 @@ pub async fn ai_forget_key(setup: crate::ai::AiSetup) -> Result<()> {
     blocking(move || crate::ai::forget_key(&setup)).await
 }
 
+/// How ForgeGIT is connected to Claude (Settings > Claude).
+#[tauri::command]
+pub async fn mcp_setup() -> Result<crate::mcp::McpSetup> {
+    blocking(|| Ok(crate::mcp::setup())).await
+}
+
+/// Add ForgeGIT's MCP server to Claude Desktop's config.
+#[tauri::command]
+pub async fn mcp_add_to_claude_desktop() -> Result<crate::mcp::McpSetup> {
+    blocking(|| crate::mcp::add_to_claude_desktop().map_err(Into::into)).await
+}
+
+/// Take ForgeGIT's MCP server out of Claude Desktop's config.
+#[tauri::command]
+pub async fn mcp_remove_from_claude_desktop() -> Result<crate::mcp::McpSetup> {
+    blocking(|| crate::mcp::remove_from_claude_desktop().map_err(Into::into)).await
+}
+
 /// An AI provider's models, from the provider.
 #[tauri::command]
 pub async fn ai_models(setup: crate::ai::AiSetup) -> Result<crate::ai::AiModels> {
@@ -1143,7 +1168,7 @@ pub async fn bitbucket_repositories(email: Option<String>) -> Result<Vec<account
 }
 
 /// Which of your accounts the repository signs in as on its site, and where that's chosen
-/// (none when its remotes aren't on a site BSA Git knows).
+/// (none when its remotes aren't on a site ForgeGIT knows).
 #[tauri::command]
 pub async fn repo_account(path: String) -> Result<Option<repo_account::RepoAccount>> {
     blocking(move || repo_account::account(&PathBuf::from(path))).await
@@ -1203,7 +1228,7 @@ pub async fn commits_between(path: String, from: String, to: String) -> Result<r
     blocking(move || repo::commits_between(&PathBuf::from(path), &from, &to)).await
 }
 
-/// A newer version of BSA Git, if there is one (a beta too, if `beta`).
+/// A newer version of ForgeGIT, if there is one (a beta too, if `beta`).
 #[tauri::command]
 pub async fn check_for_update(
     app: AppHandle,
@@ -1232,8 +1257,8 @@ pub fn stop_update_restart() {
     updates::stop_waiting();
 }
 
-/// The licences of the software BSA Git is made with (THIRD_PARTY_NOTICES.txt) and
-/// BSA Git's own (LICENSE), both installed beside the app.
+/// The licences of the software ForgeGIT is made with (THIRD_PARTY_NOTICES.txt) and
+/// ForgeGIT's own (LICENSE), both installed beside the app.
 #[tauri::command]
 pub fn third_party_notices(app: AppHandle) -> Result<Notices> {
     use tauri::Manager;
@@ -1246,7 +1271,7 @@ pub fn third_party_notices(app: AppHandle) -> Result<Notices> {
             .and_then(|path| std::fs::read_to_string(path).ok())
     };
     let notices = read("THIRD_PARTY_NOTICES.txt").ok_or(
-        "This copy of BSA Git was installed without its list of licences: it's THIRD_PARTY_NOTICES.txt in BSA Git's source code.",
+        "This copy of ForgeGIT was installed without its list of licences: it's THIRD_PARTY_NOTICES.txt in ForgeGIT's source code.",
     )?;
     Ok(Notices {
         notices,
@@ -1260,7 +1285,7 @@ pub fn third_party_notices(app: AppHandle) -> Result<Notices> {
 pub struct Notices {
     /// THIRD_PARTY_NOTICES.txt, as tools/notices.mjs writes it (see lib/notices.ts).
     pub notices: String,
-    /// BSA Git's own licence, when it's installed too.
+    /// ForgeGIT's own licence, when it's installed too.
     pub license: Option<String>,
 }
 
@@ -1274,7 +1299,7 @@ pub fn report_problem(what: String) -> Option<String> {
     crate::problems::log_file().map(|file| file.display().to_string())
 }
 
-/// The folders BSA Git was started with (Explorer's Open in BSA Git), once: the window
+/// The folders ForgeGIT was started with (Explorer's Open in ForgeGIT), once: the window
 /// opens them as it starts. Those of a later start come as `open_folder::EVENT`.
 #[tauri::command]
 pub fn startup_folders() -> Vec<String> {
@@ -1313,7 +1338,7 @@ pub fn cancel_action(path: Option<String>) -> bool {
     git::cancel(path.as_deref().map(std::path::Path::new))
 }
 
-/// The git commands BSA Git ran recently, oldest first. New ones arrive as `activity`
+/// The git commands ForgeGIT ran recently, oldest first. New ones arrive as `activity`
 /// events.
 #[tauri::command]
 pub fn activity_log() -> Vec<git::LogEntry> {

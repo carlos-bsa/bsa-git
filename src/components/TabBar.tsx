@@ -4,7 +4,7 @@ import { Button } from "./ui/Button";
 import { stepFocus } from "../lib/inputMode";
 import { growIn, shrinkAway } from "../lib/motion";
 import { isWindows, modKey } from "../lib/platform";
-import { openInBrowser, BSA_GIT_ON_GITHUB } from "../lib/weblinks";
+import { openInBrowser, FORGEGIT_ON_GITHUB } from "../lib/weblinks";
 import { useTabDrag } from "./useTabDrag";
 import { WindowControls } from "./WindowControls";
 import { t } from "../i18n";
@@ -225,7 +225,7 @@ export function TabBar({ tabs, activePath, startTab, onSelect, onClose, onMove, 
       </button>
       <div className="tab-bar-fill" data-tauri-drag-region />
       {extra}
-      <Button kind="icon" className="tab-bar-github" onClick={() => openInBrowser(BSA_GIT_ON_GITHUB)} title={t("tabBar.bsaGitOnGithub")} aria-label={t("tabBar.bsaGitOnGithub")} data-url={BSA_GIT_ON_GITHUB}>
+      <Button kind="icon" className="tab-bar-github" onClick={() => openInBrowser(FORGEGIT_ON_GITHUB)} title={t("tabBar.forgeGitOnGithub")} aria-label={t("tabBar.forgeGitOnGithub")} data-url={FORGEGIT_ON_GITHUB}>
         <GitHubIcon size={15} />
       </Button>
       {isWindows && <WindowControls />}

@@ -3,10 +3,10 @@
 mod common;
 
 use common::{TempRepo, files, head, options, remote_turn, run, with_identity};
-use bsa_git_lib::actions::Action;
-use bsa_git_lib::error::Error;
-use bsa_git_lib::repo::{FileStatus, LoadOptions, NEW_FOLDER_FILES_LISTED, RefKind, RowKind};
-use bsa_git_lib::{actions, repo};
+use forgegit_lib::actions::Action;
+use forgegit_lib::error::Error;
+use forgegit_lib::repo::{FileStatus, LoadOptions, NEW_FOLDER_FILES_LISTED, RefKind, RowKind};
+use forgegit_lib::{actions, repo};
 
 #[test]
 fn reads_branches_merges_and_tags() {
@@ -134,7 +134,7 @@ fn opens_from_a_subdirectory_and_handles_detached_head() {
 #[test]
 fn reports_folders_that_are_not_repositories() {
     let dir =
-        std::env::temp_dir().join(format!("bsa-git-test-{}-not-a-repo", std::process::id()));
+        std::env::temp_dir().join(format!("forgegit-test-{}-not-a-repo", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let error = repo::load(&dir, 100, true).unwrap_err();
     assert!(matches!(error, Error::NotARepository { .. }), "{error}");
@@ -638,7 +638,7 @@ fn shows_who_changed_each_line() {
     let second = repo.git(&["rev-parse", "HEAD"]);
     std::fs::write(repo.path().join("notes.txt"), "one\nTWO\nthree\nfour\n").unwrap();
 
-    let blame = bsa_git_lib::actions::blame(repo.path(), "notes.txt", None).unwrap();
+    let blame = forgegit_lib::actions::blame(repo.path(), "notes.txt", None).unwrap();
     let who: Vec<(&str, Option<&str>)> = blame
         .lines
         .iter()
@@ -667,15 +667,15 @@ fn shows_who_changed_each_line() {
     );
 
     // As it was at the first commit.
-    let then = bsa_git_lib::actions::blame(repo.path(), "notes.txt", Some(&first)).unwrap();
+    let then = forgegit_lib::actions::blame(repo.path(), "notes.txt", Some(&first)).unwrap();
     assert_eq!(then.lines.len(), 2);
     assert_eq!(then.commits.len(), 1);
-    assert!(bsa_git_lib::actions::blame(repo.path(), "missing.txt", None).is_err());
+    assert!(forgegit_lib::actions::blame(repo.path(), "missing.txt", None).is_err());
 }
 
 #[test]
 fn finds_a_commit_by_id_branch_tag_or_day() {
-    use bsa_git_lib::actions::find_commit;
+    use forgegit_lib::actions::find_commit;
     let repo = TempRepo::new("goto");
     // Days apart: 2026-03-01, 2026-03-02 and 2026-03-03, at noon (UTC).
     let noon = |day: i64| 1_772_366_400 + day * 86_400;
@@ -712,7 +712,7 @@ fn finds_a_commit_by_id_branch_tag_or_day() {
 
 #[test]
 fn searches_history_by_file_and_by_code() {
-    use bsa_git_lib::actions::{SearchMode, search_commits};
+    use forgegit_lib::actions::{SearchMode, search_commits};
     let repo = TempRepo::new("search");
     std::fs::create_dir_all(repo.path().join("src/Store")).unwrap();
     std::fs::write(
@@ -760,7 +760,7 @@ fn searches_history_by_file_and_by_code() {
 
 #[test]
 fn searches_history_by_message_author_and_id_and_all_at_once() {
-    use bsa_git_lib::actions::{SearchMode, search_commits, search_overview};
+    use forgegit_lib::actions::{SearchMode, search_commits, search_overview};
     let repo = TempRepo::new("search-all");
     const MAYA: &str = "--author=Maya Chen <maya@example.com>";
     let commit = |file: &str, message: &str, author: &str| {

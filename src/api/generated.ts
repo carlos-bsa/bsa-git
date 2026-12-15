@@ -291,7 +291,7 @@ export type AiProvider =
 export type AiSetup = {
   provider: AiProvider;
   /**
-   * The model's id as the provider lists it; empty for the one BSA Git picks
+   * The model's id as the provider lists it; empty for the one ForgeGIT picks
    * ([`AiModels::picked`]).
    */
   model: string;
@@ -315,12 +315,12 @@ export type AuthorMatch = {
 };
 
 /**
- * Where a branch was before BSA Git deleted, reset, rebased or force-pushed it, kept
+ * Where a branch was before ForgeGIT deleted, reset, rebased or force-pushed it, kept
  * for [`BACKUP_DAYS`] days so it can be put back.
  */
 export type Backup = {
   /**
-   * The backup's own ref, under `refs/bsa-git/backups/`.
+   * The backup's own ref, under `refs/forgegit/backups/`.
    */
   reference: string;
   event: BackupEvent;
@@ -345,7 +345,7 @@ export type Backup = {
 };
 
 /**
- * What happened to a branch that made BSA Git keep a backup of it.
+ * What happened to a branch that made ForgeGIT keep a backup of it.
  */
 export type BackupEvent =
   | "deleted"
@@ -875,6 +875,9 @@ export type Commands = {
   };
   tracker_sign_out: { args: { tracker: Tracker }; returns: void };
   ai_key: { args: { setup: AiSetup }; returns: AiKey };
+  mcp_setup: { args: Record<string, never>; returns: McpSetup };
+  mcp_add_to_claude_desktop: { args: Record<string, never>; returns: McpSetup };
+  mcp_remove_from_claude_desktop: { args: Record<string, never>; returns: McpSetup };
   ai_save_key: { args: { setup: AiSetup; key: string }; returns: AiKey };
   ai_forget_key: { args: { setup: AiSetup }; returns: void };
   ai_models: { args: { setup: AiSetup }; returns: AiModels };
@@ -1102,7 +1105,7 @@ export type CommitSignature = {
 
 /**
  * The message new commits start from: git's `commit.template`, which a team can share (a
- * file in the repository, set up for everyone) or BSA Git keeps for one repository.
+ * file in the repository, set up for everyone) or ForgeGIT keeps for one repository.
  */
 export type CommitTemplate = {
   /**
@@ -1114,7 +1117,7 @@ export type CommitTemplate = {
    */
   file: string | null;
   /**
-   * It's the one BSA Git keeps for this repository (so it can be edited here).
+   * It's the one ForgeGIT keeps for this repository (so it can be edited here).
    */
   ours: boolean;
 };
@@ -1159,7 +1162,7 @@ export type ConflictText = {
  */
 export type Diagnostics = {
   /**
-   * BSA Git's version.
+   * ForgeGIT's version.
    */
   version: string;
   /**
@@ -2085,7 +2088,7 @@ export type Locks = {
 };
 
 /**
- * A git command BSA Git ran, for the activity log.
+ * A git command ForgeGIT ran, for the activity log.
  */
 export type LogEntry = {
   id: number;
@@ -2108,7 +2111,7 @@ export type LogEntry = {
    */
   output: string;
   /**
-   * Run by BSA Git on its own, like the fetch every few minutes.
+   * Run by ForgeGIT on its own, like the fetch every few minutes.
    */
   background: boolean;
 };
@@ -2143,6 +2146,36 @@ export type LostCommits = {
    * The newest few.
    */
   commits: Array<CommitBrief>;
+};
+
+export type McpConfig = {
+  path: string;
+  /**
+   * ForgeGIT is in it, starting this ForgeGIT.
+   */
+  added: boolean;
+};
+
+/**
+ * How ForgeGIT is connected to Claude.
+ */
+export type McpSetup = {
+  /**
+   * The program Claude starts (with `--mcp`): this ForgeGIT.
+   */
+  program: string;
+  /**
+   * Claude Desktop's config files on this computer, and whether ForgeGIT is in each.
+   */
+  configs: Array<McpConfig>;
+  /**
+   * Claude Desktop is installed (one of its config folders is there).
+   */
+  desktopFound: boolean;
+  /**
+   * The command that adds ForgeGIT to Claude Code.
+   */
+  claudeCode: string;
 };
 
 /**
@@ -3562,7 +3595,7 @@ export type SetupFix =
  */
 export type Shelf = {
   /**
-   * Its ref, under `refs/bsa-git/shelves/`.
+   * Its ref, under `refs/forgegit/shelves/`.
    */
   reference: string;
   id: string;
@@ -4095,7 +4128,7 @@ export type ThirdPartyNotices = {
    */
   notices: string;
   /**
-   * BSA Git's own licence, when it's installed too.
+   * ForgeGIT's own licence, when it's installed too.
    */
   license: string | null;
 };

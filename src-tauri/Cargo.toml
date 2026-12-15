@@ -1,17 +1,17 @@
 [package]
-name = "bsa-git"
+name = "forgegit"
 version = "0.1.0"
 description = "Blacksmith Agency's git client, built for WordPress repos in WSL"
 authors = ["Blacksmith Agency"]
 license = "MIT"
-repository = "https://github.com/carlos-bsa/bsa-git"
+repository = "https://github.com/carlos-bsa/forge-git"
 edition = "2024"
 
 [lib]
 # The `_lib` suffix may seem redundant but it is necessary
 # to make the lib name unique and wouldn't conflict with the bin name.
 # This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
-name = "bsa_git_lib"
+name = "forgegit_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
@@ -53,7 +53,7 @@ ruzstd = "0.9"
 fs4 = "1"
 # Reads a workflow file, to know which of a run's jobs waits for which (github/runs.rs).
 yaml-rust2 = "0.13"
-# One BSA Git at a time: started again (from Explorer's Open in BSA Git, say), it hands its
+# One ForgeGIT at a time: started again (from Explorer's Open in ForgeGIT, say), it hands its
 # folders to the one running (open_folder.rs).
 tauri-plugin-single-instance = "2.5.5"
 

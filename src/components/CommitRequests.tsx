@@ -93,7 +93,7 @@ function RequestItem({ repoPath, mention }: { repoPath: string; mention: Mention
       <span className="site-item-text commit-request-standing" title={standing.text}>
         {standing.text}
       </span>
-      {mention.onShow && <SectionButton onClick={mention.onShow} icon={<PullRequestIcon size={12} />} label={t("common.show")} title={t("commitRequests.showIdHereInBsaGit", { id: mention.id })} />}
+      {mention.onShow && <SectionButton onClick={mention.onShow} icon={<PullRequestIcon size={12} />} label={t("common.show")} title={t("commitRequests.showIdHereInForgeGit", { id: mention.id })} />}
       <span className="site-item-under commit-request-title">
         <Button kind="link" className="commit-request-key mono" onClick={() => mention.url && openInBrowser(mention.url)} disabled={!mention.url} data-url={mention.url ?? undefined} title={mention.url ? t("commitRequests.openIdOnTheSite", { id: mention.id }) : undefined}>
           {mention.id}

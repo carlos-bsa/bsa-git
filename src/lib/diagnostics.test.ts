@@ -45,7 +45,7 @@ describe("withoutCredentials", () => {
 describe("formatDiagnostics", () => {
   it("describes the app, git and the repository", () => {
     const text = formatDiagnostics(info, [], { Zoom: "100%" });
-    expect(text).toContain("BSA Git 0.2.0");
+    expect(text).toContain("ForgeGIT 0.2.0");
     expect(text).toContain("Git LFS: not installed");
     expect(text).toContain("Zoom: 100%");
     expect(text).toContain("  Clone: shallow, partial clone");
@@ -69,13 +69,13 @@ describe("formatDiagnostics", () => {
   it("includes the problems noted in the window and the saved crash reports", () => {
     expect(formatDiagnostics(info, [])).not.toContain("Problems");
     const problems = {
-      folder: "/Users/maya/Library/Logs/com.blacksmithagency.bsagit",
-      recent: ["2026-11-11 11:30:09 UTC BSA Git 0.2.0: the window's web content process stopped (WebKit)"],
+      folder: "/Users/maya/Library/Logs/com.blacksmithagency.forgegit",
+      recent: ["2026-11-11 11:30:09 UTC ForgeGIT 0.2.0: the window's web content process stopped (WebKit)"],
       crashReports: ["com.apple.WebKit.WebContent-2026-11-11-113009.ips"],
     };
     const text = formatDiagnostics({ ...info, problems }, []);
-    expect(text).toContain("Problems noted in the window:\n  2026-11-11 11:30:09 UTC BSA Git 0.2.0: the window's");
-    expect(text).toContain("Crash reports saved: 1 (to send them, attach the files in /Users/maya/Library/Logs/com.blacksmithagency.bsagit/crashes)");
+    expect(text).toContain("Problems noted in the window:\n  2026-11-11 11:30:09 UTC ForgeGIT 0.2.0: the window's");
+    expect(text).toContain("Crash reports saved: 1 (to send them, attach the files in /Users/maya/Library/Logs/com.blacksmithagency.forgegit/crashes)");
     expect(text).toContain("  com.apple.WebKit.WebContent-2026-11-11-113009.ips");
   });
 });

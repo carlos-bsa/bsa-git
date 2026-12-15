@@ -76,7 +76,7 @@ export function ForgejoSignInDialog({ host: startHost, status, another = false, 
         </p>
       ) : (
         <p>
-          {t("forgejoSignInDialog.withYourSignInBsaGitLists")}
+          {t("forgejoSignInDialog.withYourSignInForgeGitLists")}
         </p>
       )}
       <form

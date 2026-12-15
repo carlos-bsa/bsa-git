@@ -55,11 +55,11 @@ export default async function ({ browserName, page, demos, folder, preview, brow
       try {
         await scaled.addInitScript(([pick, pullRequests]) => {
           window.__PREVIEW__ = { pick, pullRequests };
-          localStorage.setItem("bsa-git.fetch.auto", "false");
-          localStorage.setItem("bsa-git.whatsNew.seen", JSON.stringify("999.0.0"));
-          localStorage.setItem("bsa-git.tours.off", "true");
+          localStorage.setItem("forgegit.fetch.auto", "false");
+          localStorage.setItem("forgegit.whatsNew.seen", JSON.stringify("999.0.0"));
+          localStorage.setItem("forgegit.tours.off", "true");
           // Nor the offer to write commit messages with AI (its own smoke step shows it).
-          localStorage.setItem("bsa-git.ai.offered", "true");
+          localStorage.setItem("forgegit.ai.offered", "true");
         }, [demos.studio, STUDIO_PULL_REQUESTS]);
         await scaled.goto(preview.url);
         await scaled.getByText("Open repository").first().click();
@@ -109,9 +109,9 @@ export default async function ({ browserName, page, demos, folder, preview, brow
           window.__PREVIEW__.issues = issues;
           // As Repository Settings → Issues stores it (repoPrefs.ts).
           localStorage.setItem(key, JSON.stringify(value));
-          window.dispatchEvent(new CustomEvent("bsa-git-repo-setting", { detail: key }));
+          window.dispatchEvent(new CustomEvent("forgegit-repo-setting", { detail: key }));
         },
-        [`bsa-git.issueTracker:${demos.studio}`, value, value ? issues : undefined],
+        [`forgegit.issueTracker:${demos.studio}`, value, value ? issues : undefined],
       );
     await setTracker(tracker);
     const sidebar = page.locator(".sidebar");
@@ -216,7 +216,7 @@ export default async function ({ browserName, page, demos, folder, preview, brow
 
   await step("runs a commit's cancelled check again, from its details and from why it was cancelled", async () => {
     // Nothing failed, but GitHub had no machine free for one job: it was cancelled, and can be
-    // run again all the same (BSA Git's own checks often have one like it).
+    // run again all the same (ForgeGIT's own checks often have one like it).
     const cancelled = {
       site: "GitHub",
       canRerun: true,
@@ -538,8 +538,8 @@ export default async function ({ browserName, page, demos, folder, preview, brow
       await panel.locator(".file", { hasText: "Lantern.cpp" }).waitFor({ timeout: 10_000 });
       const names = (await panel.locator(".file .file-name").allInnerTexts()).sort();
       expect(names.join(", ") === "DefaultGame.ini, Lantern.cpp", `#21's files are ${names.join(", ")}`);
-      // Kept under BSA Git's own refs: it's on no branch here.
-      expect(git("for-each-ref", "--format=%(objectname)", "refs/bsa-git/requests/") === head, "#21's commits aren't kept");
+      // Kept under ForgeGIT's own refs: it's on no branch here.
+      expect(git("for-each-ref", "--format=%(objectname)", "refs/forgegit/requests/") === head, "#21's commits aren't kept");
       await page.keyboard.press("Escape");
       await panel.waitFor({ state: "detached", timeout: 5000 });
       await dismissToast();

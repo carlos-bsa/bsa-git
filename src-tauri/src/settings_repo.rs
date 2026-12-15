@@ -1,5 +1,5 @@
-//! BSA Git's settings in a git repository of your own: exported there as
-//! `bsa-git-settings.json` (committed and pushed with your git, and your git's sign-in) and
+//! ForgeGIT's settings in a git repository of your own: exported there as
+//! `forgegit-settings.json` (committed and pushed with your git, and your git's sign-in) and
 //! imported from there, on any computer, with just the repository's link.
 //!
 //! The repository is cloned shallow and sparse into a temporary folder each time: only the
@@ -13,7 +13,7 @@ use crate::error::{Error, Result};
 use crate::git::Git;
 
 /// The file the settings are in, at the repository's top.
-pub const FILE: &str = "bsa-git-settings.json";
+pub const FILE: &str = "forgegit-settings.json";
 
 /// A clone in a temporary folder, removed when it's dropped.
 struct Clone {
@@ -40,7 +40,7 @@ fn clone(url: &str) -> Result<Clone> {
         .map(|time| time.as_nanos())
         .unwrap_or_default();
     let dir =
-        std::env::temp_dir().join(format!("bsa-git-settings-{}-{nanos}", std::process::id()));
+        std::env::temp_dir().join(format!("forgegit-settings-{}-{nanos}", std::process::id()));
     let target = dir.display().to_string();
     Git::find(std::env::temp_dir())?
         .run(&[
@@ -71,7 +71,7 @@ fn plain(error: &Error) -> String {
         .to_owned()
 }
 
-/// Export the settings (`contents`, the JSON BSA Git exports) to the repository at `url`:
+/// Export the settings (`contents`, the JSON ForgeGIT exports) to the repository at `url`:
 /// commit them and push. `config` is git configuration for the commit, like an identity
 /// (`user.name`); the app passes none, so your own is used.
 pub fn export(url: &str, contents: &str, config: &[(&str, &str)]) -> Result<String> {
@@ -91,7 +91,7 @@ pub fn export(url: &str, contents: &str, config: &[(&str, &str)]) -> Result<Stri
         .iter()
         .flat_map(|setting| ["-c", setting.as_str()])
         .collect();
-    args.extend(["commit", "--quiet", "-m", "BSA Git's settings"]);
+    args.extend(["commit", "--quiet", "-m", "ForgeGIT's settings"]);
     clone.git.run(&args).map_err(|e| {
         let text = e.to_string();
         if text.contains("Please tell me who you are") || text.contains("unable to auto-detect email") {
@@ -112,7 +112,7 @@ pub fn import(url: &str) -> Result<String> {
     let clone = clone(url)?;
     std::fs::read_to_string(clone.dir.join(FILE)).map_err(|_| {
         Error::Message(format!(
-            "That repository has no BSA Git settings yet ({FILE}): export them there first."
+            "That repository has no ForgeGIT settings yet ({FILE}): export them there first."
         ))
     })
 }

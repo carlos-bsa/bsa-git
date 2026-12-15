@@ -7,7 +7,7 @@
 mod common;
 
 use common::{TempRepo, remote_turn, run, with_identity};
-use bsa_git_lib::actions::{self, Action, BackupEvent, PushReason, RememberedChoice};
+use forgegit_lib::actions::{self, Action, BackupEvent, PushReason, RememberedChoice};
 
 /// The branch names under `prefix` in `repo`.
 fn refs(repo: &TempRepo, prefix: &str) -> Vec<String> {
@@ -64,7 +64,7 @@ fn a_fetch_sets_aside_work_the_remote_no_longer_has_and_forgets_what_it_merged()
     .unwrap();
     assert_eq!(refs(&mine, "refs/remotes/origin/"), vec!["HEAD", "main"]);
     assert_eq!(
-        refs(&mine, "refs/bsa-git/gone/"),
+        refs(&mine, "refs/forgegit/gone/"),
         vec!["origin/abandoned"],
         "merged and squashed are forgotten, as their work is in main"
     );
@@ -96,7 +96,7 @@ fn a_fetch_sets_aside_work_the_remote_no_longer_has_and_forgets_what_it_merged()
         mine.git(&["log", "-1", "--format=%s", "abandoned"]),
         "More on abandoned"
     );
-    assert!(refs(&mine, "refs/bsa-git/gone/").is_empty());
+    assert!(refs(&mine, "refs/forgegit/gone/").is_empty());
     assert!(actions::set_aside_branches(mine.path()).unwrap().is_empty());
 
     // Another one, forgotten: it's in Restore.
@@ -132,7 +132,7 @@ fn a_fetch_sets_aside_work_the_remote_no_longer_has_and_forgets_what_it_merged()
         .unwrap(),
         "Forgot origin/dropped (kept in Restore)"
     );
-    assert!(refs(&mine, "refs/bsa-git/gone/").is_empty());
+    assert!(refs(&mine, "refs/forgegit/gone/").is_empty());
     assert!(
         actions::backups(mine.path())
             .unwrap()
@@ -253,7 +253,7 @@ fn moving_a_remote_can_keep_its_remembered_branches_here_instead() {
 fn push_branches_asks_the_remote_and_offers_the_branches_only_remembered() {
     let _turn = remote_turn();
     let (copy, _old, new) = copied_repository("push-remembered");
-    // Pointed at the new one outside BSA Git, before any fetch.
+    // Pointed at the new one outside ForgeGIT, before any fetch.
     copy.git(&["remote", "set-url", "origin", new.url()]);
 
     let found = actions::branches_to_push(copy.path(), None).unwrap();
@@ -378,7 +378,7 @@ fn a_fetch_after_the_address_changed_elsewhere_keeps_every_branch_the_new_one_la
         },
     )
     .unwrap();
-    // develop pushed to the new address, outside BSA Git, after pointing origin there.
+    // develop pushed to the new address, outside ForgeGIT, after pointing origin there.
     copy.git(&["remote", "set-url", "origin", new.url()]);
     copy.git(&["push", "--quiet", "origin", "develop"]);
 
@@ -408,7 +408,7 @@ fn a_fetch_after_the_address_changed_elsewhere_keeps_every_branch_the_new_one_la
         run(
             &copy,
             Action::KeepRemembered {
-                references: vec!["refs/bsa-git/moved/origin/main".into()],
+                references: vec!["refs/forgegit/moved/origin/main".into()],
             },
         )
         .unwrap(),
@@ -450,7 +450,7 @@ fn a_fetch_after_the_address_changed_elsewhere_keeps_every_branch_the_new_one_la
 #[test]
 fn a_fetch_from_an_empty_new_address_keeps_every_branch() {
     let _turn = remote_turn();
-    // Copied with its .git folder and pointed at a new, empty repository before BSA Git
+    // Copied with its .git folder and pointed at a new, empty repository before ForgeGIT
     // ever fetched it: no address is remembered, but the new one has none of the branches.
     let (copy, _old, new) = develop_here("moved-empty");
     copy.git(&["remote", "set-url", "origin", new.url()]);

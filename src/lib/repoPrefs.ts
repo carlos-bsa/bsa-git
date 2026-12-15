@@ -3,7 +3,7 @@ import type { Visibility } from "../api";
 
 /** Settings that belong to one repository, like hidden branches, remembered in local storage. */
 function key(name: string, path: string) {
-  return `bsa-git.${name}:${path}`;
+  return `forgegit.${name}:${path}`;
 }
 
 export function readRepoSetting<T>(name: string, path: string, fallback: T): T {
@@ -16,7 +16,7 @@ export function readRepoSetting<T>(name: string, path: string, fallback: T): T {
 }
 
 /** Sent when a repository's setting changes, so every place that shows it follows. */
-const CHANGED = "bsa-git-repo-setting";
+const CHANGED = "forgegit-repo-setting";
 
 function writeRepoSetting<T>(name: string, path: string, value: T) {
   try {

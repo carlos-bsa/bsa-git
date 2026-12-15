@@ -3,7 +3,7 @@
 //! lists its own forks (see `github::forks`, `gitlab::forks`, `forgejo::forks` and
 //! `bitbucket::forks`), and compares them, but Bitbucket, whose are compared with git (see
 //! [`status_with_git`]). GitHub syncs a fork on its side, and so does Forgejo when the fork's
-//! branch has the same name as its original's; otherwise BSA Git syncs it with git (see
+//! branch has the same name as its original's; otherwise ForgeGIT syncs it with git (see
 //! [`sync_with_git`]): it fetches the original's branch and pushes it to the fork's, which
 //! only works when the fork has no commits of its own.
 
@@ -38,7 +38,7 @@ pub enum ForkForge {
 pub enum SyncBy {
     /// The server syncs it on its side, as its own Sync fork button does.
     Server,
-    /// BSA Git fetches the original's branch and pushes it to the fork's, with git.
+    /// ForgeGIT fetches the original's branch and pushes it to the fork's, with git.
     Git,
 }
 
@@ -337,7 +337,7 @@ fn scratch_folder() -> PathBuf {
         .map(|time| time.as_nanos())
         .unwrap_or_default();
     std::env::temp_dir().join(format!(
-        "bsa-git-fork-sync-{}-{nanos}",
+        "forgegit-fork-sync-{}-{nanos}",
         std::process::id()
     ))
 }

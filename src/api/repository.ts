@@ -206,7 +206,7 @@ export function saveSettingsFile(file: string, text: string): Promise<void> {
   return invoke("save_settings_file", { file, text });
 }
 
-/** Read a file of settings exported from BSA Git. */
+/** Read a file of settings exported from ForgeGIT. */
 export function readSettingsFile(file: string): Promise<string> {
   return invoke("read_settings_file", { file });
 }

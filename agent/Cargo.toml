@@ -1,7 +1,7 @@
 [package]
-name = "bsa-git-agent"
+name = "forgegit-agent"
 version = "0.1.0"
-description = "BSA Git's helper inside WSL: watches repositories with inotify and runs git there, for the Windows app"
+description = "ForgeGIT's helper inside WSL: watches repositories with inotify and runs git there, for the Windows app"
 authors = ["Blacksmith Agency"]
 license = "MIT"
 edition = "2024"

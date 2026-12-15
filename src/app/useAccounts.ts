@@ -20,6 +20,10 @@ import type { Forge } from "../api";
 import { t } from "../i18n";
 export type { Forge };
 
+/** The sites ForgeGIT offers to sign in to (Blacksmith Agency uses GitHub and Bitbucket). GitLab
+ *  and Forgejo/Codeberg support is still in the code, but nothing offers them. */
+export const OFFERED_FORGES: readonly Forge[] = ["github", "bitbucket"];
+
 /** GitHub's server. */
 export const GITHUB_COM = "github.com";
 
@@ -53,7 +57,7 @@ export interface ForgejoServer {
 }
 
 /**
- * One of your accounts on a site, as BSA Git remembers it: git's credential helper keeps
+ * One of your accounts on a site, as ForgeGIT remembers it: git's credential helper keeps
  * the sign-ins, but can't list them.
  */
 export interface KnownSignIn extends KnownAccount {

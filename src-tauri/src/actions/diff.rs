@@ -595,7 +595,7 @@ fn text_diff(
     // Copies with the file's own name, so git's diff drivers and section names still apply.
     static COUNTER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     let folder = std::env::temp_dir().join(format!(
-        "bsa-git-diff-{}-{}",
+        "forgegit-diff-{}-{}",
         std::process::id(),
         COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
     ));

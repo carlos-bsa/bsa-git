@@ -41,9 +41,9 @@ pub struct SshCheck {
     pub message: String,
 }
 
-/// The folder the keys are in: `~/.ssh` (or `BSA_GIT_SSH_DIR`, for the preview and tests).
+/// The folder the keys are in: `~/.ssh` (or `FORGEGIT_SSH_DIR`, for the preview and tests).
 pub fn ssh_dir() -> Option<PathBuf> {
-    if let Some(dir) = std::env::var_os("BSA_GIT_SSH_DIR") {
+    if let Some(dir) = std::env::var_os("FORGEGIT_SSH_DIR") {
         return Some(PathBuf::from(dir));
     }
     std::env::var_os("HOME")
@@ -148,7 +148,7 @@ pub fn generate_in(dir: &Path, name: &str, comment: &str, passphrase: &str) -> R
     let text =
         std::fs::read_to_string(&public).map_err(|e| format!("Could not read the new key: {e}"))?;
     read_key(name, &public, text.lines().next().unwrap_or_default())
-        .ok_or_else(|| "ssh-keygen made a key BSA Git can't read.".into())
+        .ok_or_else(|| "ssh-keygen made a key ForgeGIT can't read.".into())
 }
 
 /// Make a new key in `~/.ssh`.

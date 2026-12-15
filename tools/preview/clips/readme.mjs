@@ -19,7 +19,7 @@ const big = (glow, more = {}) => ({ frame: { ...BIG, glow }, width: BIG.width, .
 const small = (glow, more = {}) => ({ frame: { ...SMALL, glow }, width: SMALL.width, ...more });
 
 /** A window a little smaller than usual, so a close-up of it shows everything bigger. */
-const WINDOW = { width: 1120, height: 700, storage: { "bsa-git.sidebar.open": false } };
+const WINDOW = { width: 1120, height: 700, storage: { "forgegit.sidebar.open": false } };
 
 /** Where the pointer waits: off what's recorded, in the window's bottom right corner. */
 const CORNER = { x: WINDOW.width - 1, y: WINDOW.height - 1 };
@@ -364,7 +364,7 @@ export default {
     const keep = async (minutesAgo) => {
       const taken = await page.evaluate((path) => window.__TAURI_INTERNALS__.invoke("take_snapshot", { path, maxBytes: 50_000_000, keepDays: 7 }), folder);
       const time = Date.now() - minutesAgo * 60_000;
-      git(folder, ["update-ref", `refs/bsa-git/snapshots/${time}`, taken.id]);
+      git(folder, ["update-ref", `refs/forgegit/snapshots/${time}`, taken.id]);
       git(folder, ["update-ref", "-d", taken.reference]);
     };
     const ini = join(folder, "Config", "DefaultGame.ini");
@@ -401,7 +401,7 @@ export default {
     execFileSync("git", ["clone", "-q", git(folder, ["remote", "get-url", "origin"]), clone], { env: ROSA });
     writeFileSync(join(clone, "Config", "DefaultGame.ini"), "[/Script/Feast]\nSignStyle=Dark\n");
     git(clone, ["commit", "-q", "-am", "Tavern sign, darker wood: for Maya to look at\n\nShelved-From: art/tavern-sign"], ROSA);
-    git(clone, ["push", "-q", "--no-verify", "origin", `HEAD:refs/bsa-git/shelves/rosa-bell-${Date.now()}`], ROSA);
+    git(clone, ["push", "-q", "--no-verify", "origin", `HEAD:refs/forgegit/shelves/rosa-bell-${Date.now()}`], ROSA);
     const page = await open(folder, WINDOW);
     await menu(page, "Repository", "Shelves");
     const dialog = page.locator(".shelves-dialog");
@@ -430,7 +430,7 @@ export default {
     const page = await open(demos.notebook, {
       ...WINDOW,
       fakes: { github: { account: { login: "maya-chen", name: "Maya Chen" }, forks: demoForks() } },
-      storage: { ...WINDOW.storage, "bsa-git.forks.shown": true, "bsa-git.forks.auto": ["maya-chen/tavern-assets"], "bsa-git.forks.run": { time: Date.now(), results: [] } },
+      storage: { ...WINDOW.storage, "forgegit.forks.shown": true, "forgegit.forks.auto": ["maya-chen/tavern-assets"], "forgegit.forks.run": { time: Date.now(), results: [] } },
     });
     const button = page.locator(".toolbar").getByRole("button", { name: "Your forks", exact: true });
     await button.waitFor({ timeout: 15_000 });
@@ -506,7 +506,7 @@ export default {
   async simple({ open, demos, record }) {
     const folder = demos.studio;
     teammate(folder, ROSA, "Hang a lantern by the door", { "Content/Props/Lantern.txt": "Brass, by the door\n" });
-    const page = await open(folder, { ...WINDOW, storage: { "bsa-git.view.simple": true } });
+    const page = await open(folder, { ...WINDOW, storage: { "forgegit.view.simple": true } });
     await page.getByRole("button", { name: "Check now" }).click();
     await page.locator(".simple-status", { hasText: "update" }).waitFor({ timeout: 20_000 });
     await page.locator(".toast").waitFor({ state: "detached", timeout: 10_000 }).catch(() => {});

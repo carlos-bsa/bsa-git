@@ -1,6 +1,6 @@
 # Browser preview
 
-Runs BSA Git in an ordinary browser, against real repositories, without building the
+Runs ForgeGIT in an ordinary browser, against real repositories, without building the
 desktop app. The frontend is the real one (`dist/`); its commands are answered by the
 app's own Rust code, running headless (`src-tauri/examples/headless.rs`). Only what
 needs a desktop is faked (`shim.js`): the file picker asks with a prompt, links open in
@@ -95,7 +95,7 @@ npm install --no-save playwright axe-core && npx playwright install chromium
 
 `-- --browser webkit` runs it in WebKit instead, Safari's engine, which draws the Mac app's window
 (`npx playwright install webkit` first); the checks run it that way on a Mac. On a Mac, the page is told
-it's on Linux: BSA Git's menus are in the Mac's own menu bar there, which a page in a browser hasn't got,
+it's on Linux: ForgeGIT's menus are in the Mac's own menu bar there, which a page in a browser hasn't got,
 and the steps open them from the window's.
 
 The steps are in `smoke/steps`, a file for each area of the app (history, changes, merging, graph,

@@ -40,7 +40,7 @@ function Notes({ text }: { text: string }) {
 /**
  * A newer version: what changed, and Restart now. It downloads in the background first;
  * restarting waits until no git command is running, so nothing is cut off. Not now, it
- * installs when BSA Git quits.
+ * installs when ForgeGIT quits.
  */
 export function UpdateDialog({ updates, onClose }: { updates: Updates; onClose: () => void }) {
   const { available, downloading, ready, waiting, error } = updates;
@@ -48,7 +48,7 @@ export function UpdateDialog({ updates, onClose }: { updates: Updates; onClose: 
   const percent = downloading?.percent ?? null;
   return (
     <Dialog
-      title={ready ? t("updateDialog.bsaGitVersionIsReady", { version: available.version }) : t("updateDialog.bsaGitVersionIsAvailable", { version: available.version })}
+      title={ready ? t("updateDialog.forgeGitVersionIsReady", { version: available.version }) : t("updateDialog.forgeGitVersionIsAvailable", { version: available.version })}
       wide
       error={error && error.step !== "check" ? error.message : null}
       errorAction={

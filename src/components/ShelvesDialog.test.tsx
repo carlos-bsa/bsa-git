@@ -10,7 +10,7 @@ const languages = Object.entries(files).map(([path, messages]) => [path.replace(
 
 function shelf(branch: string | null): Shelf {
   return {
-    reference: "refs/bsa-git/shelves/rosa/1",
+    reference: "refs/forgegit/shelves/rosa/1",
     id: "1",
     description: "Half-done menu",
     author: "Rosa Diaz",

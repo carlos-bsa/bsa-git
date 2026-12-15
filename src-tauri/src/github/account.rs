@@ -1,6 +1,6 @@
 //! Signing in to GitHub: the token is checked with GitHub, then kept by git's own
 //! credential helper (the system keychain, Git Credential Manager, …), so pushes and
-//! pull request badges both use it. BSA Git never stores it itself. Each account you sign
+//! pull request badges both use it. ForgeGIT never stores it itself. Each account you sign
 //! in to is kept under its login, beside the others (see [`crate::accounts`]).
 
 use std::time::Duration;

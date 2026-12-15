@@ -194,7 +194,7 @@ export function ForksView({ auto, setAuto, servers, every, onSignIn, openUrl, on
     body = (
       <div className="diff-message">
         <strong>{t("forksView.signInToSeeYourForks")}</strong>
-        <span>{t("forksView.bsaGitAsksGithubGitlabCodebergAnd")}</span>
+        <span>{t("forksView.forgeGitAsksGithubGitlabCodebergAnd")}</span>
         <Button kind="primary" onClick={onSignIn}>
           {t("forksView.signInToGithub")}
         </Button>
@@ -351,7 +351,7 @@ function ForkRow({ fork, compared, synced, most, open, auto, onToggle, onAuto, o
         kind="secondary"
         onClick={onSync}
         aria-label={t("forksView.syncName", { name })}
-        title={byGit ? t("forksView.bsaGitFetchesParentkeyAndPushesIts", { parentKey: parentKey(fork), branch: fork.parent.branch, branch2: fork.branch }) : t("forksView.siteBringsTheNewCommitsIn", { site: fork.site })}
+        title={byGit ? t("forksView.forgeGitFetchesParentkeyAndPushesIts", { parentKey: parentKey(fork), branch: fork.parent.branch, branch2: fork.branch }) : t("forksView.siteBringsTheNewCommitsIn", { site: fork.site })}
       >
         {t("common.sync")}
       </Button>

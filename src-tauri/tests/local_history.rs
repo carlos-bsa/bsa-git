@@ -5,7 +5,7 @@
 mod common;
 
 use common::{TempRepo, read, with_identity};
-use bsa_git_lib::actions::{self, Action};
+use forgegit_lib::actions::{self, Action};
 
 #[test]
 fn keeps_snapshots_of_uncommitted_work_to_restore() {

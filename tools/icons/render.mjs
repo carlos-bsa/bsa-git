@@ -1,7 +1,7 @@
-// Renders the app icons from src-tauri/icons/app-icon.svg and app-icon-dark.svg (drawn by
-// draw.py), with Chromium, whose gradients come out smooth (Tauri's own renderer bands them):
+// Renders the app icons from src-tauri/icons/app-icon.svg and app-icon-dark.svg (a white Inter G
+// over a gold bar on a charcoal tile with a gold rim, SiteMan's style; the same in both), with Chromium:
 //
-//   python3 tools/icons/draw.py && node tools/icons/render.mjs
+//   node tools/icons/render.mjs
 //
 // - icon.icns (macOS) keeps Apple's margins around the tile, like every other Dock icon.
 // - Everything else (icon.ico for Windows, the PNGs for Linux) is the tile edge to edge, so
@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const icons = join(root, "src-tauri", "icons");
 const { chromium } = createRequire(import.meta.url)("playwright");
-const work = mkdtempSync(join(tmpdir(), "bsa-git-icons-"));
+const work = mkdtempSync(join(tmpdir(), "forgegit-icons-"));
 
 const browser = await chromium.launch();
 /** `svg` as a `size` px PNG; `bleed` crops the margins, so the tile fills it. */

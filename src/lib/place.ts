@@ -4,7 +4,7 @@ export interface Place {
   scrollTop: number;
 }
 
-const key = (path: string) => `bsa-git.place.${path}`;
+const key = (path: string) => `forgegit.place.${path}`;
 
 export function loadPlace(path: string): Place | null {
   try {

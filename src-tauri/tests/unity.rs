@@ -5,7 +5,7 @@
 mod common;
 
 use common::{TempRepo, read, run, with_identity};
-use bsa_git_lib::actions::{self, Action, MergeMode};
+use forgegit_lib::actions::{self, Action, MergeMode};
 
 /// A stand-in for Unity's tool: `merge [flags] <base> <theirs> <ours> <result>` writes a
 /// result that says it merged, with both sides' lines.

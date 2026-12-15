@@ -57,13 +57,13 @@ export async function startSession({ browser, browserName, userAgent, axeSource,
   await page.addInitScript((pick) => {
     window.__PREVIEW__ = { pick, pullRequests: [] };
     // No background fetches: the test fetches when it means to.
-    localStorage.setItem("bsa-git.fetch.auto", "false");
+    localStorage.setItem("forgegit.fetch.auto", "false");
     // Not someone new: no welcome tour, no What's new.
-    localStorage.setItem("bsa-git.whatsNew.seen", JSON.stringify("999.0.0"));
+    localStorage.setItem("forgegit.whatsNew.seen", JSON.stringify("999.0.0"));
     // No tour offers in the way (Help → Tours is tested on its own).
-    localStorage.setItem("bsa-git.tours.off", "true");
+    localStorage.setItem("forgegit.tours.off", "true");
     // Nor the offer to write commit messages with AI (its own smoke step shows it).
-    localStorage.setItem("bsa-git.ai.offered", "true");
+    localStorage.setItem("forgegit.ai.offered", "true");
   }, demos.notebook);
   const shots = screenshots ? join(screenshots, name) : null;
   if (shots) mkdirSync(shots, { recursive: true });

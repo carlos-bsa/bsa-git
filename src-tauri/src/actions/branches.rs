@@ -148,7 +148,7 @@ pub(super) fn checkout_remote_branch(
         git.run(&[
             "update-ref",
             "-m",
-            &format!("BSA Git: fast-forward to {name}"),
+            &format!("ForgeGIT: fast-forward to {name}"),
             &format!("refs/heads/{local}"),
             &remote_id.to_string(),
             &local_id.to_string(),

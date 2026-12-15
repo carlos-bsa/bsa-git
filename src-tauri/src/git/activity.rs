@@ -1,4 +1,4 @@
-//! The activity log: every git command BSA Git ran, with what it printed.
+//! The activity log: every git command ForgeGIT ran, with what it printed.
 
 use std::collections::VecDeque;
 use std::sync::atomic::Ordering;
@@ -10,7 +10,7 @@ use ts_rs::TS;
 
 use super::Git;
 
-/// A git command BSA Git ran, for the activity log.
+/// A git command ForgeGIT ran, for the activity log.
 #[derive(Debug, Clone, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct LogEntry {
@@ -25,7 +25,7 @@ pub struct LogEntry {
     pub success: bool,
     /// What git printed, shortened when it's long.
     pub output: String,
-    /// Run by BSA Git on its own, like the fetch every few minutes.
+    /// Run by ForgeGIT on its own, like the fetch every few minutes.
     pub background: bool,
 }
 
@@ -49,7 +49,7 @@ pub fn on_activity(listener: impl Fn(&LogEntry) + Send + Sync + 'static) {
     let _ = LISTENER.set(Box::new(listener));
 }
 
-/// Reading commands, and BSA Git's own backups (see `back_up`), stay out of the log.
+/// Reading commands, and ForgeGIT's own backups (see `back_up`), stay out of the log.
 const UNLOGGED: &[&str] = &[
     "check-attr",
     "rev-parse",

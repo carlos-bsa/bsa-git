@@ -54,7 +54,7 @@ const LIST_WITHOUT_SIGN_IN: Duration = Duration::from_secs(5 * 60);
 const SLOW_DOWN: Duration = Duration::from_secs(5 * 60);
 
 /// Where Bitbucket's API is, and the name its sign-in is kept under. The tests point it at
-/// a stand-in server on this computer with `BSA_GIT_BITBUCKET_API` (only in a debug
+/// a stand-in server on this computer with `FORGEGIT_BITBUCKET_API` (only in a debug
 /// build: the app itself always asks bitbucket.org).
 pub(crate) struct Api {
     /// Like `https://api.bitbucket.org/2.0`.
@@ -67,7 +67,7 @@ pub(crate) struct Api {
 
 pub(crate) fn api() -> Api {
     if cfg!(debug_assertions)
-        && let Ok(address) = std::env::var("BSA_GIT_BITBUCKET_API")
+        && let Ok(address) = std::env::var("FORGEGIT_BITBUCKET_API")
         && let Some(host) = address
             .strip_prefix("http://")
             .or_else(|| address.strip_prefix("https://"))
@@ -201,7 +201,7 @@ fn waiting() -> Option<Error> {
     let minutes = left.as_secs().div_ceil(60).max(1);
     Some(
         format!(
-            "Bitbucket asked BSA Git to slow down (it allows 1,000 requests an hour): it asks again in {minutes} minute{}.",
+            "Bitbucket asked ForgeGIT to slow down (it allows 1,000 requests an hour): it asks again in {minutes} minute{}.",
             if minutes == 1 { "" } else { "s" }
         )
         .into(),
@@ -220,7 +220,7 @@ fn slow_down(response: &reqwest::Response) -> Error {
         .unwrap_or(SLOW_DOWN)
         .clamp(Duration::from_secs(30), Duration::from_secs(3600));
     *QUIET_UNTIL.lock().unwrap_or_else(|e| e.into_inner()) = Some(Instant::now() + wait);
-    waiting().unwrap_or_else(|| "Bitbucket asked BSA Git to slow down.".into())
+    waiting().unwrap_or_else(|| "Bitbucket asked ForgeGIT to slow down.".into())
 }
 
 /// Couldn't reach Bitbucket at all.
@@ -695,7 +695,7 @@ async fn open_pulls(
     }
     if answer.status == reqwest::StatusCode::TOO_MANY_REQUESTS {
         *QUIET_UNTIL.lock().unwrap_or_else(|e| e.into_inner()) = Some(Instant::now() + SLOW_DOWN);
-        return Err(waiting().unwrap_or_else(|| "Bitbucket asked BSA Git to slow down.".into()));
+        return Err(waiting().unwrap_or_else(|| "Bitbucket asked ForgeGIT to slow down.".into()));
     }
     if !answer.status.is_success() {
         // No access (a private repository without a sign-in): no badges.

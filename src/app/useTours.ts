@@ -3,7 +3,7 @@ import { tourById, tourToOffer, type Tour, type TourFacts, type TourId } from ".
 import type { Preferences } from "./usePreferences";
 
 /** Sent to start a tour (from Help → Tours): the event's detail is its id. */
-export const START_TOUR = "bsa-git:start-tour";
+export const START_TOUR = "forgegit:start-tour";
 
 /** Ask the open repository to start a tour. */
 export function startTour(id: TourId) {

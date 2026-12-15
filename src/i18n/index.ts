@@ -26,7 +26,7 @@ export type Value = string | number | boolean | null | undefined;
 export type Params = Record<string, Value>;
 
 /** The setting: a language's code, or "system" for the system's language. */
-export const LANGUAGE_KEY = "bsa-git.language";
+export const LANGUAGE_KEY = "forgegit.language";
 export const SYSTEM = "system";
 export const ENGLISH = "en";
 

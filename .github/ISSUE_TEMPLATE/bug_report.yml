@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting this. For a security problem, please don't open an issue: see [SECURITY.md](https://github.com/carlos-bsa/bsa-git/blob/main/SECURITY.md) for how to report it privately.
+        Thanks for reporting this. For a security problem, please don't open an issue: see [SECURITY.md](https://github.com/carlos-bsa/forge-git/blob/main/SECURITY.md) for how to report it privately.
   - type: textarea
     id: what
     attributes:
@@ -17,7 +17,7 @@ body:
     id: steps
     attributes:
       label: How to make it happen
-      description: The steps, as exactly as you can, starting from opening BSA Git.
+      description: The steps, as exactly as you can, starting from opening ForgeGIT.
       placeholder: |
         1. Open a repository that uses Git LFS
         2. Right-click a branch and choose …
@@ -27,7 +27,7 @@ body:
     attributes:
       label: Diagnostics
       description: |
-        In BSA Git, choose **Help → Copy Diagnostics…**, then paste it here. It has the versions of BSA Git, git and Git LFS, your system, how the open repository is set up, and the last git commands that failed. Passwords and tokens are left out, but it does include the repository's folder and remote addresses: read it first, and change anything you'd rather not share.
+        In ForgeGIT, choose **Help → Copy Diagnostics…**, then paste it here. It has the versions of ForgeGIT, git and Git LFS, your system, how the open repository is set up, and the last git commands that failed. Passwords and tokens are left out, but it does include the repository's folder and remote addresses: read it first, and change anything you'd rather not share.
 
         If the window went blank or showed an error, the Diagnostics window also has **Show Problem Reports**: attach the crash reports in its `crashes` folder, if there are any.
       render: text

@@ -82,7 +82,7 @@ export function SshKeys() {
     sshKeys()
       .then((found) => {
         setKeys(found);
-        if (found.some((key) => key.name === name)) setName("id_ed25519_bsa_git");
+        if (found.some((key) => key.name === name)) setName("id_ed25519_forgegit");
       })
       .catch((e) => setError(String(e)));
   useEffect(() => {

@@ -124,7 +124,7 @@ export function useUpdates(auto: boolean, beta = false): Updates {
     setWaiting(true);
     setError(null);
     try {
-      // Resolves only if the wait was stopped: otherwise BSA Git restarts.
+      // Resolves only if the wait was stopped: otherwise ForgeGIT restarts.
       await restartToUpdate();
     } catch (e) {
       setError({ step: "install", message: message(e) });
@@ -148,7 +148,7 @@ export function useUpdates(auto: boolean, beta = false): Updates {
     };
   }, [auto, check]);
 
-  // Turning betas on or off looks again straight away (not when BSA Git starts).
+  // Turning betas on or off looks again straight away (not when ForgeGIT starts).
   const betaBefore = useRef(beta);
   useEffect(() => {
     if (betaBefore.current === beta) return;

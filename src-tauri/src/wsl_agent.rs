@@ -1,4 +1,4 @@
-//! The agent inside WSL (agent/ at the top of the repository): BSA Git's helper for
+//! The agent inside WSL (agent/ at the top of the repository): ForgeGIT's helper for
 //! repositories opened from Windows as `\\wsl.localhost\<distro>\…`.
 //!
 //! Windows gets no change notifications through \\wsl.localhost, so the app's own watcher
@@ -7,9 +7,9 @@
 //! per distribution with `wsl.exe --exec`, and spoken to over its stdin and stdout, one JSON
 //! line at a time (agent/src/protocol.rs). It stops when the app does, as its stdin closes.
 //!
-//! The agent ships with the app (a resource, `bsa-git-agent`) and is copied into the
-//! distribution (`~/.local/share/bsa-git/bsa-git-agent`) when it's missing or different.
-//! For development, `BSA_GIT_AGENT` can name an agent inside the distribution to use as is.
+//! The agent ships with the app (a resource, `forgegit-agent`) and is copied into the
+//! distribution (`~/.local/share/forgegit/forgegit-agent`) when it's missing or different.
+//! For development, `FORGEGIT_AGENT` can name an agent inside the distribution to use as is.
 
 use std::collections::HashMap;
 use std::io::{BufRead, BufReader, Write};
@@ -73,7 +73,7 @@ impl Agent {
     /// Send `request` (an object with "op") and wait up to `timeout` for its answer.
     fn request(&self, mut request: Value, timeout: Duration) -> Reply {
         if !self.alive.load(Ordering::SeqCst) {
-            return Err(format!("BSA Git's helper in {} stopped.", self.distro));
+            return Err(format!("ForgeGIT's helper in {} stopped.", self.distro));
         }
         let id = self.next.fetch_add(1, Ordering::SeqCst);
         request["id"] = json!(id);
@@ -92,10 +92,10 @@ impl Agent {
             stdin
                 .write_all(line.as_bytes())
                 .and_then(|()| stdin.flush())
-                .map_err(|e| format!("Can't reach BSA Git's helper in {}: {e}", self.distro))?;
+                .map_err(|e| format!("Can't reach ForgeGIT's helper in {}: {e}", self.distro))?;
         }
         let reply = receive.recv_timeout(timeout).map_err(|_| {
-            format!("BSA Git's helper in {} didn't answer in time.", self.distro)
+            format!("ForgeGIT's helper in {} didn't answer in time.", self.distro)
         });
         if let Ok(mut pending) = self.pending.lock() {
             pending.remove(&id);
@@ -125,7 +125,7 @@ impl Agent {
                 Err(message
                     .get("error")
                     .and_then(Value::as_str)
-                    .unwrap_or("BSA Git's WSL helper failed.")
+                    .unwrap_or("ForgeGIT's WSL helper failed.")
                     .to_owned())
             };
             if let Some(waiting) = self.pending.lock().ok().and_then(|mut p| p.remove(&id)) {
@@ -156,7 +156,7 @@ impl Agent {
         self.alive.store(false, Ordering::SeqCst);
         if let Ok(mut pending) = self.pending.lock() {
             for (_, waiting) in pending.drain() {
-                let _ = waiting.send(Err(format!("BSA Git's helper in {} stopped.", self.distro)));
+                let _ = waiting.send(Err(format!("ForgeGIT's helper in {} stopped.", self.distro)));
             }
         }
         // Whatever it watched shows its changes once more, then on focus.
@@ -174,6 +174,20 @@ impl Agent {
     }
 }
 
+/// wsl.exe, without a console window: it's a console program, so Windows would otherwise
+/// open one for it, which stays open (and blank) as long as the agent runs.
+fn wsl() -> std::process::Command {
+    #[allow(unused_mut)]
+    let mut command = crate::host::program("wsl.exe");
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        command.creation_flags(CREATE_NO_WINDOW);
+    }
+    command
+}
+
 /// The agent in `distro`, started (and installed) if it isn't running.
 pub(crate) fn agent(distro: &str) -> Result<Arc<Agent>, String> {
     let key = distro.to_ascii_lowercase();
@@ -187,22 +201,22 @@ pub(crate) fn agent(distro: &str) -> Result<Arc<Agent>, String> {
 }
 
 fn start(distro: &str) -> Result<Arc<Agent>, String> {
-    let program = match std::env::var("BSA_GIT_AGENT") {
+    let program = match std::env::var("FORGEGIT_AGENT") {
         Ok(path) if !path.is_empty() => path,
         _ => install(distro)?,
     };
-    let mut child = crate::host::program("wsl.exe")
+    let mut child = wsl()
         .args(["--distribution", distro, "--exec", &program, "serve"])
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .map_err(|e| format!("Can't start BSA Git's helper in {distro}: {e}"))?;
+        .map_err(|e| format!("Can't start ForgeGIT's helper in {distro}: {e}"))?;
     let (Some(stdin), Some(stdout), Some(stderr)) =
         (child.stdin.take(), child.stdout.take(), child.stderr.take())
     else {
         let _ = child.kill();
-        return Err(format!("Can't talk to BSA Git's helper in {distro}."));
+        return Err(format!("Can't talk to ForgeGIT's helper in {distro}."));
     };
     let agent = Arc::new(Agent {
         distro: distro.to_owned(),
@@ -237,7 +251,7 @@ fn start(distro: &str) -> Result<Arc<Agent>, String> {
     let protocol = hello.get("protocol").and_then(Value::as_u64).unwrap_or(0);
     if protocol != PROTOCOL {
         return Err(format!(
-            "BSA Git's helper in {distro} speaks protocol {protocol}, this app {PROTOCOL}: restart BSA Git to update it."
+            "ForgeGIT's helper in {distro} speaks protocol {protocol}, this app {PROTOCOL}: restart ForgeGIT to update it."
         ));
     }
     Ok(agent)
@@ -249,16 +263,16 @@ fn install(distro: &str) -> Result<String, String> {
     let bundled = BUNDLED
         .get()
         .filter(|path| path.is_file())
-        .ok_or_else(|| "BSA Git's WSL helper isn't installed with the app.".to_owned())?;
+        .ok_or_else(|| "ForgeGIT's WSL helper isn't installed with the app.".to_owned())?;
     let source = linux_path_of(distro, bundled)?;
-    let output = crate::host::program("wsl.exe")
+    let output = wsl()
         .args(["--distribution", distro, "--exec", "sh", "-c", INSTALL, "sh", &source])
         .stdin(Stdio::null())
         .output()
-        .map_err(|e| format!("Can't install BSA Git's helper in {distro}: {e}"))?;
+        .map_err(|e| format!("Can't install ForgeGIT's helper in {distro}: {e}"))?;
     if !output.status.success() {
         return Err(format!(
-            "Can't install BSA Git's helper in {distro}: {}",
+            "Can't install ForgeGIT's helper in {distro}: {}",
             String::from_utf8_lossy(&output.stderr).trim()
         ));
     }
@@ -266,15 +280,15 @@ fn install(distro: &str) -> Result<String, String> {
     if path.starts_with('/') {
         Ok(path)
     } else {
-        Err(format!("Can't install BSA Git's helper in {distro}."))
+        Err(format!("Can't install ForgeGIT's helper in {distro}."))
     }
 }
 
 /// Copies $1 (the app's agent, through /mnt/c) to the distribution unless it's the same,
 /// and prints where it is. Run with no shell between it and wsl.exe, so `$` stays as it is.
 const INSTALL: &str = r#"set -e
-dest="${XDG_DATA_HOME:-$HOME/.local/share}/bsa-git"
-bin="$dest/bsa-git-agent"
+dest="${XDG_DATA_HOME:-$HOME/.local/share}/forgegit"
+bin="$dest/forgegit-agent"
 if ! cmp -s "$1" "$bin" 2>/dev/null; then
   mkdir -p "$dest"
   cp "$1" "$bin.new"

@@ -1,6 +1,6 @@
 # Development
 
-BSA Git is a [Tauri 2](https://tauri.app) app: a Rust backend reads the repository and runs git, and a React + TypeScript frontend draws it.
+ForgeGIT is a [Tauri 2](https://tauri.app) app: a Rust backend reads the repository and runs git, and a React + TypeScript frontend draws it.
 
 - [Prerequisites](#prerequisites)
 - [Run it](#run-it)
@@ -67,11 +67,11 @@ npm run tauri build
 
 The installers end up in `src-tauri/target/release/bundle/`.
 
-On Windows, the release build also wraps the NSIS installers in BSA Git's own setup (`src-tauri/setup/`): a small window in the app's style, with the terms of use (`TERMS.txt`), just for you or for everyone, and the folder, that runs the right installer silently. The automatic updates run it too. It carries two installers, named when it's built: `BSA_GIT_INSTALLER` (just for you) and `BSA_GIT_INSTALLER_ALL` (for everyone, `installMode: "perMachine"`). Built without them, it's the uninstall window: the release build installs it with the app as `bsa-git-uninstall.exe`, and `src-tauri/windows/hooks.nsh` points the uninstall entry to it (it runs `uninstall.exe` silently; `QuietUninstallString` stays `uninstall.exe /S`). To work on its window, build the page and run it (it opens, but has nothing to install without them):
+On Windows, the release build also wraps the NSIS installers in ForgeGIT's own setup (`src-tauri/setup/`): a small window in the app's style, with the terms of use (`TERMS.txt`), just for you or for everyone, and the folder, that runs the right installer silently. The automatic updates run it too. It carries two installers, named when it's built: `FORGEGIT_INSTALLER` (just for you) and `FORGEGIT_INSTALLER_ALL` (for everyone, `installMode: "perMachine"`). Built without them, it's the uninstall window: the release build installs it with the app as `forgegit-uninstall.exe`, and `src-tauri/windows/hooks.nsh` points the uninstall entry to it (it runs `uninstall.exe` silently; `QuietUninstallString` stays `uninstall.exe /S`). To work on its window, build the page and run it (it opens, but has nothing to install without them):
 
 ```bash
 npm run setup:build
-cargo run --manifest-path src-tauri/Cargo.toml -p bsa-git-setup
+cargo run --manifest-path src-tauri/Cargo.toml -p forgegit-setup
 ```
 
 ## Test
@@ -88,13 +88,13 @@ The tests for Codeberg and other Forgejo servers (`src-tauri/tests/forgejo.rs`) 
 cargo test --manifest-path src-tauri/Cargo.toml --test forgejo -- --ignored codeberg_
 ```
 
-The `server_` ones sign in to a Forgejo server and write to it: they open, review and merge pull requests, post checks and open issues. `.github/scripts/forgejo.sh` runs one in Docker, on Linux, with a certificate from a test authority it adds to the system's certificates, and its name in `/etc/hosts` (so it's meant for a throwaway computer, as the checks run it), and prints its address and two people's access tokens as `BSA_GIT_FORGEJO_HOST`, `BSA_GIT_FORGEJO_TOKEN` and `BSA_GIT_FORGEJO_REVIEWER_TOKEN` to export. Git keeps the tests' sign-ins in a file of their own, never in your credential helper. Then:
+The `server_` ones sign in to a Forgejo server and write to it: they open, review and merge pull requests, post checks and open issues. `.github/scripts/forgejo.sh` runs one in Docker, on Linux, with a certificate from a test authority it adds to the system's certificates, and its name in `/etc/hosts` (so it's meant for a throwaway computer, as the checks run it), and prints its address and two people's access tokens as `FORGEGIT_FORGEJO_HOST`, `FORGEGIT_FORGEJO_TOKEN` and `FORGEGIT_FORGEJO_REVIEWER_TOKEN` to export. Git keeps the tests' sign-ins in a file of their own, never in your credential helper. Then:
 
 ```bash
 cargo test --manifest-path src-tauri/Cargo.toml --test forgejo -- --ignored server_
 ```
 
-Bitbucket Cloud has no server to run, so `src-tauri/tests/bitbucket.rs` runs a stand-in for its API that answers with replies recorded from Bitbucket (in `src-tauri/tests/bitbucket/`, with the names changed) and checks what the app sent it, from signing in to merging, and its tasks, drafts, reviewers, forks and a failed pipeline (its graph, its step's log and running it again), and the same pipeline stopped instead. A debug build talks to it through `BSA_GIT_BITBUCKET_API`, which a release build ignores. It's part of a plain `cargo test`. The tests against bitbucket.org itself are in `src-tauri/tests/bitbucket_live.rs`: the `bitbucket_` ones read public repositories without signing in (pull requests, a pipeline's steps, a fork compared with git), and the `account_` one signs in to an account and writes to one of its repositories (a branch, a pull request, comments, a task, a draft and a merge). With Pipelines turned on in that repository, it also pushes a `bitbucket-pipelines.yml` whose step fails on purpose, on its `bsa-git-test/` branches only, waits for it, reads why it failed and runs it again, stopping that second run at once to save the workspace's build minutes (50 a month on Bitbucket's free plan); that needs the token's `write:pipeline:bitbucket` scope. When Bitbucket pauses the pipeline, as it does once the build minutes are used up, the test says so and leaves that part. It needs the account's email, an API token with the scopes the sign-in dialog lists, and the repository, as `BITBUCKET_TEST_EMAIL`, `BITBUCKET_TEST_TOKEN` and `BITBUCKET_TEST_REPO` (like `northwind/sandbox`), and does nothing without them. The checks run them after each merge into `develop`, with the repository's secrets of those names (and its variable, for the repository).
+Bitbucket Cloud has no server to run, so `src-tauri/tests/bitbucket.rs` runs a stand-in for its API that answers with replies recorded from Bitbucket (in `src-tauri/tests/bitbucket/`, with the names changed) and checks what the app sent it, from signing in to merging, and its tasks, drafts, reviewers, forks and a failed pipeline (its graph, its step's log and running it again), and the same pipeline stopped instead. A debug build talks to it through `FORGEGIT_BITBUCKET_API`, which a release build ignores. It's part of a plain `cargo test`. The tests against bitbucket.org itself are in `src-tauri/tests/bitbucket_live.rs`: the `bitbucket_` ones read public repositories without signing in (pull requests, a pipeline's steps, a fork compared with git), and the `account_` one signs in to an account and writes to one of its repositories (a branch, a pull request, comments, a task, a draft and a merge). With Pipelines turned on in that repository, it also pushes a `bitbucket-pipelines.yml` whose step fails on purpose, on its `forgegit-test/` branches only, waits for it, reads why it failed and runs it again, stopping that second run at once to save the workspace's build minutes (50 a month on Bitbucket's free plan); that needs the token's `write:pipeline:bitbucket` scope. When Bitbucket pauses the pipeline, as it does once the build minutes are used up, the test says so and leaves that part. It needs the account's email, an API token with the scopes the sign-in dialog lists, and the repository, as `BITBUCKET_TEST_EMAIL`, `BITBUCKET_TEST_TOKEN` and `BITBUCKET_TEST_REPO` (like `northwind/sandbox`), and does nothing without them. The checks run them after each merge into `develop`, with the repository's secrets of those names (and its variable, for the repository).
 
 ```bash
 cargo test --manifest-path src-tauri/Cargo.toml --test bitbucket_live -- --ignored
@@ -162,10 +162,10 @@ Every pull request into `develop` or `main` runs the **Checks** workflow (`.gith
 The **Build** workflow (`.github/workflows/build.yml`) makes the installers:
 
 - **macOS:** `.dmg` with a universal app (Apple Silicon and Intel)
-- **Windows:** `-setup.exe`, BSA Git's own setup, which the automatic updates run too: `_x64-setup.exe`, and `_arm64-setup.exe` for Windows on ARM, built on an ARM runner (`windows-11-arm`)
-- **Linux:** `.AppImage` (`_amd64`, and `_aarch64` for ARM, built on Ubuntu 22.04's ARM runner), built on Ubuntu 22.04 (an AppImage runs where the C library is as new as the one it was built with, or newer), which the automatic updates replace. A copy of BSA Git built from source isn't offered updates (`src-tauri/src/updates.rs`).
+- **Windows:** `-setup.exe`, ForgeGIT's own setup, which the automatic updates run too: `_x64-setup.exe`, and `_arm64-setup.exe` for Windows on ARM, built on an ARM runner (`windows-11-arm`)
+- **Linux:** `.AppImage` (`_amd64`, and `_aarch64` for ARM, built on Ubuntu 22.04's ARM runner), built on Ubuntu 22.04 (an AppImage runs where the C library is as new as the one it was built with, or newer), which the automatic updates replace. A copy of ForgeGIT built from source isn't offered updates (`src-tauri/src/updates.rs`).
 
-Every merge into `develop` (but one of only documentation or the website) is a **beta**: the installers are signed for updates and published as a GitHub pre-release, like `v0.3.0-beta.4`, with what was merged since the beta before. GitHub's latest release skips pre-releases, so only the copies of BSA Git that get betas are offered it (**About BSA Git → Get beta versions**): they read `beta/latest.json` from the `updates` branch, the beta channel, which each new beta and each new release points at itself if it's newer than what it offered (`.github/scripts/beta-channel.sh`). It's a file on a branch, not a release's, because it changes, and a published release's files can't once releases are immutable (copies of 0.17.0 and earlier read the release tagged `beta`, kept in step while GitHub lets it change). Betas, like releases, are made as drafts with all their files, then published. The newest five betas are kept. Each installer of a beta or a release is attested as it's built (`actions/attest`): a signed record that the Build workflow made it from that commit, which `gh attestation verify <file> -R carlos-bsa/bsa-git` checks. To try a branch before it's merged, start a build by hand: **Actions → Build → Run workflow**, and choose the branch, then download the installers from the run's **Artifacts**. These aren't signed for updates, so they install by hand but aren't offered as an update.
+Every merge into `develop` (but one of only documentation or the website) is a **beta**: the installers are signed for updates and published as a GitHub pre-release, like `v0.3.0-beta.4`, with what was merged since the beta before. GitHub's latest release skips pre-releases, so only the copies of ForgeGIT that get betas are offered it (**About ForgeGIT → Get beta versions**): they read `beta/latest.json` from the `updates` branch, the beta channel, which each new beta and each new release points at itself if it's newer than what it offered (`.github/scripts/beta-channel.sh`). It's a file on a branch, not a release's, because it changes, and a published release's files can't once releases are immutable (copies of 0.17.0 and earlier read the release tagged `beta`, kept in step while GitHub lets it change). Betas, like releases, are made as drafts with all their files, then published. The newest five betas are kept. Each installer of a beta or a release is attested as it's built (`actions/attest`): a signed record that the Build workflow made it from that commit, which `gh attestation verify <file> -R carlos-bsa/forge-git` checks. To try a branch before it's merged, start a build by hand: **Actions → Build → Run workflow**, and choose the branch, then download the installers from the run's **Artifacts**. These aren't signed for updates, so they install by hand but aren't offered as an update.
 
 Nobody sets the version by hand: it's worked out from the pull requests merged into `develop` since the last release (`.github/scripts/next-version.mjs`). Each pull request into `develop` gets one label for its kind of change, and the **Labels** check asks for it:
 
@@ -194,23 +194,23 @@ A merge into `main` makes a release. To make one:
    - The maintainer's items need real computers: the latest beta on Windows and on macOS, at the display scales they use.
    - Tick a box only once it's done, with a line under it saying how when that isn't obvious.
 3. Merge it with **Create a merge commit**. The merge starts the Build workflow on `main`, which signs the installers with the key in the protected `release` environment (if the environment asks for approval, open the run, choose **Review deployments**, tick **release** and approve).
-4. When it finishes, the release is published on its own: it's made as a draft with the installers attached, given its `latest.json`, then published, so nobody is offered it before it can be installed. From then on, BSA Git offers the update to everyone running an older version, and to the copies that get betas. Publishing tags the release, and the next version counts from there. Betas count from it as soon as it's merged: a pull request merged into `develop` while the release is being built gets a beta of the version after it. A feature merged then, after 0.3.0, is `0.4.0-beta.1`, not `0.3.0-beta.5`, which copies on 0.3.0 would never be offered.
-5. The last step of the build checks what was published, the way BSA Git sees it (`.github/scripts/check-release.sh`): the release is the latest one, its `latest.json` is this version's and every platform's file downloads, the update window's notes have no pictures, and the pictures on the release page load. If it fails, the release is out but something in it needs fixing; the run's errors say what.
+4. When it finishes, the release is published on its own: it's made as a draft with the installers attached, given its `latest.json`, then published, so nobody is offered it before it can be installed. From then on, ForgeGIT offers the update to everyone running an older version, and to the copies that get betas. Publishing tags the release, and the next version counts from there. Betas count from it as soon as it's merged: a pull request merged into `develop` while the release is being built gets a beta of the version after it. A feature merged then, after 0.3.0, is `0.4.0-beta.1`, not `0.3.0-beta.5`, which copies on 0.3.0 would never be offered.
+5. The last step of the build checks what was published, the way ForgeGIT sees it (`.github/scripts/check-release.sh`): the release is the latest one, its `latest.json` is this version's and every platform's file downloads, the update window's notes have no pictures, and the pictures on the release page load. If it fails, the release is out but something in it needs fixing; the run's errors say what.
 
 If a release build fails, nothing is published: **Re-run failed jobs** on its run, or start **Build** by hand on `main`. A draft of the same version is replaced, and a version that's already been published is never built again.
 
-BSA Git finds new versions by reading `latest.json` from the latest release (`plugins.updater.endpoints` in `src-tauri/tauri.conf.json`), or, for betas, from the beta channel first (`src-tauri/src/updates.rs`), and installs them only if they're signed with the key whose public half is `plugins.updater.pubkey` there. A fork that publishes its own releases needs to change all three.
+ForgeGIT finds new versions by reading `latest.json` from the latest release (`plugins.updater.endpoints` in `src-tauri/tauri.conf.json`), or, for betas, from the beta channel first (`src-tauri/src/updates.rs`), and installs them only if they're signed with the key whose public half is `plugins.updater.pubkey` there. A fork that publishes its own releases needs to change all three.
 
 The private key lives in the `release` environment's secrets (which `main` and `develop` can use: betas are signed too), as `TAURI_SIGNING_PRIVATE_KEY` (and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, if it has a password). Without them, builds still work, but they can't be installed as updates. To make a new key pair:
 
 ```bash
-npm run tauri signer generate -- -w ~/.tauri/bsa-git.key
+npm run tauri signer generate -- -w ~/.tauri/forgegit.key
 ```
 
 Then save the private key in the environment:
 
 ```bash
-gh secret set TAURI_SIGNING_PRIVATE_KEY --env release < ~/.tauri/bsa-git.key
+gh secret set TAURI_SIGNING_PRIVATE_KEY --env release < ~/.tauri/forgegit.key
 ```
 
 and put the public key in `tauri.conf.json`. Apps signed with the old key can't install updates signed with a new one, so they need to be reinstalled by hand once.
@@ -219,11 +219,11 @@ and put the public key in `tauri.conf.json`. Apps signed with the old key can't 
 
 The Windows files are code-signed by [SignPath](https://signpath.io), with SignPath Foundation's certificate for open-source projects (the policy is on the website, `site/code-signing.html`). The Build workflow sends them to SignPath from each Windows job, a layer at a time, as each is put inside the next:
 
-1. the program (`bsa-git.exe`) and the uninstall window (`bsa-git-uninstall.exe`);
+1. the program (`forgegit.exe`) and the uninstall window (`forgegit-uninstall.exe`);
 2. the two installers made around them (just for you, and for everyone on the PC);
 3. the setup that carries the installers, which is what people download. It's signed for updates after this, so the update signature covers SignPath's.
 
-What SignPath may sign is the project's artifact configuration, kept in `.github/signpath/artifact-configuration.xml`: only those files, named so, with BSA Git's name and the build's version in them. It's pasted into the SignPath project (Artifact Configurations → the default one → Edit). Change both together: SignPath refuses a request that doesn't match.
+What SignPath may sign is the project's artifact configuration, kept in `.github/signpath/artifact-configuration.xml`: only those files, named so, with ForgeGIT's name and the build's version in them. It's pasted into the SignPath project (Artifact Configurations → the default one → Edit). Change both together: SignPath refuses a request that doesn't match.
 
 The token SignPath's CI user signs in with is the `SIGNPATH_API_TOKEN` repository secret.
 
@@ -286,13 +286,9 @@ The Website workflow (`.github/workflows/website.yml`) publishes it on GitHub Pa
 | `src/styles/` | The styles, an area per file, applied in the order `src/styles.css` lists them. `theme.css` holds the colours and themes, and the scales for text (`--type-xs` to `--type-4xl`), corners (`--radius-xs` to `--radius-pill`) and space (`--space-2` to `--space-96`): sizes, corners, padding, margins and gaps use those steps, never their own pixels, which a test checks (`src/lib/styles.test.ts`). An offset that lines something up with something else can stay in pixels, with its reason in a comment beside it. Colours come from `theme.css` too; one that's the same in every theme on purpose has its reason beside it, which the same test checks. Keyboard focus shows the same ring everywhere (`--focus-ring`), which `src/lib/focus.test.ts` checks. Words on controls are trimmed to their capitals (`.button-label`, which `Button` and `labelled()` in `ui/Button.tsx` add), so they sit in the middle; the smoke test checks every control on its screens, at 100% to 200% (`tools/preview/aligned.mjs`). Browsers draw letters on whole screen pixels, so the words' box is their capitals' height in whole pixels (`--cap-pixels`), and a control with words at `--type-sm` or `--type-base` is an odd number of pixels tall, at `--type-xs` an even number; the smoke test and the desktop tests on Windows check that in a screenshot at 100% (`tools/e2e/centred.mjs`) |
 | `tools/preview/` | The browser preview, demo repositories and the smoke test |
 | `tools/e2e/` | End-to-end tests of the desktop app, through tauri-driver and WebDriver |
-| `tools/icons/` | Draws the app icon, light and dark, and renders it at every size |
+| `tools/icons/` | Renders the app icon, light and dark, at every size |
 
-The app icon comes in a light and a dark version, and the app shows the one that matches its theme while it runs (in the Dock on macOS, on the taskbar elsewhere); the installed app carries the light one. Both are drawn by `tools/icons/draw.py` (into `src-tauri/icons/app-icon.svg` and `app-icon-dark.svg`), then rendered at every size with Chromium, whose gradients come out smooth. The macOS icon keeps Apple's margins around the tile; the Windows and Linux ones fill their square, so they're as big as they can be in a taskbar:
-
-```bash
-python3 tools/icons/draw.py
-```
+The app icon comes in a light and a dark version, and the app shows the one that matches its theme while it runs (in the Dock on macOS, on the taskbar elsewhere); the installed app carries the light one. Both are the same: a white Inter G over a gold bar on a charcoal tile with a gold rim, in the style of SiteMan's icon, in `src-tauri/icons/app-icon.svg` and `app-icon-dark.svg` (edited by hand), rendered at every size with Chromium. The same G is drawn in code by `Logo` (`src/components/Icons.tsx`) and the setup window (`src-tauri/setup/ui/setup.ts`). The macOS icon keeps Apple's margins around the tile; the Windows and Linux ones fill their square, so they're as big as they can be in a taskbar:
 
 ```bash
 node tools/icons/render.mjs

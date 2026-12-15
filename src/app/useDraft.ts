@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { EMPTY_DRAFT, type CommitDraft } from "../components/WorktreeDetails";
 
 /** Where the drafts are kept, so a restart (for an update, say) doesn't lose one. */
-const KEY = "bsa-git.commitDrafts";
+const KEY = "forgegit.commitDrafts";
 
 const isEmpty = (draft: CommitDraft) => !draft.summary.trim() && !draft.description.trim() && !draft.amend;
 
@@ -21,7 +21,7 @@ function save(drafts: Map<string, CommitDraft>) {
     if (kept.length === 0) localStorage.removeItem(KEY);
     else localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(kept)));
   } catch {
-    // Not kept, then: it's still there until BSA Git closes.
+    // Not kept, then: it's still there until ForgeGIT closes.
   }
 }
 

@@ -84,7 +84,7 @@ export function BisectDialog({ good, bad, between, onCancel, onStart }: Props) {
         </dd>
       </dl>
       <p className="dialog-note-line">
-        {tx("bisectDialog.bsaGitChecksOutTheCommitHalfway", { count: tests, bold: <strong>{t("bisectDialog.good")}</strong>, bold2: <strong>{t("bisectDialog.bad")}</strong>, number: count, bold3: <strong>{t("bisectDialog.stop")}</strong> })}
+        {tx("bisectDialog.forgeGitChecksOutTheCommitHalfway", { count: tests, bold: <strong>{t("bisectDialog.good")}</strong>, bold2: <strong>{t("bisectDialog.bad")}</strong>, number: count, bold3: <strong>{t("bisectDialog.stop")}</strong> })}
       </p>
     </Dialog>
   );

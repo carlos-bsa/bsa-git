@@ -3,10 +3,10 @@
 mod common;
 
 use common::{TempRepo, failure, outcome, remote_turn, run, with_identity};
-use bsa_git_lib::actions::{Action, CloneOptions};
-use bsa_git_lib::error::ErrorKind;
-use bsa_git_lib::github::Forge;
-use bsa_git_lib::{actions, git, repo, settings_repo};
+use forgegit_lib::actions::{Action, CloneOptions};
+use forgegit_lib::error::ErrorKind;
+use forgegit_lib::github::Forge;
+use forgegit_lib::{actions, git, repo, settings_repo};
 
 #[test]
 fn pushes_fetches_and_pulls() {
@@ -143,7 +143,7 @@ fn fetches_a_pull_requests_own_commits_from_a_fork() {
         bob.git(&[
             "for-each-ref",
             "--format=%(objectname)",
-            "refs/bsa-git/requests/",
+            "refs/forgegit/requests/",
         ])
         .lines()
         .map(str::to_owned)
@@ -305,7 +305,7 @@ fn keeps_settings_in_a_repository() {
         settings_repo::import(remote.url())
             .unwrap_err()
             .to_string()
-            .contains("no BSA Git settings yet")
+            .contains("no ForgeGIT settings yet")
     );
     assert_eq!(
         settings_repo::export(remote.url(), "{\"zoom\": 1}", &identity).unwrap(),
@@ -765,7 +765,7 @@ fn cancels_a_slow_fetch() {
     assert!(git::cancel(Some(&repo)), "a fetch was running");
     let result = fetch.join().unwrap();
     assert!(
-        matches!(result, Err(bsa_git_lib::error::Error::Cancelled)),
+        matches!(result, Err(forgegit_lib::error::Error::Cancelled)),
         "{result:?}"
     );
     assert!(
@@ -1000,7 +1000,7 @@ fn sums_up_who_committed_where_lately() {
     bob.git(&["push", "-q", "origin", "old"]);
 
     alice.git(&["fetch", "-q", "origin"]);
-    let team = bsa_git_lib::actions::team_activity(alice.path(), 30).unwrap();
+    let team = forgegit_lib::actions::team_activity(alice.path(), 30).unwrap();
     assert_eq!(team.main, "origin/main");
     assert_eq!(team.main_commits, 1);
     let names: Vec<&str> = team.branches.iter().map(|b| b.name.as_str()).collect();
@@ -1027,13 +1027,13 @@ fn sums_up_who_committed_where_lately() {
     assert!(team.previous.is_empty());
 
     // What changed: three .txt files, each once.
-    let work = bsa_git_lib::actions::team_work(alice.path(), 30).unwrap();
+    let work = forgegit_lib::actions::team_work(alice.path(), 30).unwrap();
     assert_eq!(work.commits.len(), 3);
     assert_eq!(work.kinds.len(), 1);
     assert_eq!(work.kinds[0].files, 3);
     assert_eq!(work.kinds[0].work, 3.0);
     // Two people, three commits (the old branch's is long ago).
-    let pulse = bsa_git_lib::actions::team_pulse(alice.path(), 30).unwrap();
+    let pulse = forgegit_lib::actions::team_pulse(alice.path(), 30).unwrap();
     assert_eq!((pulse.people, pulse.commits), (team.people.len(), 3));
     assert_eq!(work.hotspots.len(), 3);
     assert!(
@@ -1062,7 +1062,7 @@ fn counts_ahead_and_behind_over_the_whole_history() {
     alice.git(&["fetch", "-q", "origin"]);
 
     // Only two commits loaded: git still counts all five.
-    let snapshot = bsa_git_lib::repo::load(alice.path(), 2, false).unwrap();
+    let snapshot = forgegit_lib::repo::load(alice.path(), 2, false).unwrap();
     let main = snapshot
         .commits
         .iter()
@@ -1100,7 +1100,7 @@ fn counts_a_merged_branch_once() {
     bob.git(&["push", "-q", "origin", "main"]);
     alice.git(&["fetch", "-q", "origin"]);
 
-    let snapshot = bsa_git_lib::repo::load(alice.path(), 50, false).unwrap();
+    let snapshot = forgegit_lib::repo::load(alice.path(), 50, false).unwrap();
     let main = snapshot
         .commits
         .iter()
@@ -1114,7 +1114,7 @@ fn counts_a_merged_branch_once() {
         (Some(0), Some(2))
     );
     // The start screen counts the same way.
-    let summary = bsa_git_lib::repo::summary(alice.path());
+    let summary = forgegit_lib::repo::summary(alice.path());
     assert_eq!((summary.ahead, summary.behind), (0, 1));
     // Fetched just now: the workspaces' overview says when.
     let now = std::time::SystemTime::now()
@@ -1275,7 +1275,7 @@ fn adds_renames_repoints_and_removes_remotes() {
 #[test]
 fn keeps_what_a_push_hook_reports() {
     use std::os::unix::fs::PermissionsExt;
-    use bsa_git_lib::error::Stopped;
+    use forgegit_lib::error::Stopped;
     let _turn = remote_turn();
     let remote = TempRepo::bare("hooked.git");
     let mut repo = TempRepo::new("hooked");

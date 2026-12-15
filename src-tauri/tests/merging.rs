@@ -3,9 +3,9 @@
 mod common;
 
 use common::{TempRepo, files, head, outcome, parents, read, run, stash_count, with_identity};
-use bsa_git_lib::actions::{Action, MergeMode, Side};
-use bsa_git_lib::repo::{FileStatus, OperationKind};
-use bsa_git_lib::{actions, repo};
+use forgegit_lib::actions::{Action, MergeMode, Side};
+use forgegit_lib::repo::{FileStatus, OperationKind};
+use forgegit_lib::{actions, repo};
 
 #[test]
 fn merges_branches() {
@@ -402,7 +402,7 @@ fn rewrites_history_interactively() {
     assert!(!repo.path().join("f.txt").exists(), "dropped");
     assert_eq!(repo.git(&["status", "--porcelain"]), "");
     assert!(
-        !repo.path().join(".git/bsa-git-rebase").exists(),
+        !repo.path().join(".git/forgegit-rebase").exists(),
         "cleaned up"
     );
 
@@ -1199,7 +1199,7 @@ fn bisects_to_the_first_bad_commit() {
 
 #[test]
 fn checks_a_merge_without_merging() {
-    use bsa_git_lib::actions::MergeOutcome;
+    use forgegit_lib::actions::MergeOutcome;
     let mut repo = TempRepo::new("merge-check");
     with_identity(&repo);
     repo.commit("a.txt", "base");
@@ -1239,7 +1239,7 @@ fn checks_a_merge_without_merging() {
 
 #[test]
 fn shows_what_a_rebase_changed() {
-    use bsa_git_lib::actions::PairStatus;
+    use forgegit_lib::actions::PairStatus;
     let mut repo = TempRepo::new("range-diff");
     with_identity(&repo);
     repo.commit("a.txt", "base");
@@ -1351,7 +1351,7 @@ fn splits_a_commit_in_two() {
 
 #[test]
 fn moves_stacked_branches_along_and_restacks() {
-    use bsa_git_lib::actions::{RebaseStep, StepAction};
+    use forgegit_lib::actions::{RebaseStep, StepAction};
     let mut repo = TempRepo::new("stacks");
     with_identity(&repo);
     repo.commit("a.txt", "base");

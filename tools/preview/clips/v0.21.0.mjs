@@ -110,7 +110,7 @@ const sidebarPolish = (notebook) =>
  * and tall enough for a commit's whole menu. (A recording is 1200 pixels wide whatever the
  * window: a smaller one would show everything bigger, and every change would cost more.)
  */
-const HISTORY = { width: 1280, height: 800, storage: { "bsa-git.sidebar.open": false } };
+const HISTORY = { width: 1280, height: 800, storage: { "forgegit.sidebar.open": false } };
 
 /** The bottom right corner of a window `{ width, height }`: where the pointer waits. */
 const corner = ({ width, height }) => ({ x: width - 1, y: height - 1 });
@@ -335,7 +335,7 @@ export default {
   async "take-rebased"({ open, point, pause, demos, record }) {
     const notebook = gitIn(demos.notebook);
     tidy(demos.notebook);
-    const scratch = mkdtempSync(join(tmpdir(), "bsa-git-clip-rebased-"));
+    const scratch = mkdtempSync(join(tmpdir(), "forgegit-clip-rebased-"));
     try {
       const tree = join(scratch, "tree");
       notebook("worktree", "add", "-q", "-b", "upstairs-rooms", tree, "origin/main");

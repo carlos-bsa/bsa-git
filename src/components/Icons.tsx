@@ -418,7 +418,7 @@ export const CommitIcon = (p: IconProps) => (
   </Icon>
 );
 
-/** The BSA Git mark: two branches flowing into the main line. */
+/** The ForgeGIT mark: two branches flowing into the main line. */
 export const EyeOffIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M6.6 3.7A7.4 7.4 0 0 1 8 3.5c3.5 0 6 4.5 6 4.5a12 12 0 0 1-1.6 2.1M4.2 4.9C2.8 6 2 8 2 8s2.5 4.5 6 4.5c1.2 0 2.3-.4 3.2-1" />
@@ -566,8 +566,6 @@ export const RewriteIcon = (p: IconProps) => (
 
 /** The logo's main line, without its tile: from above the merge to below the older commit. */
 export const LOGO_MAIN = "M380 190V890";
-/** On its tile, the main line runs from edge to edge. */
-const LOGO_MAIN_TILE = "M380 1060V-40";
 /** The logo's branch: up from `from`, then one smooth bend into the merge. */
 export const logoBranch = (from = 890) => `M700 ${from}V700C700 520 380 520 380 330`;
 /** The width of the logo's lines. */
@@ -579,9 +577,6 @@ export const LOGO_COMMITS: [number, number, number, number][] = [
 ];
 /** The mark alone, in the middle of a square. */
 export const LOGO_VIEWBOX = "102 130 820 820";
-
-/** The app icon's tile: a rounded square with continuous (Apple-style) corners. */
-const LOGO_TILE = "M924 512C924 922 922 924 512 924C102 924 100 922 100 512C100 102 102 100 512 100C922 100 924 102 924 512Z";
 
 /**
  * What the logo's drawing refers to, by `id`: `${id}-branch`, the branch's colours (the
@@ -611,46 +606,35 @@ export const LogoCommits = ({ merge }: { merge?: string }) =>
     <circle key={y} className={i === 0 ? merge : undefined} cx={x} cy={y} r={r} style={{ fill: "var(--logo-ink)" }} />
   ));
 
+/** The G of ForgeGIT's icon (Inter 800), placed on the icon's 1024 canvas. */
+const ICON_G = "M797.360107421875 -20Q584.679931640625 -20 423.6597900390625 72.6199951171875Q262.6396484375 165.239990234375 172.5595703125 336.3599853515625Q82.4794921875 507.47998046875 82.4794921875 742.47998046875Q82.4794921875 986.320068359375 177.4996337890625 1157.820068359375Q272.519775390625 1329.320068359375 433.43994140625 1419.6600341796875Q594.360107421875 1510 792.960205078125 1510Q921.600341796875 1510 1032.46044921875 1473.0999755859375Q1143.320556640625 1436.199951171875 1229.640625 1368.159912109375Q1315.960693359375 1300.119873046875 1369.460693359375 1207.579833984375Q1422.960693359375 1115.039794921875 1436.880615234375 1003.999755859375H1079.758544921875Q1067.398681640625 1050.159423828125 1042.6988525390625 1086.63916015625Q1017.9990234375 1123.118896484375 982.21923828125 1148.5386962890625Q946.439453125 1173.95849609375 900.5797119140625 1187.098388671875Q854.719970703125 1200.23828125 799.2802734375 1200.23828125Q691.08056640625 1200.23828125 610.680908203125 1147.178466796875Q530.28125 1094.11865234375 486.6614990234375 992.6390380859375Q443.041748046875 891.159423828125 443.041748046875 747.0400390625Q443.041748046875 601.880615234375 485.6414794921875 499.760986328125Q528.2412109375 397.641357421875 607.9808349609375 343.7015380859375Q687.720458984375 289.76171875 800.400146484375 289.76171875Q900.559814453125 289.76171875 970.3394775390625 323.1214599609375Q1040.119140625 356.481201171875 1076.138916015625 417.74072265625Q1112.15869140625 479.000244140625 1112.15869140625 562.07958984375L1179.038818359375 553.359619140625H814.31982421875V812.080810546875H1453.20068359375V616.400390625Q1453.20068359375 416.960205078125 1368.880615234375 274.5001220703125Q1284.560546875 132.0400390625 1136.42041015625 56.02001953125Q988.2802734375 -20 797.360107421875 -20Z";
+const ICON_G_PLACE = "translate(512.00 459.66) scale(0.25162 -0.25162) translate(-767.84 -745.00)";
+
 /**
- * BSA Git's logo, drawn like the app icon (tools/icons/draw.py): a branch in the graph's
- * colours bends in to join the main line at a commit, as a merged branch does in the history.
- * The main line and the commits are in the theme's colours (dark on light, white on dark).
- * With `tile`, it's the whole app icon; without, just the mark.
+ * ForgeGIT's logo, drawn like the app icon (src-tauri/icons/app-icon.svg), in the style of
+ * SiteMan's: a white Inter G over a gold bar on a charcoal tile with a gold rim. With `tile`,
+ * it's the whole icon; without, just the G, in the theme's ink.
  */
 export function Logo({ size = 32, tile = false }: { size?: number; tile?: boolean }) {
   const id = useId().replace(/:/g, "");
-  const mark = (
-    <g mask={`url(#${id}-holes)`}>
-      <g fill="none" strokeWidth={LOGO_WIDTH} strokeLinecap="round">
-        <path d={logoBranch(tile ? 1060 : 890)} stroke={`url(#${id}-branch)`} />
-        <path d={tile ? LOGO_MAIN_TILE : LOGO_MAIN} style={{ stroke: "var(--logo-ink)" }} />
-      </g>
-      <LogoCommits />
-    </g>
-  );
   if (!tile) {
     return (
-      <svg width={size} height={size} viewBox={LOGO_VIEWBOX} aria-hidden="true">
-        <LogoDefs id={id} />
-        {mark}
+      <svg width={size} height={size} viewBox="300 250 424 424" aria-hidden="true">
+        <path d={ICON_G} transform={ICON_G_PLACE} style={{ fill: "var(--logo-ink)" }} />
       </svg>
     );
   }
   return (
     <svg width={size} height={size} viewBox="100 100 824 824" aria-hidden="true" className="logo-tile">
-      <LogoDefs id={id} from={924} />
       <defs>
-        <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="0.35" y2="1">
-          <stop offset="0" style={{ stopColor: "var(--logo-tile-top)" }} />
-          <stop offset="1" style={{ stopColor: "var(--logo-tile-bottom)" }} />
+        <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#242628" />
+          <stop offset="1" stopColor="#131516" />
         </linearGradient>
-        <clipPath id={`${id}-clip`}>
-          <path d={LOGO_TILE} />
-        </clipPath>
       </defs>
-      <path d={LOGO_TILE} fill={`url(#${id}-bg)`} />
-      <g clipPath={`url(#${id}-clip)`}>{mark}</g>
-      <path d={LOGO_TILE} fill="none" stroke="rgb(255 255 255 / 0.12)" strokeWidth="5" />
+      <rect x="108.4" y="108.4" width="807.1" height="807.1" rx="177.3" fill={`url(#${id}-bg)`} stroke="#A68254" strokeWidth="16.9" />
+      <path d={ICON_G} transform={ICON_G_PLACE} fill="#FFFFFF" />
+      <rect x="376.9" y="728.1" width="270.2" height="50.7" rx="25.3" fill="#C9A46E" />
     </svg>
   );
 }

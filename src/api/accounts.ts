@@ -1,6 +1,6 @@
 // Your repositories on GitHub, GitLab, Forgejo servers like Codeberg and Bitbucket, and
 // signing in to GitLab, Forgejo servers and Bitbucket (GitHub's sign-in is in ./github).
-// Tokens are git's: its credential helper keeps them, never BSA Git.
+// Tokens are git's: its credential helper keeps them, never ForgeGIT.
 import { invoke } from "./invoke";
 import type { Access, AccountAccess, AccountRepo, BitbucketAccount, BitbucketStatus, ChosenAccount, ChosenBy, ForgejoAccount, ForgejoStatus, Fork, ForkCommit, ForkForge, ForkParent, Forks, ForkStatus, ForkSync, GitLabAccount, GitLabStatus, KnownAccount, RepoAccount, ServerForks, SignInAs, SyncBy, SyncOutcome } from "./generated";
 export type { Access, AccountAccess, AccountRepo, BitbucketAccount, BitbucketStatus, ChosenAccount, ChosenBy, ForgejoAccount, ForgejoStatus, Fork, ForkCommit, ForkForge, ForkParent, Forks, ForkStatus, ForkSync, GitLabAccount, GitLabStatus, KnownAccount, RepoAccount, ServerForks, SignInAs, SyncBy, SyncOutcome };
@@ -87,7 +87,7 @@ export function bitbucketRepositories(email?: string): Promise<AccountRepo[]> {
   return invoke("bitbucket_repositories", { email: email ?? null });
 }
 
-/** The account a repository signs in as on its site, and where that's chosen (null when its remotes aren't on a site BSA Git knows). */
+/** The account a repository signs in as on its site, and where that's chosen (null when its remotes aren't on a site ForgeGIT knows). */
 export function repoAccount(path: string): Promise<RepoAccount | null> {
   return invoke("repo_account", { path });
 }

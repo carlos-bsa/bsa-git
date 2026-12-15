@@ -25,7 +25,7 @@ pub struct Operation {
 
 /// The file in git's rebase folder that says the rebase stopped for a commit's contents to
 /// be edited (see `edit_contents`): the commit's id.
-pub const EDITING_MARKER: &str = "rebase-merge/bsa-git-editing";
+pub const EDITING_MARKER: &str = "rebase-merge/forgegit-editing";
 
 /// A commit whose contents are being edited, as it was.
 #[derive(Debug, Clone, Serialize, TS)]

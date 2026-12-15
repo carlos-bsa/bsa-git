@@ -39,7 +39,7 @@ pub(super) fn check_space(folder: &Path, files: &ExpectedFiles) -> Result<(), Er
     }
     // In development builds, a made-up amount (bytes) shows the check without filling a disk.
     #[cfg(debug_assertions)]
-    if let Some(free) = std::env::var("BSA_GIT_TEST_FREE_SPACE")
+    if let Some(free) = std::env::var("FORGEGIT_TEST_FREE_SPACE")
         .ok()
         .and_then(|free| free.parse().ok())
     {

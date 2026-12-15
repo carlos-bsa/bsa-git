@@ -79,9 +79,9 @@ fn set_aside_words(set_aside: super::remembered::SetAside) -> String {
 }
 
 /// Where a pull (or merge) request's own commits are kept once fetched:
-/// `refs/bsa-git/requests/<millis>/<remote>/<number>`. Its branch can be on a fork, which
+/// `refs/forgegit/requests/<millis>/<remote>/<number>`. Its branch can be on a fork, which
 /// isn't one of this repository's remotes, so it has no remote branch to keep them.
-pub(super) const REQUESTS: &str = "refs/bsa-git/requests/";
+pub(super) const REQUESTS: &str = "refs/forgegit/requests/";
 /// How long they're kept.
 const REQUEST_DAYS: i64 = 30;
 
@@ -174,7 +174,7 @@ fn request_refs(repo: &gix::Repository) -> Vec<(String, (i64, String, u64))> {
         .collect()
 }
 
-/// `refs/bsa-git/requests/<millis>/<remote>/<number>` → its parts. A remote's name can
+/// `refs/forgegit/requests/<millis>/<remote>/<number>` → its parts. A remote's name can
 /// have slashes in it.
 fn parse_request(name: &str) -> Option<(i64, String, u64)> {
     let rest = name.strip_prefix(REQUESTS)?;
@@ -709,16 +709,16 @@ mod tests {
     #[test]
     fn reads_fetched_pull_requests_refs() {
         assert_eq!(
-            parse_request("refs/bsa-git/requests/1700000000000/origin/12"),
+            parse_request("refs/forgegit/requests/1700000000000/origin/12"),
             Some((1_700_000_000_000, "origin".into(), 12))
         );
         assert_eq!(
-            parse_request("refs/bsa-git/requests/1/team/upstream/7"),
+            parse_request("refs/forgegit/requests/1/team/upstream/7"),
             Some((1, "team/upstream".into(), 7))
         );
-        assert_eq!(parse_request("refs/bsa-git/requests/1/12"), None);
-        assert_eq!(parse_request("refs/bsa-git/requests/x/origin/12"), None);
-        assert_eq!(parse_request("refs/bsa-git/backups/1/origin/12"), None);
+        assert_eq!(parse_request("refs/forgegit/requests/1/12"), None);
+        assert_eq!(parse_request("refs/forgegit/requests/x/origin/12"), None);
+        assert_eq!(parse_request("refs/forgegit/backups/1/origin/12"), None);
     }
 
     #[test]

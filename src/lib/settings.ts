@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 
-const PREFIX = "bsa-git.";
+const PREFIX = "forgegit.";
 /** Said when a stored setting changes, so every place showing it follows. */
-const CHANGED = "bsa-git:setting";
+const CHANGED = "forgegit:setting";
 
 function read<T>(key: string, fallback: T): T {
   try {

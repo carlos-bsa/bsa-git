@@ -58,7 +58,7 @@ export interface Seen {
   tips: Record<string, string>;
 }
 
-const seenKey = (path: string) => `bsa-git.seen.${path}`;
+const seenKey = (path: string) => `forgegit.seen.${path}`;
 
 export function loadSeen(path: string): Seen | null {
   try {

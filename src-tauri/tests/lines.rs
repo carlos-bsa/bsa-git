@@ -3,7 +3,7 @@
 mod common;
 
 use common::{TempRepo, outcome, read, run, with_identity};
-use bsa_git_lib::actions::{Action, LineMode};
+use forgegit_lib::actions::{Action, LineMode};
 
 const BEFORE: &str = "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\neleven\ntwelve\n";
 const AFTER: &str =

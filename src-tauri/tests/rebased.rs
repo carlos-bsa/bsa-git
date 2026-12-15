@@ -8,8 +8,8 @@
 mod common;
 
 use common::{TempRepo, failure, outcome, remote_turn, run, with_identity};
-use bsa_git_lib::actions::{self, Action, BackupEvent};
-use bsa_git_lib::repo::{self, Rebased, RefKind};
+use forgegit_lib::actions::{self, Action, BackupEvent};
+use forgegit_lib::repo::{self, Rebased, RefKind};
 
 /// A remote whose `rooms` branch (three commits off main) `mine` has; then main moves on
 /// elsewhere, and rooms is rebased onto it there and force-pushed, and `mine` fetches.

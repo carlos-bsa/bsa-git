@@ -1,4 +1,4 @@
-// Clicks through the main parts of BSA Git in a real browser, on freshly built demo
+// Clicks through the main parts of ForgeGIT in a real browser, on freshly built demo
 // repositories, with the app's own Rust code answering: open a repository, select and
 // search commits, check out a branch (with uncommitted changes in the way), undo it,
 // fetch, open a second tab, and look at Git LFS locks and big files.

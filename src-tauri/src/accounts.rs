@@ -1,7 +1,7 @@
 //! Your repositories on GitHub and GitLab, to clone one from a list, and signing in to
 //! GitLab (GitHub's sign-in is in [`crate::github::account`]). As there, the token is
 //! git's: checked with the server, then kept by git's credential helper, so cloning and
-//! pushing use it too. BSA Git never stores it itself.
+//! pushing use it too. ForgeGIT never stores it itself.
 //!
 //! You can be signed in to more than one account on a site (your own and your work's, say):
 //! git's credential helper keeps each one's sign-in under its user name. Which one git uses

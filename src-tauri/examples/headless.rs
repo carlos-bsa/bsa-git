@@ -1,4 +1,4 @@
-//! BSA Git's commands without a window, for the browser preview (`tools/preview`) and
+//! ForgeGIT's commands without a window, for the browser preview (`tools/preview`) and
 //! for scripts. It reads one request per line on stdin:
 //!
 //! ```json
@@ -22,9 +22,9 @@ use std::path::PathBuf;
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
-use bsa_git_lib::actions::{self, Action};
-use bsa_git_lib::error::{Error, Result};
-use bsa_git_lib::{commands, git};
+use forgegit_lib::actions::{self, Action};
+use forgegit_lib::error::{Error, Result};
+use forgegit_lib::{commands, git};
 
 #[derive(Deserialize)]
 struct Request {
