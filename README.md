@@ -11,7 +11,7 @@ ForgeGIT is a fork of [Tributary](https://github.com/shikoko/tributary) by Bogda
 ## Install
 
 Download `ForgeGIT_<version>_x64-setup.exe` from the
-[releases](https://github.com/carlos-bsa/forge-git/releases/latest). Git must be installed in
+[releases](https://github.com/carlos-bsa/forge-git-releases/releases/latest). Git must be installed in
 your WSL distribution (`sudo apt install git`); ForgeGIT uses that git, with its SSH keys and
 settings, for repositories inside WSL. Installed copies update themselves.
 

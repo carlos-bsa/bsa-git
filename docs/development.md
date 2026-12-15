@@ -159,61 +159,32 @@ Every pull request into `develop` or `main` runs the **Checks** workflow (`.gith
 
 ## Release
 
-The **Build** workflow (`.github/workflows/build.yml`) makes the installers:
+ForgeGIT releases like ForgeSites:
 
-- **macOS:** `.dmg` with a universal app (Apple Silicon and Intel)
-- **Windows:** `-setup.exe`, ForgeGIT's own setup, which the automatic updates run too: `_x64-setup.exe`, and `_arm64-setup.exe` for Windows on ARM, built on an ARM runner (`windows-11-arm`)
-- **Linux:** `.AppImage` (`_amd64`, and `_aarch64` for ARM, built on Ubuntu 22.04's ARM runner), built on Ubuntu 22.04 (an AppImage runs where the C library is as new as the one it was built with, or newer), which the automatic updates replace. A copy of ForgeGIT built from source isn't offered updates (`src-tauri/src/updates.rs`).
+1. Raise the version in `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`
+   and `agent/Cargo.toml`, and add `docs/release-notes/v<version>.md`.
+2. Merge to `main`. The Build workflow (`.github/workflows/build.yml`) sees a version with no
+   release yet: it builds the WSL helper and the Windows setup, signs the setup for updates,
+   releases `v<version>` here (the setup, and the same zipped), then publishes a copy to the
+   releases-only repository `carlos-bsa/forge-git-releases` (another with the `UPDATE_REPO`
+   variable) with `latest.json`, both as a release asset and as a file on its default branch.
+   A push to `main` whose version is released already builds nothing.
 
-Every merge into `develop` (but one of only documentation or the website) is a **beta**: the installers are signed for updates and published as a GitHub pre-release, like `v0.3.0-beta.4`, with what was merged since the beta before. GitHub's latest release skips pre-releases, so only the copies of ForgeGIT that get betas are offered it (**About ForgeGIT → Get beta versions**): they read `beta/latest.json` from the `updates` branch, the beta channel, which each new beta and each new release points at itself if it's newer than what it offered (`.github/scripts/beta-channel.sh`). It's a file on a branch, not a release's, because it changes, and a published release's files can't once releases are immutable (copies of 0.17.0 and earlier read the release tagged `beta`, kept in step while GitHub lets it change). Betas, like releases, are made as drafts with all their files, then published. The newest five betas are kept. Each installer of a beta or a release is attested as it's built (`actions/attest`): a signed record that the Build workflow made it from that commit, which `gh attestation verify <file> -R carlos-bsa/forge-git` checks. To try a branch before it's merged, start a build by hand: **Actions → Build → Run workflow**, and choose the branch, then download the installers from the run's **Artifacts**. These aren't signed for updates, so they install by hand but aren't offered as an update.
+Installed copies read that `latest.json` through GitHub's API with a read-only token built in
+at compile time (`FORGEGIT_UPDATE_TOKEN`, `src-tauri/src/updates.rs`), and download the setup
+from its API address with it, so the releases repository stays private. A copy built without
+a token (a local or test build) reads the releases repository's public download address,
+which answers only if it's public.
 
-Nobody sets the version by hand: it's worked out from the pull requests merged into `develop` since the last release (`.github/scripts/next-version.mjs`). Each pull request into `develop` gets one label for its kind of change, and the **Labels** check asks for it:
+Secrets on this repository:
 
-| Label | The next release |
+| Secret | What for |
 | --- | --- |
-| `fix` (fixes and other small changes) | 0.2.0 → 0.2.1 |
-| `feature` | 0.2.0 → 0.3.0 |
-| `breaking` | 0.2.0 → 1.0.0 |
+| `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Sign the setup for updates; without them there's no `latest.json` and nothing updates to the release |
+| `UPDATE_TOKEN` | Fine-grained, read-only (Contents: read) on `forge-git-releases`: built into the app |
+| `RELEASES_TOKEN` | Fine-grained, Contents read and write on `forge-git-releases`: publishes there |
 
-Dependabot's pull requests (`.github/dependabot.yml`: security fixes as they come, and a weekly round of version updates) are labelled `fix` already.
-
-The biggest change since the last release decides, once: two features and a fix after 0.2.0 make 0.3.0. Betas are named after the release they lead to and the number of pull requests merged since the last one, like `0.3.0-beta.3`, so About shows which beta it is, the next beta counts as newer, and so does the release they lead to. Before the first release, the version is the one in `package.json`. The version in the other files (`Cargo.toml`, `tauri.conf.json`) is only for builds on your own computer.
-
-A merge into `main` makes a release. To make one:
-
-1. In a pull request into `develop` as usual, write the release's notes in `docs/release-notes/v<version>.md` (like `v0.5.0.md`): the latest beta shows the version, like `0.3.0-beta.3` for 0.3.0. They become the release page's notes, What's New shows them in the app after the update, and the update window shows them up to the `<!-- release page only -->` comment (put install steps and the like after it).
-   - **Every item under New needs a picture of it working:** a short recording made with `npm run preview:clips -- v<version>` from the scenes in `tools/preview/clips/v<version>.mjs` (see `tools/preview/README.md`), on its own indented line under the item, as `![what it shows](v<version>/<name>.webp)`. What's New shows it beside the item, and the release page under it; the update window leaves it out. The tests fail without one, or if one is over 400 KB.
-   - **Check them** with `npm run preview:build && npm run release:check -- <version>` (`tools/release-check.mjs`), on the commit that has them. It does the checklist's checks that need no person:
-     - What's New as the version shows it after updating from the one before, in both themes: each page, whether the window keeps its height, whether the recordings play, and any errors on the page. Each page's screenshot is saved, so you can read them.
-     - The update window's notes, made as the release build makes them: every platform, stopping before Installing, without pictures.
-     - The release page's pictures, linked at the commit.
-
-     It ends with what it found, ready to go under the checklist's items, and fails if something needs putting right.
-2. Open a pull request from `develop` into `main`, with the release checklist (`.github/release-checklist.md`) as its description. Its **Ready to release** check says which version merging it releases, and fails if that version's notes aren't there. It also lists the boxes on the checklist that aren't ticked, as warnings: they're reminders, and don't stop the release. It runs again whenever the description is edited.
-   - Whoever prepares the release ticks what they've checked: the version, develop's latest checks (the smoke test in WebKit and the desktop end-to-end tests on Windows among them), the notes, the recordings, What's New in both themes, the update notes and release page, and develop's latest beta build.
-   - The maintainer's items need real computers: the latest beta on Windows and on macOS, at the display scales they use.
-   - Tick a box only once it's done, with a line under it saying how when that isn't obvious.
-3. Merge it with **Create a merge commit**. The merge starts the Build workflow on `main`, which signs the installers with the key in the protected `release` environment (if the environment asks for approval, open the run, choose **Review deployments**, tick **release** and approve).
-4. When it finishes, the release is published on its own: it's made as a draft with the installers attached, given its `latest.json`, then published, so nobody is offered it before it can be installed. From then on, ForgeGIT offers the update to everyone running an older version, and to the copies that get betas. Publishing tags the release, and the next version counts from there. Betas count from it as soon as it's merged: a pull request merged into `develop` while the release is being built gets a beta of the version after it. A feature merged then, after 0.3.0, is `0.4.0-beta.1`, not `0.3.0-beta.5`, which copies on 0.3.0 would never be offered.
-5. The last step of the build checks what was published, the way ForgeGIT sees it (`.github/scripts/check-release.sh`): the release is the latest one, its `latest.json` is this version's and every platform's file downloads, the update window's notes have no pictures, and the pictures on the release page load. If it fails, the release is out but something in it needs fixing; the run's errors say what.
-
-If a release build fails, nothing is published: **Re-run failed jobs** on its run, or start **Build** by hand on `main`. A draft of the same version is replaced, and a version that's already been published is never built again.
-
-ForgeGIT finds new versions by reading `latest.json` from the latest release (`plugins.updater.endpoints` in `src-tauri/tauri.conf.json`), or, for betas, from the beta channel first (`src-tauri/src/updates.rs`), and installs them only if they're signed with the key whose public half is `plugins.updater.pubkey` there. A fork that publishes its own releases needs to change all three.
-
-The private key lives in the `release` environment's secrets (which `main` and `develop` can use: betas are signed too), as `TAURI_SIGNING_PRIVATE_KEY` (and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, if it has a password). Without them, builds still work, but they can't be installed as updates. To make a new key pair:
-
-```bash
-npm run tauri signer generate -- -w ~/.tauri/forgegit.key
-```
-
-Then save the private key in the environment:
-
-```bash
-gh secret set TAURI_SIGNING_PRIVATE_KEY --env release < ~/.tauri/forgegit.key
-```
-
-and put the public key in `tauri.conf.json`. Apps signed with the old key can't install updates signed with a new one, so they need to be reinstalled by hand once.
+A test installer without the release pipeline: `tools/cross-build-windows.sh` (on Linux).
 
 ### Code signing on Windows
 
