@@ -288,7 +288,7 @@ The Website workflow (`.github/workflows/website.yml`) publishes it on GitHub Pa
 | `tools/e2e/` | End-to-end tests of the desktop app, through tauri-driver and WebDriver |
 | `tools/icons/` | Renders the app icon, light and dark, at every size |
 
-The app icon comes in a light and a dark version, and the app shows the one that matches its theme while it runs (in the Dock on macOS, on the taskbar elsewhere); the installed app carries the light one. Both are the B from Blacksmith Agency's wordmark on a tile, in `src-tauri/icons/app-icon.svg` and `app-icon-dark.svg` (edited by hand), rendered at every size with Chromium. The same B is drawn in code by `Logo` (`src/components/Icons.tsx`) and the setup window (`src-tauri/setup/ui/setup.ts`). The macOS icon keeps Apple's margins around the tile; the Windows and Linux ones fill their square, so they're as big as they can be in a taskbar:
+The app icon comes in a light and a dark version, and the app shows the one that matches its theme while it runs (in the Dock on macOS, on the taskbar elsewhere); the installed app carries the light one. Both are the same: a white Inter G over a gold bar on a charcoal tile with a gold rim, in the style of SiteMan's icon, in `src-tauri/icons/app-icon.svg` and `app-icon-dark.svg` (edited by hand), rendered at every size with Chromium. The same G is drawn in code by `Logo` (`src/components/Icons.tsx`) and the setup window (`src-tauri/setup/ui/setup.ts`). The macOS icon keeps Apple's margins around the tile; the Windows and Linux ones fill their square, so they're as big as they can be in a taskbar:
 
 ```bash
 node tools/icons/render.mjs

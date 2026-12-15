@@ -1,5 +1,5 @@
-// Renders the app icons from src-tauri/icons/app-icon.svg and app-icon-dark.svg (the B from
-// Blacksmith Agency's wordmark on a light or dark tile; edit those by hand), with Chromium:
+// Renders the app icons from src-tauri/icons/app-icon.svg and app-icon-dark.svg (a white Inter G
+// over a gold bar on a charcoal tile with a gold rim, SiteMan's style; the same in both), with Chromium:
 //
 //   node tools/icons/render.mjs
 //

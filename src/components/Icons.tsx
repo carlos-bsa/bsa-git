@@ -606,45 +606,35 @@ export const LogoCommits = ({ merge }: { merge?: string }) =>
     <circle key={y} className={i === 0 ? merge : undefined} cx={x} cy={y} r={r} style={{ fill: "var(--logo-ink)" }} />
   ));
 
-/** The B from Blacksmith Agency's wordmark: its path, centre and height in the wordmark's units. */
-const BSA_B = "M19.5,45.1c-0.2-0.3-0.5-0.6-0.8-0.8c-0.3-0.2-0.6-0.4-0.8-0.5c0.2-0.1,0.4-0.3,0.7-0.5s0.5-0.5,0.7-0.8 c0.2-0.3,0.4-0.7,0.5-1c0.1-0.4,0.2-0.8,0.2-1.3c0-1.5-0.5-2.7-1.4-3.6c-0.9-0.9-2.3-1.3-4-1.3h-7v7.1H4.1v3.1h3.6v7.4H15 c0.8,0,1.5-0.1,2.2-0.3c0.7-0.2,1.2-0.5,1.7-1c0.5-0.4,0.8-1,1.1-1.6c0.3-0.6,0.4-1.3,0.4-2.2c0-0.6-0.1-1.1-0.2-1.5 C20,45.8,19.8,45.4,19.5,45.1z M11.1,38.4h3.3c0.7,0,1.3,0.2,1.7,0.6c0.4,0.4,0.6,0.9,0.6,1.5c0,0.6-0.2,1.1-0.6,1.5 c-0.4,0.4-0.9,0.6-1.7,0.6h-3.3V38.4z M16.4,49.1c-0.4,0.4-0.9,0.6-1.7,0.6h-3.6v-4.3h3.6c0.8,0,1.4,0.2,1.7,0.6 c0.4,0.4,0.6,0.9,0.6,1.5S16.8,48.7,16.4,49.1z";
-const BSA_B_CENTRE = [12.28, 44.05] as const;
-const BSA_B_HEIGHT = 17.7;
-
-/** The B, `height` units tall, centred on (`x`, `y`). */
-const bsaB = (x: number, y: number, height: number) => (
-  <path
-    d={BSA_B}
-    transform={`translate(${x} ${y}) scale(${height / BSA_B_HEIGHT}) translate(${-BSA_B_CENTRE[0]} ${-BSA_B_CENTRE[1]})`}
-    style={{ fill: "var(--logo-ink)" }}
-  />
-);
+/** The G of BSA Git's icon (Inter 800), placed on the icon's 1024 canvas. */
+const ICON_G = "M797.360107421875 -20Q584.679931640625 -20 423.6597900390625 72.6199951171875Q262.6396484375 165.239990234375 172.5595703125 336.3599853515625Q82.4794921875 507.47998046875 82.4794921875 742.47998046875Q82.4794921875 986.320068359375 177.4996337890625 1157.820068359375Q272.519775390625 1329.320068359375 433.43994140625 1419.6600341796875Q594.360107421875 1510 792.960205078125 1510Q921.600341796875 1510 1032.46044921875 1473.0999755859375Q1143.320556640625 1436.199951171875 1229.640625 1368.159912109375Q1315.960693359375 1300.119873046875 1369.460693359375 1207.579833984375Q1422.960693359375 1115.039794921875 1436.880615234375 1003.999755859375H1079.758544921875Q1067.398681640625 1050.159423828125 1042.6988525390625 1086.63916015625Q1017.9990234375 1123.118896484375 982.21923828125 1148.5386962890625Q946.439453125 1173.95849609375 900.5797119140625 1187.098388671875Q854.719970703125 1200.23828125 799.2802734375 1200.23828125Q691.08056640625 1200.23828125 610.680908203125 1147.178466796875Q530.28125 1094.11865234375 486.6614990234375 992.6390380859375Q443.041748046875 891.159423828125 443.041748046875 747.0400390625Q443.041748046875 601.880615234375 485.6414794921875 499.760986328125Q528.2412109375 397.641357421875 607.9808349609375 343.7015380859375Q687.720458984375 289.76171875 800.400146484375 289.76171875Q900.559814453125 289.76171875 970.3394775390625 323.1214599609375Q1040.119140625 356.481201171875 1076.138916015625 417.74072265625Q1112.15869140625 479.000244140625 1112.15869140625 562.07958984375L1179.038818359375 553.359619140625H814.31982421875V812.080810546875H1453.20068359375V616.400390625Q1453.20068359375 416.960205078125 1368.880615234375 274.5001220703125Q1284.560546875 132.0400390625 1136.42041015625 56.02001953125Q988.2802734375 -20 797.360107421875 -20Z";
+const ICON_G_PLACE = "translate(512.00 459.66) scale(0.25162 -0.25162) translate(-767.84 -745.00)";
 
 /**
- * BSA Git's logo, drawn like the app icon (src-tauri/icons/app-icon.svg): the B from
- * Blacksmith Agency's wordmark, in the theme's ink (dark on light, white on dark).
- * With `tile`, it's the whole app icon; without, just the mark.
+ * BSA Git's logo, drawn like the app icon (src-tauri/icons/app-icon.svg), in the style of
+ * SiteMan's: a white Inter G over a gold bar on a charcoal tile with a gold rim. With `tile`,
+ * it's the whole icon; without, just the G, in the theme's ink.
  */
 export function Logo({ size = 32, tile = false }: { size?: number; tile?: boolean }) {
   const id = useId().replace(/:/g, "");
   if (!tile) {
     return (
-      <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
-        {bsaB(50, 50, 92)}
+      <svg width={size} height={size} viewBox="300 250 424 424" aria-hidden="true">
+        <path d={ICON_G} transform={ICON_G_PLACE} style={{ fill: "var(--logo-ink)" }} />
       </svg>
     );
   }
   return (
     <svg width={size} height={size} viewBox="100 100 824 824" aria-hidden="true" className="logo-tile">
       <defs>
-        <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="0.35" y2="1">
-          <stop offset="0" style={{ stopColor: "var(--logo-tile-top)" }} />
-          <stop offset="1" style={{ stopColor: "var(--logo-tile-bottom)" }} />
+        <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#242628" />
+          <stop offset="1" stopColor="#131516" />
         </linearGradient>
       </defs>
-      <rect x="100" y="100" width="824" height="824" rx="184" fill={`url(#${id}-bg)`} />
-      {bsaB(512, 512, 450)}
-      <rect x="102.5" y="102.5" width="819" height="819" rx="182" fill="none" stroke="rgb(255 255 255 / 0.12)" strokeWidth="5" />
+      <rect x="108.4" y="108.4" width="807.1" height="807.1" rx="177.3" fill={`url(#${id}-bg)`} stroke="#A68254" strokeWidth="16.9" />
+      <path d={ICON_G} transform={ICON_G_PLACE} fill="#FFFFFF" />
+      <rect x="376.9" y="728.1" width="270.2" height="50.7" rx="25.3" fill="#C9A46E" />
     </svg>
   );
 }
