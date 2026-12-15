@@ -72,6 +72,8 @@ pub async fn watch_repository(
     path: String,
 ) -> Result<()> {
     let workdir = PathBuf::from(&path);
+    // What's open, for Claude through BSA Git's MCP server.
+    crate::mcp::note_open(Some(&path));
     let emitter = app.clone();
     let watched = path.clone();
     crate::watch::watch(&state, &workdir, move || {
@@ -86,6 +88,7 @@ pub async fn watch_repository(
 /// Stop watching (no repository is open).
 #[tauri::command]
 pub fn stop_watching(state: tauri::State<'_, crate::watch::Watching>) {
+    crate::mcp::note_open(None);
     crate::watch::stop(&state);
 }
 

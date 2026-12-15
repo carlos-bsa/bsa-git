@@ -21,6 +21,8 @@ Open a repository through its WSL path, like `\\wsl.localhost\Ubuntu\var\www\web
 
 - **WSL repositories are fast:** a small helper inside WSL watches them with inotify, as
   Windows can't see file changes there. See [docs/wsl-agent.md](docs/wsl-agent.md).
+- **Claude can connect:** `bsa-git.exe --mcp` is an MCP server for Claude Desktop and Claude
+  Code, to read your repositories and open them in BSA Git. See [docs/mcp.md](docs/mcp.md).
 - Planned: Pantheon and WP Engine remotes and deploys, and Jira ticket branches. See
   [docs/roadmap.md](docs/roadmap.md).
 

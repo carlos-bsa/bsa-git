@@ -31,6 +31,7 @@ pub mod host;
 pub mod issues;
 pub mod links;
 pub mod locks;
+pub mod mcp;
 pub mod open_folder;
 pub mod problems;
 pub mod repo;
