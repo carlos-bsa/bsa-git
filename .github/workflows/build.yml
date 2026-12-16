@@ -7,8 +7,11 @@ name: Build
 #
 # Secrets: TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD (sign updates),
 # UPDATE_TOKEN (read-only, the releases repo: built into the app to check for updates),
-# RELEASES_TOKEN (can write releases and contents of the releases repo). Variable UPDATE_REPO
-# (default carlos-bsa/forge-git-releases).
+# RELEASES_TOKEN (can write releases and contents of the releases repo), BITBUCKET_OAUTH_SECRET
+# (ForgeGIT's Bitbucket OAuth consumer's secret, for signing in in the browser). Variables:
+# UPDATE_REPO (default carlos-bsa/forge-git-releases), FORGEGIT_GITHUB_CLIENT_ID (ForgeGIT's
+# GitHub OAuth app, device flow on) and BITBUCKET_OAUTH_KEY (the consumer's key). Without
+# the OAuth ones, the app signs in with tokens only.
 
 on:
   push:
@@ -135,6 +138,9 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
           # Built into the app, which checks the releases repo for updates with it (updates.rs).
           FORGEGIT_UPDATE_TOKEN: ${{ secrets.UPDATE_TOKEN }}
+          FORGEGIT_GITHUB_CLIENT_ID: ${{ vars.FORGEGIT_GITHUB_CLIENT_ID }}
+          FORGEGIT_BITBUCKET_KEY: ${{ vars.BITBUCKET_OAUTH_KEY }}
+          FORGEGIT_BITBUCKET_SECRET: ${{ secrets.BITBUCKET_OAUTH_SECRET }}
           FORGEGIT_UPDATE_REPO: ${{ env.UPDATE_REPO }}
         run: |
           config=$(node -e '

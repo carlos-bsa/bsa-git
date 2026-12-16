@@ -435,6 +435,11 @@ export type BitbucketStatus = {
    * Git can keep a token: it has a credential helper.
    */
   canKeepToken: boolean;
+  /**
+   * This build has ForgeGIT's OAuth consumer: signing in can happen in the browser (see
+   * [`super::oauth`]).
+   */
+  browserSignIn: boolean;
 };
 
 /**
@@ -895,6 +900,8 @@ export type Commands = {
   github_status: { args: { login?: string | null }; returns: GitHubStatus };
   github_sign_in: { args: { token: string }; returns: GitHubAccount };
   github_sign_in_with_browser: { args: Record<string, never>; returns: GitHubAccount };
+  github_device_start: { args: Record<string, never>; returns: DeviceSignIn };
+  github_device_finish: { args: { signIn: DeviceSignIn }; returns: GitHubAccount };
   github_sign_out: { args: { login: string }; returns: void };
   github_repositories: { args: { login?: string | null }; returns: Array<AccountRepo> };
   your_forks: { args: { gitlab: string; forgejo: Array<string> }; returns: Forks };
@@ -917,6 +924,7 @@ export type Commands = {
   };
   bitbucket_status: { args: { email?: string | null }; returns: BitbucketStatus };
   bitbucket_sign_in: { args: { email: string; token: string }; returns: BitbucketAccount };
+  bitbucket_sign_in_with_browser: { args: Record<string, never>; returns: BitbucketAccount };
   bitbucket_sign_out: { args: { email: string; username?: string | null }; returns: void };
   bitbucket_repositories: { args: { email?: string | null }; returns: Array<AccountRepo> };
   repo_account: { args: { path: string }; returns: RepoAccount | null };
@@ -934,6 +942,8 @@ export type Commands = {
   remote_state: { args: { path: string }; returns: RemoteState };
   commits_between: { args: { path: string; from: string; to: string }; returns: NewCommits };
   diagnostics: { args: { path?: string | null }; returns: Diagnostics };
+  github_device_cancel: { args: Record<string, never>; returns: void };
+  bitbucket_browser_cancel: { args: Record<string, never>; returns: void };
   forget_avatars: { args: Record<string, never>; returns: void };
   forget_missing_avatars: { args: Record<string, never>; returns: void };
   stop_update_restart: { args: Record<string, never>; returns: void };
@@ -1155,6 +1165,32 @@ export type ConflictText = {
    */
   text: string | null;
   reason: string | null;
+};
+
+/**
+ * A sign-in waiting for you to approve it on GitHub.
+ */
+export type DeviceSignIn = {
+  /**
+   * What to type on GitHub's page ("WDJB-MJHT").
+   */
+  userCode: string;
+  /**
+   * GitHub's page to type it on.
+   */
+  verificationUri: string;
+  /**
+   * What ForgeGIT asks GitHub with while it waits (not shown).
+   */
+  deviceCode: string;
+  /**
+   * How often GitHub may be asked, in seconds.
+   */
+  interval: number;
+  /**
+   * How long the code lasts, in seconds.
+   */
+  expiresIn: number;
 };
 
 /**
@@ -1629,6 +1665,11 @@ export type GitHubStatus = {
    * Git Credential Manager is set up, so signing in can happen in the browser.
    */
   browserSignIn: boolean;
+  /**
+   * This build has ForgeGIT's OAuth app: signing in can happen in the browser with a code,
+   * for any account (see [`super::oauth`]).
+   */
+  deviceSignIn: boolean;
 };
 
 /**

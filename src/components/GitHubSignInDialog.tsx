@@ -1,5 +1,15 @@
-import { useState } from "react";
-import { signInToGitHub, signInToGitHubWithBrowser, type GitHubAccount, type GitHubStatus } from "../api";
+import { useEffect, useState } from "react";
+import {
+  cancelGitHubDeviceSignIn,
+  finishGitHubDeviceSignIn,
+  signInToGitHub,
+  signInToGitHubWithBrowser,
+  startGitHubDeviceSignIn,
+  type DeviceSignIn,
+  type GitHubAccount,
+  type GitHubStatus,
+} from "../api";
+import { copyText } from "../lib/clipboard";
 import { openInBrowser } from "../lib/weblinks";
 import { Dialog } from "./Dialog";
 import { Button } from "./ui/Button";
@@ -20,14 +30,19 @@ interface Props {
 }
 
 /**
- * Sign in to GitHub: in the browser with Git Credential Manager, or with a token. Another
- * account, beside one signed in already, signs in with a token.
+ * Sign in to GitHub: in the browser with a code to approve there (ForgeGIT's OAuth app, for
+ * any account), else with Git Credential Manager (the first account only), or with a token.
  */
 export function GitHubSignInDialog({ status, another = false, onCancel, onDone }: Props) {
-  const browser = Boolean(status?.browserSignIn) && !another;
+  const device = Boolean(status?.deviceSignIn);
+  const browser = !device && Boolean(status?.browserSignIn) && !another;
   const [token, setToken] = useState("");
-  const [running, setRunning] = useState<"browser" | "token" | null>(null);
+  const [running, setRunning] = useState<"browser" | "device" | "token" | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [code, setCode] = useState<DeviceSignIn | null>(null);
+
+  // A sign-in still waiting when the dialog closes stops waiting.
+  useEffect(() => () => void cancelGitHubDeviceSignIn().catch(() => {}), []);
 
   const signIn = async (how: "browser" | "token") => {
     if (running || (how === "token" && !token.trim())) return;
@@ -41,15 +56,37 @@ export function GitHubSignInDialog({ status, another = false, onCancel, onDone }
     }
   };
 
+  const signInWithCode = async () => {
+    if (running) return;
+    setRunning("device");
+    setError(null);
+    try {
+      const started = await startGitHubDeviceSignIn();
+      setCode(started);
+      await copyText(started.userCode).catch(() => {});
+      openInBrowser(started.verificationUri);
+      onDone(await finishGitHubDeviceSignIn(started));
+    } catch (e) {
+      setError(String(e));
+      setCode(null);
+      setRunning(null);
+    }
+  };
+
+  const cancel = () => {
+    if (running === "device") void cancelGitHubDeviceSignIn().catch(() => {});
+    onCancel();
+  };
+
   return (
     <Dialog
       title={another ? t("gitHubSignInDialog.signInToAnotherGithubAccount") : t("gitHubSignInDialog.signInToGithub")}
       error={error}
-      busy={running !== null}
-      onCancel={onCancel}
+      busy={running !== null && running !== "device"}
+      onCancel={cancel}
       buttons={
         <>
-          <Button kind="secondary" onClick={onCancel} disabled={running !== null}>
+          <Button kind="secondary" onClick={cancel} disabled={running !== null && running !== "device"}>
             {t("common.cancel")}
           </Button>
           <Button kind="primary" onClick={() => signIn("token")} disabled={running !== null || !token.trim()}>
@@ -67,6 +104,29 @@ export function GitHubSignInDialog({ status, another = false, onCancel, onDone }
           {t("gitHubSignInDialog.withYourGithubSignInForgeGit")}
         </p>
       )}
+      {device && (
+        <div className="sign-in-browser">
+          <Button kind="primary" onClick={signInWithCode} disabled={running !== null}>
+            <span className="button-label">{running === "device" ? t("gitHubSignInDialog.waitingForTheBrowser") : t("gitHubSignInDialog.signInWithGithub")}</span>
+          </Button>
+          <span className="hint">{t("gitHubSignInDialog.opensGithubInYourBrowser")}</span>
+        </div>
+      )}
+      {code && (
+        <div className="device-code">
+          <p className="hint">{t("gitHubSignInDialog.enterThisCodeOnGithub")}</p>
+          <div className="device-code-value">
+            <code>{code.userCode}</code>
+            <Button type="button" kind="link" onClick={() => void copyText(code.userCode)}>
+              {t("gitHubSignInDialog.copyTheCode")}
+            </Button>
+            <Button type="button" kind="link" onClick={() => openInBrowser(code.verificationUri)} data-url={code.verificationUri}>
+              {t("gitHubSignInDialog.openGithubAgain")}
+            </Button>
+          </div>
+          <p className="hint">{t("gitHubSignInDialog.itsCopiedPasteItOnThePage")}</p>
+        </div>
+      )}
       {browser && (
         <div className="sign-in-browser">
           <Button kind="outline" onClick={() => signIn("browser")} disabled={running !== null}>
@@ -82,7 +142,7 @@ export function GitHubSignInDialog({ status, another = false, onCancel, onDone }
           signIn("token");
         }}
       >
-        <Field label={browser ? t("gitHubSignInDialog.orAPersonalAccessToken") : t("gitHubSignInDialog.personalAccessToken")}>
+        <Field label={browser || device ? t("gitHubSignInDialog.orAPersonalAccessToken") : t("gitHubSignInDialog.personalAccessToken")}>
           <input
             className="text-input"
             type="password"
@@ -96,7 +156,7 @@ export function GitHubSignInDialog({ status, another = false, onCancel, onDone }
             autoCapitalize="off"
             autoCorrect="off"
             autoComplete="off"
-            autoFocus={!browser}
+            autoFocus={!browser && !device}
             disabled={running !== null}
           />
         </Field>

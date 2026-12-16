@@ -77,6 +77,16 @@ export function signInToBitbucket(email: string, token: string): Promise<Bitbuck
   return invoke("bitbucket_sign_in", { email, token });
 }
 
+/** Sign in to Bitbucket in the browser, with ForgeGIT's OAuth consumer. */
+export function signInToBitbucketWithBrowser(): Promise<BitbucketAccount> {
+  return invoke("bitbucket_sign_in_with_browser");
+}
+
+/** Stop waiting for a Bitbucket sign-in in the browser. */
+export function cancelBitbucketBrowserSignIn(): Promise<void> {
+  return invoke("bitbucket_browser_cancel");
+}
+
 /** Sign out of one of your Bitbucket accounts: its API sign-in (`email`) and git's (`username`). */
 export function signOutOfBitbucket(email: string, username: string | null): Promise<void> {
   return invoke("bitbucket_sign_out", { email, username });

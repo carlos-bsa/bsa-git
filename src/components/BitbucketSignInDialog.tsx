@@ -1,5 +1,11 @@
-import { useState } from "react";
-import { signInToBitbucket, type BitbucketAccount, type BitbucketStatus } from "../api";
+import { useEffect, useState } from "react";
+import {
+  cancelBitbucketBrowserSignIn,
+  signInToBitbucket,
+  signInToBitbucketWithBrowser,
+  type BitbucketAccount,
+  type BitbucketStatus,
+} from "../api";
 import { BITBUCKET_SCOPES, NEW_BITBUCKET_TOKEN_URL } from "../lib/bitbucket";
 import { copyText } from "../lib/clipboard";
 import { openInBrowser } from "../lib/weblinks";
@@ -20,8 +26,9 @@ interface Props {
 }
 
 /**
- * Sign in to Bitbucket with your Atlassian account's email and an API token. A note on how
- * git keeps the token (Git Credential Manager may not keep it) stays open until read.
+ * Sign in to Bitbucket in the browser (ForgeGIT's OAuth consumer, when this build has it), or
+ * with your Atlassian account's email and an API token. A note on how git keeps the token
+ * (Git Credential Manager may not keep it) stays open until read.
  */
 export function BitbucketSignInDialog({ status, another = false, onCancel, onDone }: Props) {
   const [email, setEmail] = useState(another ? "" : (status?.account?.email ?? ""));
@@ -30,7 +37,29 @@ export function BitbucketSignInDialog({ status, another = false, onCancel, onDon
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [signedIn, setSignedIn] = useState<BitbucketAccount | null>(null);
+  const [waiting, setWaiting] = useState(false);
   const ready = email.trim() !== "" && token.trim() !== "";
+  const browser = Boolean(status?.browserSignIn);
+
+  // A sign-in still waiting for the browser when the dialog closes stops waiting.
+  useEffect(() => () => void cancelBitbucketBrowserSignIn().catch(() => {}), []);
+
+  const signInWithBrowser = async () => {
+    if (running || waiting) return;
+    setWaiting(true);
+    setError(null);
+    try {
+      onDone(await signInToBitbucketWithBrowser());
+    } catch (e) {
+      setError(String(e));
+      setWaiting(false);
+    }
+  };
+
+  const cancel = () => {
+    if (waiting) void cancelBitbucketBrowserSignIn().catch(() => {});
+    onCancel();
+  };
 
   const signIn = async () => {
     if (running || !ready) return;
@@ -70,13 +99,13 @@ export function BitbucketSignInDialog({ status, another = false, onCancel, onDon
       title={another ? t("bitbucketSignInDialog.signInToAnotherBitbucketAccount") : t("bitbucketSignInDialog.signInToBitbucket")}
       error={error}
       busy={running}
-      onCancel={onCancel}
+      onCancel={cancel}
       buttons={
         <>
-          <Button kind="secondary" onClick={onCancel} disabled={running}>
+          <Button kind="secondary" onClick={cancel} disabled={running}>
             {t("common.cancel")}
           </Button>
-          <Button kind="primary" onClick={signIn} disabled={running || !ready}>
+          <Button kind="primary" onClick={signIn} disabled={running || waiting || !ready}>
             {running ? t("common.checking") : t("common.signIn")}
           </Button>
         </>
@@ -91,6 +120,15 @@ export function BitbucketSignInDialog({ status, another = false, onCancel, onDon
           {t("bitbucketSignInDialog.withYourSignInForgeGitLists")}
         </p>
       )}
+      {browser && (
+        <div className="sign-in-browser">
+          <Button kind="primary" onClick={signInWithBrowser} disabled={running || waiting}>
+            <span className="button-label">{waiting ? t("bitbucketSignInDialog.waitingForTheBrowser") : t("bitbucketSignInDialog.signInWithBitbucket")}</span>
+          </Button>
+          <span className="hint">{t("bitbucketSignInDialog.opensBitbucketInYourBrowser")}</span>
+        </div>
+      )}
+      {browser && <p className="hint">{t("bitbucketSignInDialog.orSignInWithAnApiToken")}</p>}
       <form
         className="dialog-form"
         onSubmit={(event) => {
@@ -111,8 +149,8 @@ export function BitbucketSignInDialog({ status, another = false, onCancel, onDon
             spellCheck={false}
             autoCapitalize="off"
             autoCorrect="off"
-            autoFocus={!email}
-            disabled={running}
+            autoFocus={!email && !browser}
+            disabled={running || waiting}
           />
         </Field>
         <Field label={t("bitbucketSignInDialog.apiToken")}>
@@ -128,8 +166,8 @@ export function BitbucketSignInDialog({ status, another = false, onCancel, onDon
             autoCapitalize="off"
             autoCorrect="off"
             autoComplete="off"
-            autoFocus={Boolean(email)}
-            disabled={running}
+            autoFocus={Boolean(email) && !browser}
+            disabled={running || waiting}
           />
         </Field>
         <div className="hint">

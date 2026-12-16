@@ -1030,6 +1030,26 @@ pub async fn github_sign_in_with_browser() -> Result<github::account::Account> {
     github::account::sign_in_with_browser().await
 }
 
+/// Start signing in to GitHub with a code to approve in the browser (its device flow).
+#[tauri::command]
+pub async fn github_device_start() -> Result<github::oauth::DeviceSignIn> {
+    github::oauth::start().await
+}
+
+/// Wait while the code is approved on GitHub, then keep the token git signs in with.
+#[tauri::command]
+pub async fn github_device_finish(
+    sign_in: github::oauth::DeviceSignIn,
+) -> Result<github::account::Account> {
+    github::oauth::finish(sign_in).await
+}
+
+/// Stop waiting for a GitHub sign-in in the browser.
+#[tauri::command]
+pub fn github_device_cancel() {
+    github::oauth::cancel();
+}
+
 /// Forget the GitHub token git keeps for `login`, leaving your other accounts.
 #[tauri::command]
 pub async fn github_sign_out(login: String) -> Result<()> {
@@ -1150,6 +1170,18 @@ pub async fn bitbucket_sign_in(
     token: String,
 ) -> Result<bitbucket::account::BitbucketAccount> {
     bitbucket::account::sign_in(&email, &token).await
+}
+
+/// Sign in to Bitbucket in the browser, with ForgeGIT's OAuth consumer.
+#[tauri::command]
+pub async fn bitbucket_sign_in_with_browser() -> Result<bitbucket::account::BitbucketAccount> {
+    bitbucket::oauth::sign_in().await
+}
+
+/// Stop waiting for a Bitbucket sign-in in the browser.
+#[tauri::command]
+pub fn bitbucket_browser_cancel() {
+    bitbucket::oauth::cancel();
 }
 
 /// Forget the sign-ins git keeps for Bitbucket as the Atlassian account `email` (and, for

@@ -242,6 +242,8 @@ commands! {
         github_status(login: Option<String>) -> github::account::GitHubStatus;
         github_sign_in(token: String) -> github::account::Account;
         github_sign_in_with_browser() -> github::account::Account;
+        github_device_start() -> github::oauth::DeviceSignIn;
+        github_device_finish(sign_in: github::oauth::DeviceSignIn) -> github::account::Account;
         github_sign_out(login: String) -> ();
         github_repositories(login: Option<String>) -> Vec<accounts::AccountRepo>;
         your_forks(gitlab: String, forgejo: Vec<String>) -> forks::Forks;
@@ -258,6 +260,7 @@ commands! {
         forgejo_repositories(host: String, user: Option<String>) -> Vec<accounts::AccountRepo>;
         bitbucket_status(email: Option<String>) -> bitbucket::account::BitbucketStatus;
         bitbucket_sign_in(email: String, token: String) -> bitbucket::account::BitbucketAccount;
+        bitbucket_sign_in_with_browser() -> bitbucket::account::BitbucketAccount;
         bitbucket_sign_out(email: String, username: Option<String>) -> ();
         bitbucket_repositories(email: Option<String>) -> Vec<accounts::AccountRepo>;
         repo_account(path: String) -> Option<repo_account::RepoAccount>;
@@ -272,6 +275,8 @@ commands! {
     }
     // Quick, and can't fail.
     sync {
+        github_device_cancel() -> ();
+        bitbucket_browser_cancel() -> ();
         forget_avatars() -> ();
         forget_missing_avatars() -> ();
         stop_update_restart() -> ();
