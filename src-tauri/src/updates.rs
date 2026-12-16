@@ -3,7 +3,8 @@
 //! The release workflow attaches a `latest.json` to each release, listing the signed
 //! installers. It's read from the latest release's public download address (the updater's
 //! endpoints in tauri.conf.json: the releases-only repository `forge-git-releases` first,
-//! then this one), so no GitHub account or token is involved. Updates are
+//! then this one). A build with an update token (see `UPDATE_TOKEN`) reads the releases
+//! repository through GitHub's API instead, so it can stay private, as ForgeSites does. Updates are
 //! verified against the public key in tauri.conf.json.
 //!
 //! An update is downloaded as soon as it's found, and installed only when the person
@@ -37,6 +38,24 @@ const BETA: &str =
 /// This repository's own newest release, read when the releases-only repository's (BETA,
 /// and first in tauri.conf.json) doesn't answer.
 const STABLE: &str = "https://github.com/carlos-bsa/forge-git/releases/latest/download/latest.json";
+
+/// Updates come from the releases of a releases-only repository, as ForgeSites' do (the code's
+/// repository is private). Built with a token (`FORGEGIT_UPDATE_TOKEN`, from the Build
+/// workflow's UPDATE_TOKEN secret), read-only and limited to that repository, ForgeGIT reads
+/// it through GitHub's API, so it can stay private; without one, it must be public.
+const UPDATE_TOKEN: Option<&str> = option_env!("FORGEGIT_UPDATE_TOKEN");
+const UPDATE_REPO: &str = match option_env!("FORGEGIT_UPDATE_REPO") {
+    Some(repo) => repo,
+    None => "carlos-bsa/forge-git-releases",
+};
+
+/// With the token: the releases repository's latest.json (a file the Build workflow keeps on
+/// its default branch), read raw through GitHub's API.
+fn private_endpoint() -> Option<(tauri::Url, &'static str)> {
+    let token = UPDATE_TOKEN.filter(|token| !token.trim().is_empty())?;
+    let url = format!("https://api.github.com/repos/{UPDATE_REPO}/contents/latest.json");
+    Some((tauri::Url::parse(&url).ok()?, token))
+}
 
 /// Where to look for a newer version: for betas, the beta channel, then the stable one if
 /// there's no beta channel (the updater reads the first that answers). None: the stable one
@@ -114,7 +133,15 @@ pub async fn check<R: Runtime>(
         return Ok(None);
     }
     let mut builder = app.updater_builder().timeout(Duration::from_secs(30));
-    if let Some(urls) = endpoints(beta) {
+    let private = private_endpoint();
+    if let Some((url, token)) = &private {
+        builder = builder
+            .endpoints(vec![url.clone()])
+            .and_then(|b| b.header("Authorization", format!("Bearer {token}")))
+            .and_then(|b| b.header("Accept", "application/vnd.github.raw+json"))
+            .and_then(|b| b.header("X-GitHub-Api-Version", "2022-11-28"))
+            .map_err(|e| e.to_string())?;
+    } else if let Some(urls) = endpoints(beta) {
         builder = builder.endpoints(urls).map_err(|e| e.to_string())?;
     }
     // On Windows the update is ForgeGIT's setup, which updates the copy in this folder
@@ -128,9 +155,20 @@ pub async fn check<R: Runtime>(
     }
     let updater = builder.build().map_err(|e| e.to_string())?;
     let update = match updater.check().await {
+        // The setup's address is its asset in GitHub's API, which sends the file itself when
+        // asked for application/octet-stream (the updater's default): the token stays, the
+        // raw-JSON Accept goes. (GitHub redirects to a signed address; the token isn't sent
+        // there.)
+        Ok(Some(mut update)) if private.is_some() => {
+            update.headers.remove("accept");
+            Some(update)
+        }
         Ok(update) => update,
         // No release with a latest.json yet (one built without the signing key has none).
         Err(tauri_plugin_updater::Error::ReleaseNotFound) => None,
+        Err(e) if private.is_some() && e.to_string().contains("401") => {
+            return Err("Couldn't check for updates: this build's update token was refused (it may have expired). Install the newest ForgeGIT by hand once.".to_owned().into());
+        }
         Err(e) => return Err(format!("Couldn't check for updates ({e})").into()),
     };
     let mut found = found(app);
