@@ -143,6 +143,12 @@ jobs:
           FORGEGIT_BITBUCKET_SECRET: ${{ secrets.BITBUCKET_OAUTH_SECRET }}
           FORGEGIT_UPDATE_REPO: ${{ env.UPDATE_REPO }}
         run: |
+          # Like ForgeSites: the releases repo is private, so a build without the token could
+          # never see an update. Don't make one.
+          if [ -z "$FORGEGIT_UPDATE_TOKEN" ]; then
+            echo "::error::No UPDATE_TOKEN secret: the app could not read updates from $UPDATE_REPO."
+            exit 1
+          fi
           config=$(node -e '
             console.log(JSON.stringify({
               version: process.env.VERSION,
