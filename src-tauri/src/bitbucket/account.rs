@@ -60,6 +60,9 @@ pub struct BitbucketStatus {
     pub token_rejected: bool,
     /// Git can keep a token: it has a credential helper.
     pub can_keep_token: bool,
+    /// This build has ForgeGIT's OAuth consumer: signing in can happen in the browser (see
+    /// [`super::oauth`]).
+    pub browser_sign_in: bool,
 }
 
 #[derive(Deserialize)]
@@ -117,14 +120,14 @@ pub(crate) async fn who(client: &reqwest::Client, sign_in: &Credential) -> Resul
 
 impl RawYou {
     /// The name git signs in with: the user name, which the API gives only to its owner.
-    fn git_name(&self) -> Option<String> {
+    pub(crate) fn git_name(&self) -> Option<String> {
         self.username
             .clone()
             .or_else(|| self.nickname.clone())
             .filter(|name| !name.trim().is_empty())
     }
 
-    fn account(&self, email: &str) -> BitbucketAccount {
+    pub(crate) fn account(&self, email: &str) -> BitbucketAccount {
         BitbucketAccount {
             username: self.git_name().unwrap_or_default(),
             name: self
@@ -137,7 +140,7 @@ impl RawYou {
         }
     }
 
-    fn avatar(&self) -> Option<&str> {
+    pub(crate) fn avatar(&self) -> Option<&str> {
         self.links
             .as_ref()?
             .avatar
@@ -149,6 +152,8 @@ impl RawYou {
 /// Who's signed in to Bitbucket with the Atlassian account `email` (or, without one, as the
 /// account git uses when nothing else says), going by what git keeps for its API.
 pub async fn status(email: Option<&str>) -> Result<BitbucketStatus> {
+    // A browser sign-in's access token may have expired while ForgeGIT was closed.
+    super::oauth::renew_due(false).await;
     let host = api().host;
     let email = email.map(str::to_owned);
     let (stored, helpers) = tauri::async_runtime::spawn_blocking(move || {
@@ -174,6 +179,7 @@ pub async fn status(email: Option<&str>) -> Result<BitbucketStatus> {
         token_rejected: stored.is_some() && account.is_none(),
         account,
         can_keep_token: !helpers.is_empty(),
+        browser_sign_in: super::oauth::available(),
     })
 }
 
@@ -326,6 +332,10 @@ fn keep(sign_in: &Credential, username: &str) -> Result<Option<String>> {
 pub fn sign_out(email: &str, username: Option<&str>) -> Result<()> {
     let git = git()?;
     forget_sign_in(&git, &api().host, email)?;
+    if super::oauth::is_listed(email) {
+        // Signed in in the browser: git's sign-in is x-token-auth's, not the user name's.
+        return super::oauth::forget(email);
+    }
     match username.filter(|name| !name.is_empty()) {
         Some(username) => forget_sign_in(&git, HOST, username),
         None => Ok(()),

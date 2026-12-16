@@ -24,6 +24,7 @@ use crate::links::Host;
 pub mod account;
 pub(crate) mod ci;
 pub mod forks;
+pub mod oauth;
 pub(crate) mod pipelines;
 pub(crate) mod pulls;
 
@@ -185,8 +186,21 @@ pub(crate) fn request(
     let request = client
         .request(method, url)
         .header("Accept", "application/json");
+    authorize(request, sign_in)
+}
+
+/// `request` signed in as `sign_in`: an email and API token as a user name and password,
+/// or a browser sign-in's access token (kept as [`oauth::BEARER`] then the token) as a
+/// bearer token.
+pub(crate) fn authorize(
+    request: reqwest::RequestBuilder,
+    sign_in: Option<&Credential>,
+) -> reqwest::RequestBuilder {
     match sign_in {
-        Some(sign_in) => request.basic_auth(&sign_in.username, Some(&sign_in.password)),
+        Some(sign_in) => match sign_in.password.strip_prefix(oauth::BEARER) {
+            Some(token) => request.bearer_auth(token),
+            None => request.basic_auth(&sign_in.username, Some(&sign_in.password)),
+        },
         None => request,
     }
 }
@@ -266,10 +280,7 @@ pub(crate) async fn get_file(
         let request = client
             .get(url)
             .header("Accept", "application/octet-stream, text/plain, */*");
-        match sign_in {
-            Some(sign_in) => request.basic_auth(&sign_in.username, Some(&sign_in.password)),
-            None => request,
-        }
+        authorize(request, sign_in)
     };
     let answer = send_request(ask(sign_in)).await?;
     if answer.status() == reqwest::StatusCode::UNAUTHORIZED && sign_in.is_some() {

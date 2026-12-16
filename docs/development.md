@@ -183,6 +183,16 @@ Secrets on this repository:
 | `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Sign the setup for updates; without them there's no `latest.json` and nothing updates to the release |
 | `UPDATE_TOKEN` | Fine-grained, read-only (Contents: read) on `forge-git-releases`: built into the app |
 | `RELEASES_TOKEN` | Fine-grained, Contents read and write on `forge-git-releases`: publishes there |
+| `BITBUCKET_OAUTH_SECRET` | The Bitbucket OAuth consumer's secret, for signing in in the browser |
+
+Variables (not secret): `UPDATE_REPO`, `FORGEGIT_GITHUB_CLIENT_ID` (the GitHub OAuth app's client ID) and `BITBUCKET_OAUTH_KEY` (the Bitbucket consumer's key).
+
+### Signing in in the browser
+
+- **GitHub**: an OAuth app (Settings → Developer settings → OAuth Apps) with **Enable Device Flow** ticked; any homepage and callback URL. Only its client ID is built in (the device flow takes no secret). ForgeGIT shows a code, opens github.com/login/device, and waits for it to be approved (`src-tauri/src/github/oauth.rs`).
+- **Bitbucket**: an OAuth consumer in the workspace's settings, private, callback URL `http://127.0.0.1:47823/callback`, permissions Account (read, email), Repositories (write), Pull requests (write), Pipelines (read). ForgeGIT opens Bitbucket's page and catches the answer on that port. Access tokens last two hours; the app renews them while it runs and when it starts (`src-tauri/src/bitbucket/oauth.rs`), so git outside ForgeGIT may ask for a sign-in after it's been closed a while.
+
+A local build gets them from the same names as environment variables (`FORGEGIT_GITHUB_CLIENT_ID`, `FORGEGIT_BITBUCKET_KEY`, `FORGEGIT_BITBUCKET_SECRET`).
 
 A test installer without the release pipeline: `tools/cross-build-windows.sh` (on Linux).
 

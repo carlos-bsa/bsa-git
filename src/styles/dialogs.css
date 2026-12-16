@@ -348,3 +348,28 @@
 .dialog .error-banner {
   white-space: pre-wrap;
 }
+
+/* The code to enter on GitHub, while its sign-in waits. */
+.device-code {
+  margin: var(--space-10) 0 var(--space-4);
+}
+
+.device-code .hint {
+  margin: 0;
+}
+
+.device-code-value {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  margin: var(--space-6) 0;
+}
+
+.device-code-value code {
+  font-size: 1.5em;
+  letter-spacing: 0.12em;
+  padding: var(--space-4) var(--space-10);
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  user-select: all;
+}

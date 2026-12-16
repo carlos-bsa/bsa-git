@@ -7,6 +7,7 @@ pub(crate) mod ci;
 pub(crate) mod controls;
 pub mod forks;
 pub(crate) mod issues;
+pub mod oauth;
 pub(crate) mod pulls;
 pub(crate) mod reviews;
 pub(crate) mod runs;

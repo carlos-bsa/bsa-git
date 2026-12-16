@@ -1,7 +1,7 @@
 // GitHub: signing in, and open pull requests.
 import { invoke } from "./invoke";
-import type { CheckLog, CheckState, CommitChecks, CommitMessage, CommitRuns, Forge, Job, JobGroup, Run, GitHubAccount, GitHubStatus, LineSide, MergeMethod, MergeRequestOptions, NewRequest, NewRequestInfo, PullRequest, RequestChange, RequestCheck, RequestComment, RequestConversation, RequestDetails, RequestReview, RequestTask, ReviewVerdict } from "./generated";
-export type { CheckState, CommitChecks, CommitMessage, CommitRuns, Forge, Job, JobGroup, Run, GitHubAccount, GitHubStatus, LineSide, MergeMethod, MergeRequestOptions, NewRequest, NewRequestInfo, PullRequest, RequestChange, RequestCheck, RequestComment, RequestConversation, RequestDetails, RequestReview, RequestTask, ReviewVerdict };
+import type { CheckLog, CheckState, DeviceSignIn, CommitChecks, CommitMessage, CommitRuns, Forge, Job, JobGroup, Run, GitHubAccount, GitHubStatus, LineSide, MergeMethod, MergeRequestOptions, NewRequest, NewRequestInfo, PullRequest, RequestChange, RequestCheck, RequestComment, RequestConversation, RequestDetails, RequestReview, RequestTask, ReviewVerdict } from "./generated";
+export type { CheckState, DeviceSignIn, CommitChecks, CommitMessage, CommitRuns, Forge, Job, JobGroup, Run, GitHubAccount, GitHubStatus, LineSide, MergeMethod, MergeRequestOptions, NewRequest, NewRequestInfo, PullRequest, RequestChange, RequestCheck, RequestComment, RequestConversation, RequestDetails, RequestReview, RequestTask, ReviewVerdict };
 
 /** Who's signed in to GitHub: the account `login`, else the one git uses there by default. */
 export function gitHubStatus(login?: string): Promise<GitHubStatus> {
@@ -14,6 +14,21 @@ export function signInToGitHub(token: string): Promise<GitHubAccount> {
 
 export function signInToGitHubWithBrowser(): Promise<GitHubAccount> {
   return invoke("github_sign_in_with_browser");
+}
+
+/** Start signing in to GitHub with a code to approve in the browser. */
+export function startGitHubDeviceSignIn(): Promise<DeviceSignIn> {
+  return invoke("github_device_start");
+}
+
+/** Wait while the code is approved on GitHub; resolves to the account signed in. */
+export function finishGitHubDeviceSignIn(signIn: DeviceSignIn): Promise<GitHubAccount> {
+  return invoke("github_device_finish", { signIn });
+}
+
+/** Stop waiting for a GitHub sign-in in the browser. */
+export function cancelGitHubDeviceSignIn(): Promise<void> {
+  return invoke("github_device_cancel");
 }
 
 /** Sign out of one of your GitHub accounts (the others stay signed in). */

@@ -29,7 +29,7 @@ tauri-plugin-updater = "2"
 # Remembers where the window was (its display, place, size, maximised), for the next start.
 tauri-plugin-window-state = "2"
 # Talks to GitHub, GitLab, Jira and Linear (the same HTTP client the updater uses).
-reqwest = { version = "0.13", default-features = false, features = ["json", "rustls-no-provider"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "form", "rustls-no-provider"] }
 rustls = { version = "0.23", default-features = false, features = ["ring"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

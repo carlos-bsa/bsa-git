@@ -41,6 +41,12 @@ const RECENT: usize = 20;
 /// Where the running app keeps what it shares with the MCP server: its data folder, as
 /// Tauri's `app_data_dir` has it.
 fn context_file() -> Option<PathBuf> {
+    Some(data_dir()?.join("mcp-context.json"))
+}
+
+/// The app's data folder, as Tauri's `app_data_dir` has it, for what's kept outside the
+/// app's own process too.
+pub(crate) fn data_dir() -> Option<PathBuf> {
     let data = if cfg!(windows) {
         PathBuf::from(std::env::var_os("APPDATA")?)
     } else if cfg!(target_os = "macos") {
@@ -50,7 +56,7 @@ fn context_file() -> Option<PathBuf> {
             .map(PathBuf::from)
             .or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/share")))?
     };
-    Some(data.join(IDENTIFIER).join("mcp-context.json"))
+    Some(data.join(IDENTIFIER))
 }
 
 fn read_context() -> Value {

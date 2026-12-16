@@ -100,6 +100,8 @@ pub fn run() {
                 wsl_agent::set_bundled(agent);
             }
             spelling::turn_on(app.handle());
+            // Bitbucket's browser sign-ins have access tokens that last two hours.
+            bitbucket::oauth::keep_fresh();
             // The version it was built as (a release's, not Cargo.toml's), for the log and
             // Diagnostics.
             diagnostics::set_app_version(app.package_info().version.to_string());

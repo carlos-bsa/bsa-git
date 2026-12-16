@@ -45,6 +45,9 @@ pub struct GitHubStatus {
     pub can_keep_token: bool,
     /// Git Credential Manager is set up, so signing in can happen in the browser.
     pub browser_sign_in: bool,
+    /// This build has ForgeGIT's OAuth app: signing in can happen in the browser with a code,
+    /// for any account (see [`super::oauth`]).
+    pub device_sign_in: bool,
 }
 
 fn git() -> Result<Git> {
@@ -101,6 +104,7 @@ pub async fn status(login: Option<&str>) -> Result<GitHubStatus> {
         account,
         can_keep_token: !helpers.is_empty(),
         browser_sign_in: helpers.iter().any(|helper| is_credential_manager(helper)),
+        device_sign_in: super::oauth::client_id().is_some(),
     })
 }
 
@@ -117,6 +121,12 @@ pub async fn sign_in_with_token(token: &str) -> Result<Account> {
     if token.is_empty() || token.contains(char::is_whitespace) {
         return Err("Paste the token GitHub made for you.".into());
     }
+    finish_sign_in(token).await
+}
+
+/// Check `token` with GitHub, then keep it as git's sign-in for its account, beside your
+/// other accounts.
+pub(crate) async fn finish_sign_in(token: String) -> Result<Account> {
     let account = user(&token).await?.ok_or(
         "GitHub didn't accept that token. Check that it was copied whole and hasn't expired.",
     )?;
