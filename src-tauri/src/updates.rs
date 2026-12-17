@@ -10,15 +10,6 @@
 //! An update is downloaded as soon as it's found, and installed only when the person
 //! restarts ForgeGIT for it (once no git command is running, so none is cut off), or
 //! else when they quit.
-//!
-//! People who get beta versions read the beta channel's `latest.json` instead: a file on the
-//! repository's `updates` branch, which the build of each merge into develop points at its
-//! new beta, and the release of a new version points at that version, so it always offers the
-//! newest of either (`.github/scripts/beta-channel.sh`). It's a file on a branch because it
-//! changes, which a published release's files can't once releases are immutable; what it
-//! offers is checked against the same key. Before there's a beta channel, the stable one is
-//! read instead. Turning betas off never goes back: an update is only ever newer than the
-//! version running.
 
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -30,14 +21,6 @@ use tauri_plugin_updater::{Update, UpdaterExt};
 use ts_rs::TS;
 
 use crate::error::{Error, Result};
-
-/// The beta channel's list of the newest version, beta or not. (Until 0.17.0, it was the
-/// release tagged `beta`'s.)
-const BETA: &str =
-    "https://github.com/carlos-bsa/forge-git-releases/releases/latest/download/latest.json";
-/// This repository's own newest release, read when the releases-only repository's (BETA,
-/// and first in tauri.conf.json) doesn't answer.
-const STABLE: &str = "https://github.com/carlos-bsa/forge-git/releases/latest/download/latest.json";
 
 /// Updates come from the releases of a releases-only repository, as ForgeSites' do (the code's
 /// repository is private). Built with a token (`FORGEGIT_UPDATE_TOKEN`, from the Build
@@ -55,18 +38,6 @@ fn private_endpoint() -> Option<(tauri::Url, &'static str)> {
     let token = UPDATE_TOKEN.filter(|token| !token.trim().is_empty())?;
     let url = format!("https://api.github.com/repos/{UPDATE_REPO}/contents/latest.json");
     Some((tauri::Url::parse(&url).ok()?, token))
-}
-
-/// Where to look for a newer version: for betas, the beta channel, then the stable one if
-/// there's no beta channel (the updater reads the first that answers). None: the stable one
-/// in tauri.conf.json.
-fn endpoints(beta: bool) -> Option<Vec<tauri::Url>> {
-    beta.then(|| {
-        [BETA, STABLE]
-            .iter()
-            .filter_map(|url| tauri::Url::parse(url).ok())
-            .collect()
-    })
 }
 
 /// Whether this copy can install an update: on Linux, only an AppImage (which sets `APPIMAGE`
@@ -121,12 +92,9 @@ fn found<R: Runtime>(app: &AppHandle<R>) -> std::sync::MutexGuard<'_, Found> {
         .unwrap_or_else(|e| e.into_inner())
 }
 
-/// Look for a newer version (a beta too, if `beta`). Remembers it for [`download`]; one
+/// Look for a newer version. Remembers it for [`download`]; one
 /// already downloaded stays ready if it's still the newest.
-pub async fn check<R: Runtime>(
-    app: &AppHandle<R>,
-    beta: bool,
-) -> Result<Option<UpdateInfo>, Error> {
+pub async fn check<R: Runtime>(app: &AppHandle<R>) -> Result<Option<UpdateInfo>, Error> {
     // On Linux an update replaces the AppImage it runs from: a copy built from source, or
     // installed some other way, isn't offered one it couldn't install.
     if !can_update() {
@@ -141,8 +109,6 @@ pub async fn check<R: Runtime>(
             .and_then(|b| b.header("Accept", "application/vnd.github.raw+json"))
             .and_then(|b| b.header("X-GitHub-Api-Version", "2022-11-28"))
             .map_err(|e| e.to_string())?;
-    } else if let Some(urls) = endpoints(beta) {
-        builder = builder.endpoints(urls).map_err(|e| e.to_string())?;
     }
     // On Windows the update is ForgeGIT's setup, which updates the copy in this folder
     // (just for you, or for everyone on the PC).
@@ -280,26 +246,4 @@ pub fn install_on_quit<R: Runtime>(app: &AppHandle<R>) {
     };
     crate::window_place::save(app);
     let _ = update.restart_after_install(false).install(installer);
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn betas_read_the_beta_channel_then_the_stable_one() {
-        assert!(endpoints(false).is_none());
-        let urls: Vec<String> = endpoints(true)
-            .unwrap()
-            .iter()
-            .map(|url| url.to_string())
-            .collect();
-        assert_eq!(urls, [BETA, STABLE]);
-    }
-
-    #[test]
-    fn the_stable_list_is_the_one_in_the_config() {
-        let config = include_str!("../tauri.conf.json");
-        assert!(config.contains(STABLE));
-    }
 }

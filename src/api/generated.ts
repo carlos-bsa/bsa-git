@@ -961,7 +961,7 @@ export type Commands = {
     returns: string;
   };
   set_app_icon: { args: { dark: boolean }; returns: void };
-  check_for_update: { args: { beta?: boolean | null }; returns: UpdateInfo | null };
+  check_for_update: { args: Record<string, never>; returns: UpdateInfo | null };
   download_update: { args: Record<string, never>; returns: void };
   restart_to_update: { args: Record<string, never>; returns: boolean };
   third_party_notices: { args: Record<string, never>; returns: ThirdPartyNotices };

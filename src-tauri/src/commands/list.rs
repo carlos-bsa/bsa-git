@@ -294,7 +294,7 @@ commands! {
         run_action(path: String, action: Action) -> Outcome;
         clone_repository(url: String, parent: String, name: String, options: Option<actions::CloneOptions>) -> String;
         set_app_icon(dark: bool) -> ();
-        check_for_update(beta: Option<bool>) -> Option<updates::UpdateInfo>;
+        check_for_update() -> Option<updates::UpdateInfo>;
         download_update() -> ();
         restart_to_update() -> bool;
         third_party_notices() -> Notices;
