@@ -221,9 +221,7 @@ fn answer(mut stream: TcpStream, text: &str) {
 
 /// Wait on `listener` for Bitbucket to send the browser back with a code.
 fn wait_for_code(listener: &TcpListener, expected_state: &str, attempt: u64) -> Result<String> {
-    listener
-        .set_nonblocking(true)
-        .map_err(|e| e.to_string())?;
+    listener.set_nonblocking(true).map_err(|e| e.to_string())?;
     let until = Instant::now() + BROWSER_WAIT;
     loop {
         if ATTEMPT.load(Ordering::SeqCst) != attempt {
@@ -240,12 +238,20 @@ fn wait_for_code(listener: &TcpListener, expected_state: &str, attempt: u64) -> 
                 let _ = BufReader::new(&stream).read_line(&mut line);
                 match read_callback(&line, expected_state) {
                     Callback::Code(code) => {
-                        answer(stream, "Signed in. You can close this tab and go back to ForgeGIT.");
+                        answer(
+                            stream,
+                            "Signed in. You can close this tab and go back to ForgeGIT.",
+                        );
                         return Ok(code);
                     }
                     Callback::Denied(why) => {
-                        answer(stream, "ForgeGIT wasn't given access. You can close this tab.");
-                        return Err(format!("Bitbucket didn't give ForgeGIT access ({why}).").into());
+                        answer(
+                            stream,
+                            "ForgeGIT wasn't given access. You can close this tab.",
+                        );
+                        return Err(
+                            format!("Bitbucket didn't give ForgeGIT access ({why}).").into()
+                        );
                     }
                     Callback::Other => answer(stream, ""),
                 }
@@ -260,7 +266,8 @@ fn wait_for_code(listener: &TcpListener, expected_state: &str, attempt: u64) -> 
 
 /// Trade `form` (a code, or a refresh token) for tokens.
 async fn tokens(form: &[(&str, &str)]) -> Result<RawTokens> {
-    let (key, secret) = consumer().ok_or("This build of ForgeGIT can't sign in to Bitbucket in the browser.")?;
+    let (key, secret) =
+        consumer().ok_or("This build of ForgeGIT can't sign in to Bitbucket in the browser.")?;
     let response = client()?
         .post(TOKEN)
         .basic_auth(key, Some(secret))
@@ -277,7 +284,11 @@ async fn tokens(form: &[(&str, &str)]) -> Result<RawTokens> {
             .and_then(serde_json::Value::as_str)
             .unwrap_or("no reason given")
             .to_owned();
-        return Err(format!("Bitbucket didn't give ForgeGIT a token ({}: {why}).", status.as_u16()).into());
+        return Err(format!(
+            "Bitbucket didn't give ForgeGIT a token ({}: {why}).",
+            status.as_u16()
+        )
+        .into());
     }
     response
         .json()
@@ -344,7 +355,11 @@ fn keep_tokens(email: &str, username: &str, tokens: &RawTokens) -> Result<()> {
             password: tokens.access_token.clone(),
         },
     )?;
-    if let Some(refresh) = tokens.refresh_token.as_ref().filter(|token| !token.is_empty()) {
+    if let Some(refresh) = tokens
+        .refresh_token
+        .as_ref()
+        .filter(|token| !token.is_empty())
+    {
         keep_sign_in(
             &git,
             REFRESH_HOST,
@@ -375,17 +390,18 @@ pub async fn sign_in() -> Result<BitbucketAccount> {
     let (key, _) = consumer().ok_or("No OAuth consumer")?;
     let attempt = ATTEMPT.fetch_add(1, Ordering::SeqCst) + 1;
     let listener = TcpListener::bind(("127.0.0.1", PORT)).map_err(|e| {
-        format!("Couldn't listen for Bitbucket's answer on port {PORT} ({e}). Is another sign-in open?")
+        format!(
+            "Couldn't listen for Bitbucket's answer on port {PORT} ({e}). Is another sign-in open?"
+        )
     })?;
     let expected = state();
     let url = format!("{AUTHORIZE}?client_id={key}&response_type=code&state={expected}");
     tauri_plugin_opener::open_url(&url, None::<&str>)
         .map_err(|e| format!("Couldn't open the browser ({e})"))?;
-    let code = tauri::async_runtime::spawn_blocking(move || {
-        wait_for_code(&listener, &expected, attempt)
-    })
-    .await
-    .map_err(|e| e.to_string())??;
+    let code =
+        tauri::async_runtime::spawn_blocking(move || wait_for_code(&listener, &expected, attempt))
+            .await
+            .map_err(|e| e.to_string())??;
     let tokens = tokens(&[("grant_type", "authorization_code"), ("code", &code)]).await?;
     let bearer = Credential {
         username: String::new(),
@@ -401,7 +417,9 @@ pub async fn sign_in() -> Result<BitbucketAccount> {
     let username = you.git_name().unwrap_or_default();
     // The account is known by its email, as one signed in with a token is; without the
     // consumer's Email permission, by the user name.
-    let email = primary_email(&bearer).await.unwrap_or_else(|| username.clone());
+    let email = primary_email(&bearer)
+        .await
+        .unwrap_or_else(|| username.clone());
     if email.is_empty() {
         return Err("Bitbucket didn't say who you are. Try again.".into());
     }
@@ -435,7 +453,10 @@ async fn renew(email: &str) -> Result<()> {
         ("refresh_token", &refresh.password),
     ])
     .await?;
-    let username = listed().get(email).map(|listed| listed.username.clone()).unwrap_or_default();
+    let username = listed()
+        .get(email)
+        .map(|listed| listed.username.clone())
+        .unwrap_or_default();
     let email = email.to_owned();
     tauri::async_runtime::spawn_blocking(move || keep_tokens(&email, &username, &tokens))
         .await
@@ -451,7 +472,9 @@ pub(crate) async fn renew_due(all: bool) {
         .collect();
     for email in due {
         if let Err(e) = renew(&email).await {
-            crate::problems::note(&format!("Couldn't renew the Bitbucket sign-in for {email}: {e}"));
+            crate::problems::note(&format!(
+                "Couldn't renew the Bitbucket sign-in for {email}: {e}"
+            ));
         }
     }
 }
@@ -513,7 +536,10 @@ mod tests {
             read_callback("GET /callback?code=pQ8fX2&state=other HTTP/1.1", state),
             Callback::Other
         );
-        assert_eq!(read_callback("GET /favicon.ico HTTP/1.1", state), Callback::Other);
+        assert_eq!(
+            read_callback("GET /favicon.ico HTTP/1.1", state),
+            Callback::Other
+        );
         assert_eq!(read_callback("", state), Callback::Other);
     }
 
