@@ -22,6 +22,9 @@ fork of Tributary with no upstream link: don't open issues or pull requests ther
 
 ## Conventions
 
+- The repository is public (Carlos, 2026-12-17) so GitHub Actions' standard runners are free;
+  `forge-git-releases` stays private. Never commit a secret: tokens and the signing key live
+  only in Actions secrets.
 - Branches: `feature/…`, `fix/…`, `docs/…` from `main`, merged by pull request.
 - Commit subjects: imperative, specific, under 72 characters; the body says what changed and why.
 - The agent protocol (`agent/src/protocol.rs`) and the app's side (`wsl_agent.rs`) change
