@@ -5,6 +5,15 @@ name: Build
 # publish a copy to the releases-only repository the app updates from (this one is private).
 # Run by hand (Actions > Build > Run workflow) it builds the same files, released or not.
 #
+# Runs on Carlos's own computer since 2026-12-17: GitHub-hosted minutes for private repos
+# cost money and self-hosted runners don't. Two runners: one on Windows (labels self-hosted,
+# Windows) for everything but the WSL helper, which needs Linux (labels self-hosted, Linux: a
+# runner in WSL Ubuntu). Installed once on them: Windows: Visual Studio Build Tools (C++),
+# rustup, Git for Windows (bash), the GitHub CLI; WSL: rustup with the
+# x86_64-unknown-linux-musl target and musl-tools. Node comes from the action. The release
+# steps run in the Windows job, so only the small WSL helper goes through artifact storage.
+# A push to main waits until the runners are online.
+#
 # Secrets: TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD (sign updates),
 # UPDATE_TOKEN (read-only, the releases repo: built into the app to check for updates),
 # RELEASES_TOKEN (can write releases and contents of the releases repo), BITBUCKET_OAUTH_SECRET
@@ -19,7 +28,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 # One run at a time: a second push waits instead of racing to release the same version.
 concurrency:
@@ -32,7 +41,10 @@ env:
 jobs:
   version:
     name: Version
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Windows]
+    defaults:
+      run:
+        shell: bash
     outputs:
       version: ${{ steps.v.outputs.version }}
       released: ${{ steps.v.outputs.released }}
@@ -42,7 +54,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          v=$(node -p 'require("./package.json").version')
+          v=$(sed -n 's/^  "version": "\([^"]*\)",$/\1/p' package.json | head -n 1)
+          [ -n "$v" ] || { echo "::error::No version in package.json."; exit 1; }
           echo "version=$v" >> "$GITHUB_OUTPUT"
           if gh release view "v$v" >/dev/null 2>&1; then
             echo "released=true" >> "$GITHUB_OUTPUT"
@@ -55,16 +68,13 @@ jobs:
     needs: version
     # On a push, only when there's a version to release; by hand, always.
     if: needs.version.outputs.released != 'true' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    runs-on: [self-hosted, Linux]
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-unknown-linux-musl
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: agent
       - name: Test
         run: cargo test --manifest-path agent/Cargo.toml
       - name: Build
@@ -74,12 +84,16 @@ jobs:
           name: wsl-agent
           path: agent/target/x86_64-unknown-linux-musl/release/forgegit-agent
           if-no-files-found: error
+          retention-days: 1
 
   windows:
     name: Windows
     needs: [version, agent]
-    runs-on: windows-latest
-    timeout-minutes: 60
+    runs-on: [self-hosted, Windows]
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
     env:
       TARGET: x86_64-pc-windows-msvc
     outputs:
@@ -100,11 +114,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
       - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: src-tauri
 
       - name: Install dependencies
         run: npm ci
@@ -222,27 +232,13 @@ jobs:
             echo "::warning::No TAURI_SIGNING_PRIVATE_KEY secret: the setup isn't signed for automatic updates."
           fi
 
-      - uses: actions/upload-artifact@v7
-        with:
-          name: forgegit-windows
-          path: out/*
-          if-no-files-found: error
-
-  release:
-    name: Release
-    needs: [version, windows]
-    if: needs.version.outputs.released != 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/download-artifact@v8
-        with:
-          name: forgegit-windows
-          path: installers
+      # The release, from this job: no artifact storage for the installers.
+      - name: Collect
+        shell: bash
+        env:
+          V: ${{ steps.version.outputs.version }}
+        run: |
+          rm -rf installers && mv out installers
 
       - name: Release notes
         env:
@@ -257,11 +253,12 @@ jobs:
           sed '/<!--[[:space:]]*release page only/,$d' notes.md > update-notes.md
 
       - name: Release here
+        if: needs.version.outputs.released != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           V: ${{ needs.version.outputs.version }}
         run: |
-          (cd installers && zip -q "ForgeGIT_${V}_x64-setup.zip" "ForgeGIT_${V}_x64-setup.exe")
+          powershell -NoProfile -Command "Compress-Archive -Force -Path installers/ForgeGIT_${V}_x64-setup.exe -DestinationPath installers/ForgeGIT_${V}_x64-setup.zip"
           if gh release view "v$V" >/dev/null 2>&1; then
             echo "v$V was released meanwhile: nothing to do."
             exit 0
@@ -270,6 +267,7 @@ jobs:
 
       # The copy the app updates from (it can't read this private repository).
       - name: Publish to the releases repository
+        if: needs.version.outputs.released != 'true'
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
           V: ${{ needs.version.outputs.version }}
