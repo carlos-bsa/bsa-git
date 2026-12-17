@@ -20,9 +20,6 @@ interface Props {
   updates: Updates;
   auto: boolean;
   setAuto: (auto: boolean) => void;
-  /** Betas too: a version of what's coming, from each change merged. */
-  beta: boolean;
-  setBeta: (beta: boolean) => void;
   /** The newer version's notes, and Restart now. */
   onInstall: () => void;
   onWhatsNew: () => void;
@@ -136,9 +133,9 @@ function Toggle({ label, hint, on, set }: { label: string; hint: string; on: boo
 
 /**
  * About ForgeGIT: the version, whether there's a newer one (checked when the window opens,
- * unless it was just checked), the automatic check, betas, and what's new.
+ * unless it was just checked), the automatic check, and what's new.
  */
-export function AboutDialog({ version, updates, auto, setAuto, beta, setBeta, onInstall, onWhatsNew, onLicences, onClose }: Props) {
+export function AboutDialog({ version, updates, auto, setAuto, onInstall, onWhatsNew, onLicences, onClose }: Props) {
   const { check, checkedAt, checking } = updates;
   // Once, as the window opens.
   const opening = useRef(true);
@@ -167,16 +164,6 @@ export function AboutDialog({ version, updates, auto, setAuto, beta, setBeta, on
       <section className="about-updates" aria-label={t("aboutDialog.updates")}>
         <UpdateStatus updates={updates} onInstall={onInstall} />
         <Toggle label={t("aboutDialog.checkForUpdatesAutomatically")} hint={t("aboutDialog.shortlyAfterForgeGitStartsAndEvery")} on={auto} set={setAuto} />
-        <Toggle
-          label={t("aboutDialog.getBetaVersions")}
-          hint={
-            beta
-              ? t("aboutDialog.aNewVersionWithEachChange")
-              : t("aboutDialog.tryWhatsComingANewVersion")
-          }
-          on={beta}
-          set={setBeta}
-        />
       </section>
       <nav className="about-links" aria-label={t("aboutDialog.moreAboutForgeGit")}>
         <button className="about-link" onClick={onWhatsNew}>

@@ -13,9 +13,9 @@ export interface UpdateProgress {
 const FIRST_CHECK = 5_000;
 const CHECK_EVERY = 6 * 60 * 60 * 1000;
 
-/** A newer version, if there is one: a beta too, if `beta`. */
-export function checkForUpdate(beta = false): Promise<UpdateInfo | null> {
-  return invoke("check_for_update", { beta });
+/** A newer version, if there is one. */
+export function checkForUpdate(): Promise<UpdateInfo | null> {
+  return invoke("check_for_update");
 }
 
 /** A beta (or a build of develop, before betas were named so), like 0.3.0-beta.4. */
@@ -65,10 +65,10 @@ const message = (e: unknown) => String(e).replace(/^Error:\s*/, "");
 
 /**
  * Checks for a newer version a little after launching and every few hours (when `auto`),
- * and downloads one as soon as it's found: a beta too, when `beta`. It's installed only when
+ * and downloads one as soon as it's found. It's installed only when
  * the person restarts for it (and no git command is running then), or when they quit.
  */
-export function useUpdates(auto: boolean, beta = false): Updates {
+export function useUpdates(auto: boolean): Updates {
   const [available, setAvailable] = useState<UpdateInfo | null>(null);
   const [checking, setChecking] = useState(false);
   const [checkedAt, setCheckedAt] = useState<number | null>(null);
@@ -105,7 +105,7 @@ export function useUpdates(auto: boolean, beta = false): Updates {
     checkingNow.current = true;
     setChecking(true);
     try {
-      const found = await checkForUpdate(beta);
+      const found = await checkForUpdate();
       setAvailable(found);
       setReady(Boolean(found?.ready));
       setError(null);
@@ -118,7 +118,7 @@ export function useUpdates(auto: boolean, beta = false): Updates {
       checkingNow.current = false;
       setChecking(false);
     }
-  }, [beta, download]);
+  }, [download]);
 
   const restart = useCallback(async () => {
     setWaiting(true);
@@ -147,14 +147,6 @@ export function useUpdates(auto: boolean, beta = false): Updates {
       clearInterval(timer);
     };
   }, [auto, check]);
-
-  // Turning betas on or off looks again straight away (not when ForgeGIT starts).
-  const betaBefore = useRef(beta);
-  useEffect(() => {
-    if (betaBefore.current === beta) return;
-    betaBefore.current = beta;
-    void check();
-  }, [beta, check]);
 
   return { available, checking, checkedAt, check, downloading, download, ready, waiting, restart, stopWaiting, error };
 }

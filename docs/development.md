@@ -181,7 +181,7 @@ Secrets on this repository:
 | Secret | What for |
 | --- | --- |
 | `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Sign the setup for updates; without them there's no `latest.json` and nothing updates to the release |
-| `UPDATE_TOKEN` | Fine-grained, read-only (Contents: read) on `forge-git-releases`: built into the app |
+| `UPDATE_TOKEN` (or `UPDATES_TOKEN`) | Fine-grained, read-only (Contents: read) on `forge-git-releases`: built into the app |
 | `RELEASES_TOKEN` | Fine-grained, Contents read and write on `forge-git-releases`: publishes there |
 | `BITBUCKET_OAUTH_SECRET` | The Bitbucket OAuth consumer's secret, for signing in in the browser |
 

@@ -198,17 +198,25 @@ mod tests {
         // GitHub's answers, as its device flow documentation gives them.
         assert_eq!(
             read_poll(
-                raw(serde_json::json!({"access_token": "gho_16C7e42F292c6912E7710c838347Ae178B4a", "token_type": "bearer", "scope": "repo,workflow"})),
+                raw(
+                    serde_json::json!({"access_token": "gho_16C7e42F292c6912E7710c838347Ae178B4a", "token_type": "bearer", "scope": "repo,workflow"})
+                ),
                 5
             ),
             Poll::Token("gho_16C7e42F292c6912E7710c838347Ae178B4a".into())
         );
         assert_eq!(
-            read_poll(raw(serde_json::json!({"error": "authorization_pending"})), 5),
+            read_poll(
+                raw(serde_json::json!({"error": "authorization_pending"})),
+                5
+            ),
             Poll::Wait(5)
         );
         assert_eq!(
-            read_poll(raw(serde_json::json!({"error": "slow_down", "interval": 10})), 5),
+            read_poll(
+                raw(serde_json::json!({"error": "slow_down", "interval": 10})),
+                5
+            ),
             Poll::Wait(10)
         );
         assert_eq!(
