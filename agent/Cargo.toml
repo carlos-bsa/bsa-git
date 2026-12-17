@@ -1,6 +1,6 @@
 [package]
 name = "forgegit-agent"
-version = "0.1.0"
+version = "0.1.1"
 description = "ForgeGIT's helper inside WSL: watches repositories with inotify and runs git there, for the Windows app"
 authors = ["Blacksmith Agency"]
 license = "MIT"

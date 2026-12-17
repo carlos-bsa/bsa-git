@@ -1,6 +1,6 @@
 [package]
 name = "forgegit"
-version = "0.1.0"
+version = "0.1.1"
 description = "Blacksmith Agency's git client, built for WordPress repos in WSL"
 authors = ["Blacksmith Agency"]
 license = "MIT"
