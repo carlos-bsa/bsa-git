@@ -10,11 +10,11 @@ name: Checks
 # this is what catches two pull requests that each passed but don't work together. Each
 # merge has its own run, never cancelled by the next: a merge of only documentation right
 # after one of code would otherwise cancel the code's run and then skip everything itself.
+# Run by hand only (Actions > Run workflow) since 2026-12-17: GitHub-hosted minutes for
+# private repositories cost money (Carlos has no budget for them). Run the same checks
+# locally before pushing (CLAUDE.md, "Checks before committing").
 on:
-  pull_request:
-    branches: [develop, main]
-  push:
-    branches: [develop]
+  workflow_dispatch:
 
 # A pull request's newer push cancels the run of the one before; a merge's run is its own.
 concurrency:
