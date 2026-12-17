@@ -15,10 +15,6 @@ fork of Tributary with no upstream link: don't open issues or pull requests ther
 
 ## Checks before committing
 
-GitHub runs no checks on pull requests (private repos' Actions minutes cost money; Carlos has no
-budget for them, 2026-12-17), so these local runs are the checks. Releases build on self-hosted
-runners on Carlos's PC (`.github/workflows/build.yml`).
-
 - `npm test` and `npm run lint`
 - `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets` and `cargo test` there
 - `npm run agent:test` when `agent/` changes
@@ -26,6 +22,9 @@ runners on Carlos's PC (`.github/workflows/build.yml`).
 
 ## Conventions
 
+- The repository is public (Carlos, 2026-12-17) so GitHub Actions' standard runners are free;
+  `forge-git-releases` stays private. Never commit a secret: tokens and the signing key live
+  only in Actions secrets.
 - Branches: `feature/…`, `fix/…`, `docs/…` from `main`, merged by pull request.
 - Commit subjects: imperative, specific, under 72 characters; the body says what changed and why.
 - The agent protocol (`agent/src/protocol.rs`) and the app's side (`wsl_agent.rs`) change
