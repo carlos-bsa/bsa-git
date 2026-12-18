@@ -146,6 +146,14 @@ jobs:
           npx vite build
           npm run setup:build
 
+      # The Windows build bundles the WSL agent (tauri.windows.conf.json). Release builds
+      # make the real one (build.yml); checks only need the file to be there.
+      - name: WSL agent stand-in
+        if: runner.os == 'Windows'
+        run: |
+          mkdir -p agent/target/x86_64-unknown-linux-musl/release
+          touch agent/target/x86_64-unknown-linux-musl/release/forgegit-agent
+
       - name: Formatting
         if: runner.os == 'Linux'
         run: cargo fmt --all --manifest-path src-tauri/Cargo.toml --check
@@ -319,6 +327,13 @@ jobs:
       - uses: swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
+
+      # The Windows build bundles the WSL agent (tauri.windows.conf.json). Release builds
+      # make the real one (build.yml); checks only need the file to be there.
+      - name: WSL agent stand-in
+        run: |
+          mkdir -p agent/target/x86_64-unknown-linux-musl/release
+          touch agent/target/x86_64-unknown-linux-musl/release/forgegit-agent
 
       # Kept with the cache's other programs, so it's built once.
       - name: tauri-driver
